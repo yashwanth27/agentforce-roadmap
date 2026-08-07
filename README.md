@@ -85,16 +85,6 @@ Agentforce ships fast. Some things that were true when this was written:
 
 ---
 
-## Technical notes
-
-The site is a single self-contained `.html` file all CSS, JavaScript, content and data inlined. Deliberate choice: no broken relative paths, no missing-asset errors, works from a USB stick or an email attachment.
-
-- No frameworks, no build tooling, no external requests except Google Fonts (degrades gracefully without them)
-- Client-side hash routing (`#/t/topic-id`), so every topic is linkable and the back button works
-- Responsive down to mobile; keyboard navigable; respects `prefers-reduced-motion`
-
----
-
 ## Credits and disclaimer
 
 Content derived from the public [Salesforce Agentforce Developer Guide](https://developer.salesforce.com/docs/ai/agentforce/guide) and rewritten in original wording. Salesforce, Agentforce, Apex, Lightning and related marks are trademarks of Salesforce, Inc.
