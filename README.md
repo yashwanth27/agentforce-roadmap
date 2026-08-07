@@ -4,8 +4,6 @@ An interactive roadmap and knowledge base for Salesforce **Agentforce** develope
 
 ### ▶ [Open the roadmap](https://yashwanth27.github.io/agentforce-roadmap/agentforce-roadmap.html)
 
-No install, no build step, no dependencies. One HTML file, ~500 KB, works offline once loaded.
-
 ---
 
 ## Why this exists
