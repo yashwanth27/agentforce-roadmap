@@ -118,9 +118,9 @@ kbd{font:500 11px var(--ff-mono);border:1px solid var(--line-solid);border-botto
 .lede b{color:var(--text);font-weight:600}
 
 .pmeta{display:flex;gap:9px;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:34px}
-.lvl{font:600 10.5px var(--ff-body);letter-spacing:.1em;text-transform:uppercase;
-  padding:4px 9px;border-radius:20px;border:1px solid currentColor}
-.lvl-beginner{color:var(--teal)} .lvl-intermediate{color:var(--violet)}
+.lvl{font:500 12.5px/1.2 var(--ff-body);
+  padding:3px 10px;border-radius:20px;border:1px solid currentColor}
+.lvl-beginner{color:var(--teal)} .lvl-intermediate{color:var(--violet-hi)}
 .lvl-advanced{color:var(--amber)} .lvl-architect{color:var(--rose)}
 .mins{font:400 12.5px var(--ff-mono);color:var(--dimmer)}
 
@@ -635,7 +635,6 @@ td code{font-size:12.6px}
   box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 10%,transparent)}
 .rm-head h2{margin:0 0 5px;font:700 19px var(--ff-display);letter-spacing:-.025em;color:var(--text-strong)}
 .rm-head p{margin:0 0 8px;font-size:13.2px;color:var(--dim);line-height:1.5}
-.rm-num{font:600 12px var(--ff-mono);color:var(--ac);padding-top:3px}
 .rm-count{font:400 11px var(--ff-mono);color:var(--dimmer)}
 
 .rm-rows{position:relative;display:flex;flex-direction:column;gap:16px}
@@ -658,14 +657,16 @@ td code{font-size:12.6px}
 .rm-dep{font-size:11.2px;color:var(--dimmer);opacity:.85;flex:1;min-width:0;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.rm-check{position:absolute;left:12px;top:13px;width:18px;height:18px;border-radius:6px;
-  border:1.5px solid var(--line-solid);background:var(--bg);cursor:pointer;padding:0;display:grid;place-items:center}
-.rm-check:hover{border-color:var(--ac)}
-.rm-check::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+.rm-check{position:absolute;left:3px;top:4px;width:36px;height:36px;border:0;border-radius:10px;
+  background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.rm-check::before{content:"";grid-area:1/1;width:18px;height:18px;border-radius:6px;box-sizing:border-box;
+  border:1.5px solid var(--line-solid);background:var(--bg);transition:background .16s,border-color .16s}
+.rm-check:hover::before{border-color:var(--ac)}
+.rm-check::after{content:"";grid-area:1/1;width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
   transform:rotate(-45deg) scale(.4);opacity:0;transition:.16s ease;margin-top:-2px}
 .rm-node.done{border-color:color-mix(in srgb,var(--teal) 55%,transparent)}
 .rm-node.done .rm-title{color:var(--dim)}
-.rm-node.done .rm-check{background:var(--teal);border-color:var(--teal)}
+.rm-node.done .rm-check::before{background:var(--teal);border-color:var(--teal)}
 .rm-node.done .rm-check::after{opacity:1;transform:rotate(-45deg) scale(1)}
 
 .rm-node.dim{opacity:.32}
@@ -1110,7 +1111,6 @@ td code{font-size:12.6px}
     <div class="rm"><div class="rm-track"><svg class="rm-wires" aria-hidden="true"></svg>
 <section class="rm-stage" data-area="orientation" id="area-orientation">
 <header class="rm-head">
-  <span class="rm-num">01</span>
   <div><h2>Orientation</h2><p>What the moving parts are, and the one distinction that explains most confusing behaviour.</p>
   <span class="rm-count">4 topics &middot; ~29 min</span></div>
 </header>
@@ -1158,7 +1158,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="build" id="area-build">
 <header class="rm-head">
-  <span class="rm-num">02</span>
   <div><h2>Building agents</h2><p>The language. How an agent is shaped, how a turn executes, and how you control it.</p>
   <span class="rm-count">10 topics &middot; ~97 min</span></div>
 </header>
@@ -1266,7 +1265,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="patterns" id="area-patterns">
 <header class="rm-head">
-  <span class="rm-num">03</span>
   <div><h2>Patterns</h2><p>The twelve official Agent Script patterns, each with its code, its trade-off, and when not to use it.</p>
   <span class="rm-count">13 topics &middot; ~92 min</span></div>
 </header>
@@ -1404,7 +1402,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="examples" id="area-examples">
 <header class="rm-head">
-  <span class="rm-num">04</span>
   <div><h2>Worked examples</h2><p>Complete agents and end-to-end builds you can read, copy, and adapt.</p>
   <span class="rm-count">4 topics &middot; ~37 min</span></div>
 </header>
@@ -1452,7 +1449,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="actions" id="area-actions">
 <header class="rm-head">
-  <span class="rm-num">05</span>
   <div><h2>Actions & extensibility</h2><p>Turning your own code into something the agent can run, and making its answers richer.</p>
   <span class="rm-count">4 topics &middot; ~31 min</span></div>
 </header>
@@ -1500,7 +1496,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="api" id="area-api">
 <header class="rm-head">
-  <span class="rm-num">06</span>
   <div><h2>APIs & integration</h2><p>Reaching the agent from outside Salesforce, and calling models directly.</p>
   <span class="rm-count">7 topics &middot; ~62 min</span></div>
 </header>
@@ -1578,7 +1573,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="ops" id="area-ops">
 <header class="rm-head">
-  <span class="rm-num">07</span>
   <div><h2>Delivery & operations</h2><p>Getting it into version control, testing it, shipping it, and watching it in production.</p>
   <span class="rm-count">5 topics &middot; ~47 min</span></div>
 </header>
@@ -1636,7 +1630,6 @@ td code{font-size:12.6px}
 </div></section>
 <section class="rm-stage" data-area="applied" id="area-applied">
 <header class="rm-head">
-  <span class="rm-num">08</span>
   <div><h2>Applied</h2><p>Putting it together on a real project, plus recall material.</p>
   <span class="rm-count">4 topics &middot; ~39 min</span></div>
 </header>
@@ -4519,8 +4512,12 @@ testCases:
   });
 
   $$('.rm-node').forEach(function (node) {
-    node.addEventListener('click', function () { location.hash = '#/t/' + node.dataset.id; });
+    node.addEventListener('click', function (e) {
+      if (e.target.closest('[data-done]')) return;
+      location.hash = '#/t/' + node.dataset.id;
+    });
     node.addEventListener('keydown', function (e) {
+      if (e.target !== node) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#/t/' + node.dataset.id; }
     });
   });
