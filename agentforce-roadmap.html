@@ -805,6 +805,184 @@ td code{font-size:12.6px}
   .rate{justify-content:center}
   .gloss{max-width:min(310px,calc(100vw - 32px))}
 }
+
+/* ================================================================ TRACE
+   "Trace a claim": one warranty conversation, stepped turn by turn,
+   with the concept that does the work lit up beside it.
+   Rails reuse the site motif: logic = violet, model = teal,
+   platform = amber.
+   ===================================================================== */
+#view-trace .wrap{max-width:1240px;padding-top:40px}
+.tr-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 48px;align-items:end;margin:0 0 26px}
+.tr-head .lede{margin-bottom:0}
+.tr-aside{padding-bottom:4px}
+.tr-head h1{margin:0 0 12px;font:800 clamp(30px,3.6vw,44px)/1.04 var(--ff-display);
+  letter-spacing:-.04em;color:var(--text-strong);text-wrap:balance}
+.tr-head .lede{margin-bottom:14px}
+.tr-note{margin:0;font-size:14px;line-height:1.55;color:var(--dimmer);max-width:68ch}
+.tr-note b{color:var(--dim);font-weight:500}
+
+.tr-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;
+  font-size:14px;color:var(--dim)}
+.tr-legend li{display:flex;align-items:center;gap:9px}
+.tr-legend i{width:3px;height:16px;border-radius:2px;flex:none}
+
+.rail-logic{--rail:var(--violet-hi);--rail-soft:var(--violet-soft)}
+.rail-model{--rail:var(--teal);--rail-soft:var(--teal-soft)}
+.rail-platform{--rail:var(--amber);--rail-soft:var(--amber-soft)}
+.tr-legend i,.tr-dot{background:var(--rail)}
+
+.tr-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+
+/* ------------------------------------------------------------ messages */
+.tr-phone{background:#000;border:1px solid var(--line-solid);border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;height:clamp(480px,calc(100vh - 340px),680px);
+  position:sticky;top:84px}
+.tr-phone-head{display:flex;align-items:center;gap:11px;padding:13px 16px;
+  border-bottom:1px solid #FFFFFF14;background:#111113}
+.tr-avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--violet),var(--teal));color:#fff;
+  font:800 13px var(--ff-display)}
+.tr-phone-head div b{display:block;font:600 14.5px/1.2 var(--ff-body);color:var(--text-strong)}
+.tr-phone-head div span{display:block;font-size:12.5px;color:var(--dimmer)}
+
+.tr-chat{flex:1;overflow-y:auto;padding:18px 14px 22px;display:flex;flex-direction:column;gap:6px;
+  scroll-behavior:smooth;scrollbar-width:thin;
+  font:400 15.5px/1.38 -apple-system,BlinkMacSystemFont,"SF Pro Text",var(--ff-body)}
+.tr-empty{margin:auto;text-align:center;color:var(--dimmer);font:400 14px/1.5 var(--ff-body);max-width:26ch}
+
+.tr-msg{max-width:78%;padding:8px 13px;border-radius:19px;word-wrap:break-word;
+  transition:opacity .3s ease}
+.tr-msg.c{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:6px}
+.tr-msg.a{align-self:flex-start;background:#26262A;color:#EDEDF0;border-bottom-left-radius:6px}
+.tr-msg + .tr-msg.c,.tr-msg + .tr-msg.a{margin-top:2px}
+.tr-sys + .tr-msg,.tr-msg + .tr-sys{margin-top:10px}
+.tr-sys{align-self:center;display:flex;align-items:center;gap:7px;padding:3px 0;
+  font:500 12.5px var(--ff-mono);color:var(--dimmer);transition:opacity .3s ease}
+.tr-sys .tr-dot{width:7px;height:7px;border-radius:50%}
+
+.tr-chat .old{opacity:.42}
+.tr-chat .now{animation:trIn .42s cubic-bezier(.2,.8,.2,1) both}
+.tr-chat .now:nth-child(n){animation-delay:calc(var(--i,0) * 160ms)}
+@keyframes trIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.tr-pick{margin-top:9px;border-radius:13px;overflow:hidden;background:#1B1B1E}
+.tr-pick div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:14.5px}
+.tr-pick div + div{border-top:1px solid #FFFFFF12}
+.tr-pick small{color:var(--dimmer);font-size:12.5px}
+.tr-pick .sel{background:#0A84FF26;color:#fff}
+
+.tr-photo{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.tr-photo svg{flex:none}
+.tr-photo span{font-size:13.5px;opacity:.9}
+
+.tr-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:19px;background:#26262A}
+.tr-typing i{width:7px;height:7px;border-radius:50%;background:#8E8E93;animation:trDot 1s infinite}
+.tr-typing i:nth-child(2){animation-delay:.15s}.tr-typing i:nth-child(3){animation-delay:.3s}
+@keyframes trDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+.tr-ctl{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #FFFFFF14;background:#111113}
+.tr-ctl .tr-count{margin-right:auto;font:500 13.5px var(--ff-body);color:var(--dim);font-variant-numeric:tabular-nums}
+.tr-ctl .btn{padding:8px 14px;font-size:14px}
+.tr-ctl .btn[disabled]{opacity:.38;pointer-events:none}
+.tr-play svg{margin-right:6px}
+
+/* -------------------------------------------------------------- panel */
+.tr-panel{min-width:0}
+.tr-now{position:relative;background:var(--surface);border:1px solid var(--line-solid);border-radius:var(--r-lg);
+  padding:24px 26px 24px 30px;overflow:hidden}
+.tr-now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rail);
+  transition:background .3s ease}
+.tr-now .tr-rail{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:500 14px var(--ff-body);color:var(--rail)}
+.tr-now h2{margin:0 0 10px;font:800 clamp(24px,2.6vw,32px)/1.08 var(--ff-display);letter-spacing:-.03em;
+  color:var(--text-strong);text-wrap:balance}
+.tr-now p{margin:0 0 16px;font-size:16.5px;line-height:1.62;color:var(--text);max-width:62ch}
+.tr-now p code,.tr-now p .v{font:500 14px var(--ff-mono);color:var(--text-strong);background:var(--raise);
+  padding:1px 6px;border-radius:5px}
+.tr-swap{animation:trSwap .36s ease both}
+@keyframes trSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.tr-code{margin:0 0 16px;background:var(--bg);border:1px solid var(--line-solid);border-radius:var(--r);
+  padding:14px 16px;overflow-x:auto;font:400 13.5px/1.6 var(--ff-mono);color:#C9CBD3;tab-size:4}
+.tr-code .k{color:var(--violet-hi)}
+.tr-code .r{color:#B4BCFF}
+.tr-code .p{color:var(--teal)}
+.tr-code .c{color:var(--dimmer)}
+.tr-code .s{color:#E6C08A}
+
+.tr-masked{margin:0 0 16px;display:grid;gap:8px}
+.tr-masked div{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline;
+  padding:10px 14px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line-solid);font-size:14.5px}
+.tr-masked span{color:var(--dim);font-size:13.5px}
+.tr-masked mark{background:var(--amber-soft);color:var(--amber);padding:0 5px;border-radius:4px;font:500 13.5px var(--ff-mono)}
+
+.tr-expect{margin:0 0 16px;display:grid;gap:0;border:1px solid var(--line-solid);border-radius:var(--r);overflow:hidden}
+.tr-expect > div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 14px;font-size:14.5px;background:var(--bg)}
+.tr-expect > div + div{border-top:1px solid var(--line)}
+.tr-expect span{color:var(--dim)}
+.tr-expect code{font:500 13.5px var(--ff-mono);color:var(--text-strong)}
+
+.tr-read{display:flex;flex-wrap:wrap;gap:8px}
+.tr-read a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px;text-decoration:none;
+  border:1px solid var(--line-solid);background:var(--surface2);color:var(--text-strong);font:500 14.5px var(--ff-body)}
+.tr-read a:hover{border-color:var(--rail);color:var(--text-strong)}
+.tr-read a small{color:var(--dim);font-size:13px;font-weight:400}
+
+.tr-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tr-steps button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;
+  border-radius:10px;border:1px solid transparent;background:none;color:var(--dimmer);cursor:pointer;
+  font:500 14.5px/1.3 var(--ff-body);transition:background .2s,color .2s,border-color .2s}
+.tr-steps button:hover{background:var(--surface);color:var(--text)}
+.tr-steps .tr-n{flex:none;width:22px;font:500 12.5px var(--ff-mono);font-variant-numeric:tabular-nums;color:var(--dimmer)}
+.tr-steps .tr-dot{width:8px;height:8px;border-radius:50%;flex:none;opacity:.3;transition:opacity .2s,box-shadow .2s}
+.tr-steps .past{color:var(--dim)}
+.tr-steps .past .tr-dot{opacity:.9}
+.tr-steps [aria-current="step"]{background:var(--surface);border-color:var(--line-solid);color:var(--text-strong)}
+.tr-steps [aria-current="step"] .tr-dot{opacity:1;box-shadow:0 0 0 4px var(--rail-soft)}
+
+.tr-hero-link{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 30px;font-size:15px;color:var(--dim)}
+
+@media (max-width:980px){
+  .tr-head{grid-template-columns:1fr}
+  .tr-grid{grid-template-columns:1fr}
+  .tr-phone{position:relative;top:0;height:min(560px,62vh);min-height:420px}
+  .tr-steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #view-trace .wrap{padding:26px 16px 80px}
+  .tr-now{padding:20px 18px 20px 22px}
+  .tr-masked div,.tr-expect > div{grid-template-columns:1fr;gap:2px}
+  .tr-ctl .btn{padding:8px 11px}
+  .tr-play span{display:none}
+  .tr-play svg{margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tr-chat{scroll-behavior:auto}
+  .tr-chat .now,.tr-swap{animation:none}
+}
+
+
+/* warranty callout on topic pages */
+.wc-box{margin:30px 0 26px;padding:18px 20px 18px 20px;border-radius:var(--r-lg);border:1px solid var(--line-solid);
+  background:linear-gradient(120deg,#0A84FF14,transparent 55%),var(--surface)}
+.wc-head{display:flex;align-items:center;gap:10px;margin:0 0 8px !important}
+.wc-head b{font:700 16px var(--ff-display);letter-spacing:-.01em;color:var(--text-strong)}
+.wc-av{width:26px;height:26px;font-size:11px}
+.wc-s{margin-left:auto;font-size:13px;color:var(--dimmer);white-space:nowrap}
+.wc-head{max-width:none !important}
+.wc-box > p{margin:0 0 14px;color:var(--text)}
+.wc-box .btn{text-decoration:none}
+
+/* topbar: keep four tabs and search usable on phones */
+@media (max-width:640px){
+  .topbar{gap:8px;padding:0 12px}
+  .brand-txt{display:none}
+  .brand{margin-right:0}
+  .prog{display:none}
+  .search-open{min-width:0;width:36px;padding:0;justify-content:center}
+  .search-open span,.search-open kbd{display:none}
+  .viewbar button{padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -821,6 +999,7 @@ td code{font-size:12.6px}
     <button role="tab" data-view="roadmap" aria-selected="true">Roadmap</button>
     <button role="tab" data-view="tree" aria-selected="false">Tree</button>
     <button role="tab" data-view="study" aria-selected="false">Study<span class="duedot" hidden></span></button>
+    <button role="tab" data-view="trace" aria-selected="false">Trace</button>
   </div>
 
   <span style="flex:1"></span>
@@ -869,6 +1048,9 @@ td code{font-size:12.6px}
           <span><i class="sw-prompt"></i>Prompt text is assembled, then sent</span>
         </div>
       </div>
+
+      <p class="tr-hero-link">See both rails at work in a real agent, one turn at a time.
+        <a class="btn small" href="#/trace">Trace a warranty claim</a></p>
 
       <div class="pathpick" role="group" aria-label="Highlight a learning path">
         <span>Learning path</span>
@@ -1533,6 +1715,50 @@ td code{font-size:12.6px}
   </div>
 </section>
 
+<!-- ============================================================== TRACE -->
+<section class="view" id="view-trace">
+  <div class="wrap">
+    <div class="tr-head">
+      <div>
+      <h1>Follow one warranty claim through the agent</h1>
+      <p class="lede">A customer messages the <b>Warranty Claims Agent</b> about a broken blender.
+      Step through the conversation and watch which part of Agentforce does the work at each turn,
+      and which rail it runs on.</p>
+      </div>
+      <div class="tr-aside">
+      <p class="tr-note"><b>Sample conversation.</b> The agent, its Apple Messages for Business channel and its three
+      context variables are real. Subagent and action names, products and replies are illustrative.</p>
+      <ul class="tr-legend">
+        <li class="rail-logic"><i></i>Logic you control</li>
+        <li class="rail-model"><i></i>Language the model interprets</li>
+        <li class="rail-platform"><i></i>Platform and channel</li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="tr-grid">
+      <div class="tr-phone">
+        <div class="tr-phone-head">
+          <span class="tr-avatar" aria-hidden="true">W</span>
+          <div><b>Warranty Claims Agent</b><span>Apple Messages for Business</span></div>
+        </div>
+        <div class="tr-chat" aria-label="Conversation so far" tabindex="0"></div>
+        <div class="tr-ctl">
+          <span class="tr-count" aria-live="polite"></span>
+          <button class="btn small tr-prev" aria-label="Previous step">Back</button>
+          <button class="btn small tr-play" aria-pressed="false"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span>Play</span></button>
+          <button class="btn primary small tr-next">Next turn</button>
+        </div>
+      </div>
+
+      <div class="tr-panel">
+        <div class="tr-now" aria-live="polite"></div>
+        <ol class="tr-steps" aria-label="Concepts in this conversation"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================== TOPIC -->
 <section class="view" id="view-topic">
   <div class="topicwrap">
@@ -1597,7 +1823,7 @@ td code{font-size:12.6px}
 
 <div class="box note-box"><span class="tag tag-note">Explanation</span><p><b>When Agentforce is the wrong tool.</b> Being honest about this matters more than it might seem, because it is the question an architect will actually be asked. If the task is fully deterministic — a nightly batch, a validation rule, an integration mapping — a flow or Apex job is cheaper, faster, and easier to test. If the task needs generation but no conversation, a prompt template invoked from a flow is a much smaller thing to own than an agent. Agentforce earns its cost when you need <em>conversation plus judgement plus action</em> together. Each Agent API call also consumes Einstein credits, so a chatty agent doing work a flow could do is a recurring bill, not a one-off.</p></div>
 
-<h2 id="mental-model--revision-notes">Revision notes</h2>
+<aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Both rails are visible in a single claim. Logic decides whether the blender is still under warranty and whether the claim tool is even available. The model decides which job the customer wants and how to word each reply. Step through it and watch the colour of each turn change.</p><a class="btn small" href="#/trace/1">See it at turn 1 of the trace</a></aside><h2 id="mental-model--revision-notes">Revision notes</h2>
 <ul>
 <li>Two rails: <code>-&gt;</code> logic runs before the model; <code>|</code> prompt text is what the model reads.</li>
 <li>Every turn starts at <code>start_agent</code>. Subagents are parsed top to bottom, and the prompt is assembled during that parse.</li>
@@ -1736,7 +1962,7 @@ td code{font-size:12.6px}
 
 <div class="box note-box"><span class="tag tag-note">Explanation</span><p>That last point deserves emphasis because it is where most agent security incidents will come from. An instruction in your prompt is a <em>request</em> to the model. A condition in your logic rail is an <em>enforcement</em>. Anything that matters — entitlement, authorisation, spend limits — must live on the logic rail or inside the action's own code, never in prompt text. If the only thing stopping a bad outcome is a sentence asking the model not to do it, you have a vulnerability, not a control.</p></div>
 
-<h2 id="trust-layer--revision-notes">Revision notes</h2>
+<aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>When the customer types a delivery address and phone number, masking (where configured) sends placeholders to the model instead. It can still reply sensibly, but any check on those values, such as matching the address on file, belongs in an action.</p><a class="btn small" href="#/trace/7">See it at turn 7 of the trace</a></aside><h2 id="trust-layer--revision-notes">Revision notes</h2>
 <ul>
 <li>Path: grounding &rarr; masking &rarr; inference under zero retention &rarr; demasking &rarr; toxicity scoring &rarr; audit and feedback.</li>
 <li>The model never sees masked values, so it cannot reason about them. Comparisons on sensitive data belong in actions.</li>
@@ -1836,7 +2062,7 @@ td code{font-size:12.6px}
 <li><b>Gate with <code>available when</code>, not with prompt pleading.</b> Conditions are enforcement; instructions are requests.</li>
 <li><b>Name in <code>snake_case</code>.</b> Names must start with a letter, contain only alphanumerics and underscores, not end in an underscore, not contain consecutive underscores, and stay under 80 characters.</li>
 <li><b>Global variables for cross-subagent facts only.</b> Everything else creates coupling you will have to reason about later.</li>
-</ul><h2 id="agent-anatomy--anti-patterns">Anti-patterns</h2><table><thead><tr><th>Anti-pattern</th><th>Why it hurts</th><th>Instead</th></tr></thead><tbody><tr><td>One giant subagent</td><td>The router has nothing to choose between, and every prompt carries every tool</td><td>Split by job; let descriptions do the routing</td></tr><tr><td>Overlapping descriptions</td><td>Routing becomes non-deterministic in a way you cannot debug</td><td>Make descriptions mutually exclusive; state exclusions explicitly</td></tr><tr><td>Security rules written as prompt text</td><td>The model can be talked out of them</td><td><code>available when</code>, plus checks inside the action code</td></tr><tr><td>Deep transition chains</td><td>Transitions do not return, so users get stranded</td><td>Flatten; return to the router, or use <code>@subagent.x</code> which does return</td></tr><tr><td>Everything global and mutable</td><td>Any subagent can corrupt any other's state</td><td>Scope tightly; omit <code>mutable</code> where a value should not change</td></tr></tbody></table><h2 id="agent-anatomy--revision-notes">Revision notes</h2><ul>
+</ul><h2 id="agent-anatomy--anti-patterns">Anti-patterns</h2><table><thead><tr><th>Anti-pattern</th><th>Why it hurts</th><th>Instead</th></tr></thead><tbody><tr><td>One giant subagent</td><td>The router has nothing to choose between, and every prompt carries every tool</td><td>Split by job; let descriptions do the routing</td></tr><tr><td>Overlapping descriptions</td><td>Routing becomes non-deterministic in a way you cannot debug</td><td>Make descriptions mutually exclusive; state exclusions explicitly</td></tr><tr><td>Security rules written as prompt text</td><td>The model can be talked out of them</td><td><code>available when</code>, plus checks inside the action code</td></tr><tr><td>Deep transition chains</td><td>Transitions do not return, so users get stranded</td><td>Flatten; return to the router, or use <code>@subagent.x</code> which does return</td></tr><tr><td>Everything global and mutable</td><td>Any subagent can corrupt any other's state</td><td>Scope tightly; omit <code>mutable</code> where a value should not change</td></tr></tbody></table><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>In the sample trace, the agent is a router plus two subagents: one registers products, one files claims, with an escalation subagent for anything else. Each subagent owns its own instructions and actions. Turn 2 shows the router handing over.</p><a class="btn small" href="#/trace/2">See it at turn 2 of the trace</a></aside><h2 id="agent-anatomy--revision-notes">Revision notes</h2><ul>
 <li>Agent holds config, access, language, connection, variables, one <code>start_agent</code>, many <code>subagent</code> blocks.</li>
 <li>Each subagent holds description, actions, reasoning (instructions + tools), and optional <code>after_reasoning</code>.</li>
 <li>Routing = model chooses from descriptions; <code>available when</code> decides what is on the menu.</li>
@@ -2104,7 +2330,7 @@ else:
 <li><b>Use variables as a cache.</b> Guard expensive lookups with an emptiness check.</li>
 <li><b>Model state explicitly.</b> A <code>CurrentState</code> string makes multi-step flows readable and testable, rather than inferring position from which values happen to be set.</li>
 <li><b>Prefer linked variables to asking.</b> Anything the session already knows should not be a question.</li>
-</ul><h2 id="ascript-variables--common-mistakes">Common mistakes</h2><table><thead><tr><th>Mistake</th><th>Result</th></tr></thead><tbody><tr><td><code>true</code> instead of <code>True</code></td><td>The condition never matches; the branch silently never fires</td></tr><tr><td>Checking only <code>== ""</code></td><td>Passes for empty, misses never-set (<code>None</code>)</td></tr><tr><td>Giving a linked variable a default</td><td>Invalid — linked variables cannot have one</td></tr><tr><td>Expecting <code>user_input</code> to hold history</td><td>It holds only the latest utterance</td></tr><tr><td>Marking everything <code>External</code></td><td>Unnecessary API-writable surface</td></tr><tr><td>Using <code>number</code> for currency comparisons</td><td>Floating-point precision surprises</td></tr></tbody></table><h2 id="ascript-variables--revision-notes">Revision notes</h2><ul>
+</ul><h2 id="ascript-variables--common-mistakes">Common mistakes</h2><table><thead><tr><th>Mistake</th><th>Result</th></tr></thead><tbody><tr><td><code>true</code> instead of <code>True</code></td><td>The condition never matches; the branch silently never fires</td></tr><tr><td>Checking only <code>== ""</code></td><td>Passes for empty, misses never-set (<code>None</code>)</td></tr><tr><td>Giving a linked variable a default</td><td>Invalid — linked variables cannot have one</td></tr><tr><td>Expecting <code>user_input</code> to hold history</td><td>It holds only the latest utterance</td></tr><tr><td>Marking everything <code>External</code></td><td>Unnecessary API-writable surface</td></tr><tr><td>Using <code>number</code> for currency comparisons</td><td>Floating-point precision surprises</td></tr></tbody></table><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The channel fills three context variables before the first message: <code>$Context.RoutableId</code>, <code>$Context.EndUserId</code> and <code>$Context.ContactId</code>. These are the real ones on the agent. Everything else (the chosen product, the fault, whether a photo arrived) lives in ordinary variables set as the claim goes on.</p><a class="btn small" href="#/trace/1">See it at turn 1 of the trace</a></aside><h2 id="ascript-variables--revision-notes">Revision notes</h2><ul>
 <li>Three kinds: custom (default + mutable), linked (from a source, no default, no object/list), system (read-only).</li>
 <li><code>@variables.x</code> in logic; <code>{!@variables.x}</code> in prompt text.</li>
 <li>Types: string, number (double), boolean (<code>True</code>/<code>False</code>), object, date, list[type]. <code>id</code> deprecated.</li>
@@ -2225,7 +2451,7 @@ reasoning:
 <li><b>Chain what always goes together.</b></li>
 <li><b>Keep the implementation in one place</b> and let per-subagent action definitions point to the same target.</li>
 <li><b>Return structured outputs, not prose.</b> An action that returns a paragraph is hard to branch on; one that returns typed fields is easy.</li>
-</ul><h2 id="ascript-actions--anti-patterns">Anti-patterns</h2><table><thead><tr><th>Anti-pattern</th><th>Why it hurts</th><th>Instead</th></tr></thead><tbody><tr><td>Expensive <code>run</code> with no <code>if</code> guard</td><td>Fires every turn of the subagent</td><td>Guard with a condition, or expose as a tool</td></tr><tr><td>Action description copied from the flow name</td><td>The model cannot tell it apart from its siblings</td><td>Describe behaviour and boundaries</td></tr><tr><td>Returning one giant string</td><td>Nothing to branch on; large context</td><td>Typed output parameters</td></tr><tr><td>Letting the model slot-fill a record ID</td><td>It will occasionally invent a plausible ID</td><td>Bind from a variable set by a lookup action</td></tr><tr><td>Writes with no confirmation</td><td>One misread turn becomes a data change</td><td><code>require_user_confirmation: True</code></td></tr></tbody></table><h2 id="ascript-actions--revision-notes">Revision notes</h2><ul>
+</ul><h2 id="ascript-actions--anti-patterns">Anti-patterns</h2><table><thead><tr><th>Anti-pattern</th><th>Why it hurts</th><th>Instead</th></tr></thead><tbody><tr><td>Expensive <code>run</code> with no <code>if</code> guard</td><td>Fires every turn of the subagent</td><td>Guard with a condition, or expose as a tool</td></tr><tr><td>Action description copied from the flow name</td><td>The model cannot tell it apart from its siblings</td><td>Describe behaviour and boundaries</td></tr><tr><td>Returning one giant string</td><td>Nothing to branch on; large context</td><td>Typed output parameters</td></tr><tr><td>Letting the model slot-fill a record ID</td><td>It will occasionally invent a plausible ID</td><td>Bind from a variable set by a lookup action</td></tr><tr><td>Writes with no confirmation</td><td>One misread turn becomes a data change</td><td><code>require_user_confirmation: True</code></td></tr></tbody></table><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The sample claim uses three actions: one looks up the customer's registered products, one checks warranty eligibility, and one creates the claim. Each is called from the logic rail, with its outputs stored in variables the prompt can reference.</p><a class="btn small" href="#/trace/3">See it at turn 3 of the trace</a></aside><h2 id="ascript-actions--revision-notes">Revision notes</h2><ul>
 <li>Actions are per-subagent; importing copies. Share the target, not the definition.</li>
 <li><code>run</code> in instructions = every time, during parsing. Tool in <code>reasoning.actions</code> = model's choice, after parsing.</li>
 <li>Targets: <code>flow://</code>, <code>apex://</code>, <code>prompt://</code>.</li>
@@ -2451,7 +2677,7 @@ model_config:
 <li><b>Write detailed, unique descriptions</b>, especially where subagents are similar.</li>
 <li><b>Hide subagents based on context</b> with <code>available when</code>.</li>
 <li><b>Use conditional logic</b> to guarantee routing occurs before other processing.</li>
-</ul></div><h2 id="patterns-router--revision-notes">Revision notes</h2><ul><li>Every utterance enters at <code>start_agent</code>.</li><li>Routing quality is a function of description quality.</li><li><code>go_to_</code> prefix is the documented naming convention.</li><li>You can change the starting subagent, or drop the router entirely.</li><li>Omit a subagent from the router to make it reachable only by transition.</li></ul><section class="xref"><h2 id="patterns-router--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-blocks">Script blocks</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-filtering">Pattern: filtering with available when</a> <a href="#/t/patterns-transitions">Pattern: transitions</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-topic-selector.html" target="_blank" rel="noopener">Agent Router Strategies</a></li><li><a href="https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm" target="_blank" rel="noopener">Subagent Classification and Routing</a></li></ul></div></section></div>
+</ul></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The router offers two transitions, register a product or file a claim, and the model picks one from the customer's words. “My blender stopped working” goes to the claims subagent. Clear descriptions on each transition are what steer that choice.</p><a class="btn small" href="#/trace/2">See it at turn 2 of the trace</a></aside><h2 id="patterns-router--revision-notes">Revision notes</h2><ul><li>Every utterance enters at <code>start_agent</code>.</li><li>Routing quality is a function of description quality.</li><li><code>go_to_</code> prefix is the documented naming convention.</li><li>You can change the starting subagent, or drop the router entirely.</li><li>Omit a subagent from the router to make it reachable only by transition.</li></ul><section class="xref"><h2 id="patterns-router--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-blocks">Script blocks</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-filtering">Pattern: filtering with available when</a> <a href="#/t/patterns-transitions">Pattern: transitions</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-topic-selector.html" target="_blank" rel="noopener">Agent Router Strategies</a></li><li><a href="https://help.salesforce.com/s/articleView?id=ai.agent_topics_routing.htm" target="_blank" rel="noopener">Subagent Classification and Routing</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-overview"><em>Previous</em><b>Patterns overview</b></a><a class="pn next" href="#/t/patterns-filtering"><em>Next</em><b>Pattern: filtering with available when</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-filtering" data-id="patterns-filtering" data-area="patterns" hidden>
@@ -2489,7 +2715,7 @@ model_config:
       available when @variables.order_return_eligible == True and @variables.order_id != None</code></pre></figure><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Straight from the docs, and worth reading twice: <b>the model can call any available reasoning action, even if you don't explicitly tell it to.</b> Availability is permission. If a tool is on the list and the conversation drifts near it, it can fire. "I didn't mention it in the instructions" is not a control.</p></div><h2 id="patterns-filtering--official-tips">Official tips</h2><div class="box doc-box"><span class="tag tag-doc">From the docs</span><ul>
 <li><b>Protect against customer manipulation.</b> Filter business-sensitive features; don't rely only on prompt engineering.</li>
 <li><b>Use parentheses when nesting <code>and</code> / <code>or</code> conditions</b> so it's clear which operations evaluate first, and the script stays maintainable.</li>
-</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>Filtering constrains the <em>model</em>. It does not constrain an API caller who can set an <code>External</code> variable directly. For anything with money or data-loss consequences, re-check the same condition inside the action's Apex or flow, where the caller cannot reach.</p></div><h2 id="patterns-filtering--revision-notes">Revision notes</h2><ul><li><code>available when</code> hides a subagent or tool entirely.</li><li>Protects against both manipulation and context drift in long conversations.</li><li>The model can call any available tool whether or not you mentioned it.</li><li>Parenthesise nested <code>and</code>/<code>or</code>.</li><li>Re-verify in action code for anything consequential.</li></ul><section class="xref"><h2 id="patterns-filtering--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-tools">Tools (reasoning actions)</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a> <a href="#/t/patterns-router">Pattern: agent router</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/antipatterns">Anti-pattern catalogue</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-filtering.html" target="_blank" rel="noopener">Enforce Business Rules with Filters</a></li></ul></div></section></div>
+</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>Filtering constrains the <em>model</em>. It does not constrain an API caller who can set an <code>External</code> variable directly. For anything with money or data-loss consequences, re-check the same condition inside the action's Apex or flow, where the caller cannot reach.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The file-claim tool is <code>available when</code> the product is in warranty and the photo has arrived. Until then, the model can't see the tool at all, so it can't be talked into filing early.</p><a class="btn small" href="#/trace/8">See it at turn 8 of the trace</a></aside><h2 id="patterns-filtering--revision-notes">Revision notes</h2><ul><li><code>available when</code> hides a subagent or tool entirely.</li><li>Protects against both manipulation and context drift in long conversations.</li><li>The model can call any available tool whether or not you mentioned it.</li><li>Parenthesise nested <code>and</code>/<code>or</code>.</li><li>Re-verify in action code for anything consequential.</li></ul><section class="xref"><h2 id="patterns-filtering--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-tools">Tools (reasoning actions)</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a> <a href="#/t/patterns-router">Pattern: agent router</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/antipatterns">Anti-pattern catalogue</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-filtering.html" target="_blank" rel="noopener">Enforce Business Rules with Filters</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-router"><em>Previous</em><b>Pattern: agent router</b></a><a class="pn next" href="#/t/patterns-required-flow"><em>Next</em><b>Pattern: required workflow</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-required-flow" data-id="patterns-required-flow" data-area="patterns" hidden>
@@ -2536,7 +2762,7 @@ model_config:
 <li><b>Place required flows first.</b> Put conditional transitions at the top of instructions so they execute before anything else. If the agent transitions before reasoning, no prompt is sent to the model — prior instructions aren't used or preserved, so executing them just increases latency and, in the case of running an action, <b>can incur costs</b>.</li>
 <li><b>Use the <code>go_to_</code> prefix</b> for transition action names.</li>
 <li><b>Use descriptive names.</b> Avoid <code>tool1</code> or <code>action2</code>.</li>
-</ul></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>The cost point is the sharp edge. If you run an action <em>above</em> a conditional transition, that action executes — with all its side effects and its bill — and then everything it produced is thrown away when the transition fires. Actions above a gate are pure waste at best and duplicate writes at worst.</p></div><h2 id="patterns-required-flow--revision-notes">Revision notes</h2><ul><li>Filtering removes options; a conditional transition requires a step.</li><li>Use <code>transition to</code> (no <code>@utils.</code> prefix) inside reasoning instructions.</li><li>Put gates at the very top — no prompt is sent, so it's free.</li><li>Anything above the gate still runs and is then discarded.</li></ul><section class="xref"><h2 id="patterns-required-flow--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-filtering">Pattern: filtering with available when</a> <a href="#/t/ascript-flow">Flow of control</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a> <a href="#/t/patterns-transitions">Pattern: transitions</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-required-flow.html" target="_blank" rel="noopener">Enforce Required Workflows for a Subagent</a></li></ul></div></section></div>
+</ul></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>The cost point is the sharp edge. If you run an action <em>above</em> a conditional transition, that action executes — with all its side effects and its bill — and then everything it produced is thrown away when the transition fires. Actions above a gate are pure waste at best and duplicate writes at worst.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Eligibility is a required step: if the product is out of warranty, a conditional transition at the top of the instructions moves on before the model sees the claim prompt at all. Filtering alone would only hide the claim tool. It wouldn't force the check.</p><a class="btn small" href="#/trace/5">See it at turn 5 of the trace</a></aside><h2 id="patterns-required-flow--revision-notes">Revision notes</h2><ul><li>Filtering removes options; a conditional transition requires a step.</li><li>Use <code>transition to</code> (no <code>@utils.</code> prefix) inside reasoning instructions.</li><li>Put gates at the very top — no prompt is sent, so it's free.</li><li>Anything above the gate still runs and is then discarded.</li></ul><section class="xref"><h2 id="patterns-required-flow--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-filtering">Pattern: filtering with available when</a> <a href="#/t/ascript-flow">Flow of control</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a> <a href="#/t/patterns-transitions">Pattern: transitions</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-multi-turn">Pattern: multi-turn sequencing</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-required-flow.html" target="_blank" rel="noopener">Enforce Required Workflows for a Subagent</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-filtering"><em>Previous</em><b>Pattern: filtering with available when</b></a><a class="pn next" href="#/t/patterns-multi-turn"><em>Next</em><b>Pattern: multi-turn sequencing</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-multi-turn" data-id="patterns-multi-turn" data-area="patterns" hidden>
@@ -2579,7 +2805,7 @@ model_config:
 <li><b>Keep one responsibility per subagent.</b> Design each to validate one required answer, then move to the next step.</li>
 <li><b>Use explicit step names</b> like <code>permission</code>, <code>eligibility</code>, <code>availability</code> so routing stays readable.</li>
 <li><b>Let subagents own completion logic.</b> The subagent decides when an answer is satisfactory and keeps asking follow-ups until it is.</li>
-</ul></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Two failure modes to design against. A step with no path out is a trapped conversation — make sure every state can reach a terminal state. And because the model sets the step variable through slot filling, a badly-worded description can let it skip ahead; state the allowed next values explicitly in the instructions, as the example does.</p></div><h2 id="patterns-multi-turn--revision-notes">Revision notes</h2><ul><li>Step variable + router dispatch = a state machine.</li><li>Router transitions on the step; the subagent sets the next step via <code>@utils.setVariables</code>.</li><li>One responsibility per subagent; explicit step names.</li><li>Use the simpler required-flow pattern for a single gate.</li><li>Every state needs an exit and a terminal state.</li></ul><section class="xref"><h2 id="patterns-multi-turn--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a> <a href="#/t/ascript-variables">Variables</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a> <a href="#/t/patterns-variables">Pattern: using variables</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-multi-turn.html" target="_blank" rel="noopener">Enforce Required Workflows Through Subagents In Multi Turn Conversations</a></li></ul></div></section></div>
+</ul></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Two failure modes to design against. A step with no path out is a trapped conversation — make sure every state can reach a terminal state. And because the model sets the step variable through slot filling, a badly-worded description can let it skip ahead; state the allowed next values explicitly in the instructions, as the example does.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>A claim needs a description of the fault and a photo, gathered over several turns. The instructions ask only for whatever is still missing, so the agent never asks twice and never skips a step.</p><a class="btn small" href="#/trace/6">See it at turn 6 of the trace</a></aside><h2 id="patterns-multi-turn--revision-notes">Revision notes</h2><ul><li>Step variable + router dispatch = a state machine.</li><li>Router transitions on the step; the subagent sets the next step via <code>@utils.setVariables</code>.</li><li>One responsibility per subagent; explicit step names.</li><li>Use the simpler required-flow pattern for a single gate.</li><li>Every state needs an exit and a terminal state.</li></ul><section class="xref"><h2 id="patterns-multi-turn--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-required-flow">Pattern: required workflow</a> <a href="#/t/ascript-variables">Variables</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a> <a href="#/t/patterns-variables">Pattern: using variables</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/example-interview">Example: step-variable interview agent</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-multi-turn.html" target="_blank" rel="noopener">Enforce Required Workflows Through Subagents In Multi Turn Conversations</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-required-flow"><em>Previous</em><b>Pattern: required workflow</b></a><a class="pn next" href="#/t/patterns-fetch-data"><em>Next</em><b>Pattern: fetch data before reasoning</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-fetch-data" data-id="patterns-fetch-data" data-area="patterns" hidden>
@@ -2615,7 +2841,7 @@ model_config:
       set @variables.return_eligibility = true
       | Offer to process return using {!@actions.create_return}.
     else:
-      | Politely explain the return period has expired.</code></pre></figure><div class="box note-box"><span class="tag tag-note">Explanation</span><p>Notice <code>@variables.order_summary.days_since_order</code> — dot access into an object variable's field, in a condition. That's a capability the reference pages never spell out, and it means an action returning a structured <code>object</code> gives you branchable fields without unpacking each one into its own variable.</p></div><h2 id="patterns-fetch-data--official-tip">Official tip</h2><div class="box doc-box"><span class="tag tag-doc">From the docs</span><p><b>Avoid unnecessary calls.</b> Always check whether data exists (<code>if @variables.data == ""</code>) before making a call to fetch it.</p></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>The guard is what makes this pattern a pattern. Without it you have an unconditional callout on every turn of the subagent — and because transitions re-enter a subagent from the top, bouncing in and out will run it again each time.</p></div><h2 id="patterns-fetch-data--revision-notes">Revision notes</h2><ul><li>Actions in reasoning instructions run before the prompt is built.</li><li>Guard with an emptiness check so the fetch happens once per session.</li><li>You can branch on a field of an object variable with dot access.</li><li>Fetch &rarr; store &rarr; reference in prompt.</li></ul><section class="xref"><h2 id="patterns-fetch-data--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-actions">Actions</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-chaining">Pattern: action chaining</a> <a href="#/t/example-rag-jargon">Example: grounding with a terminology map</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-conditionals">Pattern: conditionals</a> <a href="#/t/patterns-chaining">Pattern: action chaining</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-fetch-data.html" target="_blank" rel="noopener">Fetch Data Before Reasoning</a></li></ul></div></section></div>
+      | Politely explain the return period has expired.</code></pre></figure><div class="box note-box"><span class="tag tag-note">Explanation</span><p>Notice <code>@variables.order_summary.days_since_order</code> — dot access into an object variable's field, in a condition. That's a capability the reference pages never spell out, and it means an action returning a structured <code>object</code> gives you branchable fields without unpacking each one into its own variable.</p></div><h2 id="patterns-fetch-data--official-tip">Official tip</h2><div class="box doc-box"><span class="tag tag-doc">From the docs</span><p><b>Avoid unnecessary calls.</b> Always check whether data exists (<code>if @variables.data == ""</code>) before making a call to fetch it.</p></div><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>The guard is what makes this pattern a pattern. Without it you have an unconditional callout on every turn of the subagent — and because transitions re-enter a subagent from the top, bouncing in and out will run it again each time.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Before asking which product failed, a lookup runs on the linked Contact and stores the customer's registered products in a variable. The model works from that list instead of guessing, and the emptiness check means it runs once per session.</p><a class="btn small" href="#/trace/3">See it at turn 3 of the trace</a></aside><h2 id="patterns-fetch-data--revision-notes">Revision notes</h2><ul><li>Actions in reasoning instructions run before the prompt is built.</li><li>Guard with an emptiness check so the fetch happens once per session.</li><li>You can branch on a field of an object variable with dot access.</li><li>Fetch &rarr; store &rarr; reference in prompt.</li></ul><section class="xref"><h2 id="patterns-fetch-data--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/patterns-overview">Patterns overview</a> <a href="#/t/ascript-actions">Actions</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-chaining">Pattern: action chaining</a> <a href="#/t/example-rag-jargon">Example: grounding with a terminology map</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-conditionals">Pattern: conditionals</a> <a href="#/t/patterns-chaining">Pattern: action chaining</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-fetch-data.html" target="_blank" rel="noopener">Fetch Data Before Reasoning</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-multi-turn"><em>Previous</em><b>Pattern: multi-turn sequencing</b></a><a class="pn next" href="#/t/patterns-chaining"><em>Next</em><b>Pattern: action chaining</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-chaining" data-id="patterns-chaining" data-area="patterns" hidden>
@@ -2709,7 +2935,7 @@ else:
 <li><b>Initialize variables for reliable checks.</b> Give variables default values (<code>= ""</code>, <code>= False</code>) so conditional checks work correctly.</li>
 <li><b>Use <code>is None</code> for null checks</b>, and understand it differs from <code>== ""</code>.</li>
 <li><b>Use parentheses to control evaluation order</b> and keep the script maintainable.</li>
-</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>The initialisation tip prevents a nasty class of bug. An uninitialised boolean isn't <code>False</code> — it's unset, so <code>if @variables.flag == False:</code> doesn't fire and your "default" branch never runs. Initialise every variable you intend to compare.</p></div><h2 id="patterns-conditionals--revision-notes">Revision notes</h2><ul><li><code>if</code>, <code>else if</code>, <code>else</code>. Stacked <code>if</code>s can all fire; <code>else if</code> picks one.</li><li>Conditions can gate prompts, actions, transitions, and variable assignment.</li><li><code>is None</code> ≠ <code>== ""</code>.</li><li>Initialise variables so comparisons behave.</li><li>Parenthesise nested <code>and</code>/<code>or</code>.</li></ul><section class="xref"><h2 id="patterns-conditionals--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-flow">Flow of control</a> <a href="#/t/ascript-expressions">Expressions and operators</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-fetch-data">Pattern: fetch data before reasoning</a> <a href="#/t/patterns-references">Pattern: resource references</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-conditionals.html" target="_blank" rel="noopener">Using Conditionals</a></li><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-ref-expressions.html" target="_blank" rel="noopener">Conditional Expressions</a></li></ul></div></section></div>
+</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>The initialisation tip prevents a nasty class of bug. An uninitialised boolean isn't <code>False</code> — it's unset, so <code>if @variables.flag == False:</code> doesn't fire and your "default" branch never runs. Initialise every variable you intend to compare.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>After the eligibility check, a plain <code>if</code> on <code>@variables.in_warranty</code> decides the path: out-of-warranty products transition away before any claim prompt is built.</p><a class="btn small" href="#/trace/5">See it at turn 5 of the trace</a></aside><h2 id="patterns-conditionals--revision-notes">Revision notes</h2><ul><li><code>if</code>, <code>else if</code>, <code>else</code>. Stacked <code>if</code>s can all fire; <code>else if</code> picks one.</li><li>Conditions can gate prompts, actions, transitions, and variable assignment.</li><li><code>is None</code> ≠ <code>== ""</code>.</li><li>Initialise variables so comparisons behave.</li><li>Parenthesise nested <code>and</code>/<code>or</code>.</li></ul><section class="xref"><h2 id="patterns-conditionals--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-flow">Flow of control</a> <a href="#/t/ascript-expressions">Expressions and operators</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-fetch-data">Pattern: fetch data before reasoning</a> <a href="#/t/patterns-references">Pattern: resource references</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-conditionals.html" target="_blank" rel="noopener">Using Conditionals</a></li><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-ref-expressions.html" target="_blank" rel="noopener">Conditional Expressions</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-chaining"><em>Previous</em><b>Pattern: action chaining</b></a><a class="pn next" href="#/t/patterns-references"><em>Next</em><b>Pattern: resource references</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-references" data-id="patterns-references" data-area="patterns" hidden>
@@ -2789,7 +3015,7 @@ else:
 <li><b>Use them sparingly</b> — only when you need guaranteed routing; otherwise let the model choose.</li>
 <li><b>Place transitions first</b>, so they execute before other instructions. If the agent transitions before reasoning, no prompt is sent; prior instructions aren't preserved, so executing them just adds latency and can incur costs.</li>
 <li><b>Avoid transition loops.</b> Don't let logic transition A&rarr;B and also B&rarr;A repeatedly.</li>
-</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>"Use deterministic transitions sparingly" is good advice that's easy to over-apply in the other direction. The rule I'd use: deterministic when the requirement is <em>policy</em> (verification, entitlement, a compliance step), model-chosen when the requirement is <em>intent</em> (what does this person want to do). Policy is yours; intent is theirs.</p></div><h2 id="patterns-transitions--revision-notes">Revision notes</h2><ul><li>One-way. Discards the current prompt. Re-enters the target from the top.</li><li><code>@utils.transition to</code> in <code>reasoning.actions</code>; bare <code>transition to</code> in instructions and <code>after_reasoning</code>.</li><li>Can also be chained after an action completes.</li><li>Place deterministic transitions first; watch for loops.</li></ul><section class="xref"><h2 id="patterns-transitions--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-utils">Utils</a> <a href="#/t/ascript-flow">Flow of control</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-router">Pattern: agent router</a> <a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-transitions.html" target="_blank" rel="noopener">Subagent Transitions</a></li></ul></div></section></div>
+</ul></div><div class="box note-box"><span class="tag tag-note">Explanation</span><p>"Use deterministic transitions sparingly" is good advice that's easy to over-apply in the other direction. The rule I'd use: deterministic when the requirement is <em>policy</em> (verification, entitlement, a compliance step), model-chosen when the requirement is <em>intent</em> (what does this person want to do). Policy is yours; intent is theirs.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>When the customer asks for a refund, which this agent doesn't handle, the model picks the escalation transition. The claim subagent's prompt is dropped, the escalation subagent takes over, and the variables collected so far go with it.</p><a class="btn small" href="#/trace/9">See it at turn 9 of the trace</a></aside><h2 id="patterns-transitions--revision-notes">Revision notes</h2><ul><li>One-way. Discards the current prompt. Re-enters the target from the top.</li><li><code>@utils.transition to</code> in <code>reasoning.actions</code>; bare <code>transition to</code> in instructions and <code>after_reasoning</code>.</li><li>Can also be chained after an action completes.</li><li>Place deterministic transitions first; watch for loops.</li></ul><section class="xref"><h2 id="patterns-transitions--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-utils">Utils</a> <a href="#/t/ascript-flow">Flow of control</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-router">Pattern: agent router</a> <a href="#/t/patterns-required-flow">Pattern: required workflow</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-transitions.html" target="_blank" rel="noopener">Subagent Transitions</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-references"><em>Previous</em><b>Pattern: resource references</b></a><a class="pn next" href="#/t/patterns-variables"><em>Next</em><b>Pattern: using variables</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-variables" data-id="patterns-variables" data-area="patterns" hidden>
@@ -2822,7 +3048,7 @@ else:
 <li><b>Name variables clearly</b> — <code>order_return_eligible</code>, not <code>flag1</code>.</li>
 <li><b>In reasoning instructions, assign variables to action inputs and outputs manually</b>, because the action runs before any reasoning takes place.</li>
 <li><b>Store action outputs in variables</b> when you need them in conditionals, as inputs to another action, or in other deterministic workflows.</li>
-</ul></div><h2 id="patterns-variables--revision-notes">Revision notes</h2><ul><li>Track what affects behaviour; don't store everything.</li><li>Initialise <code>""</code> for fetched text, <code>False</code> for negative flags, nothing for required values.</li><li>Descriptions should name allowed values and purpose.</li><li>Slot filling: top-level inputs only, never chained inputs.</li><li>Bind tool inputs sparingly — over-binding suppresses tool availability.</li></ul><section class="xref"><h2 id="patterns-variables--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-variables">Variables</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a> <a href="#/t/patterns-conditionals">Pattern: conditionals</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-variables.html" target="_blank" rel="noopener">Using Variables Effectively</a></li></ul></div></section></div>
+</ul></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Each answer lands in its own variable: the product, the fault, whether the photo arrived, whether the product is in warranty. Those variables are what make the later steps deterministic.</p><a class="btn small" href="#/trace/6">See it at turn 6 of the trace</a></aside><h2 id="patterns-variables--revision-notes">Revision notes</h2><ul><li>Track what affects behaviour; don't store everything.</li><li>Initialise <code>""</code> for fetched text, <code>False</code> for negative flags, nothing for required values.</li><li>Descriptions should name allowed values and purpose.</li><li>Slot filling: top-level inputs only, never chained inputs.</li><li>Bind tool inputs sparingly — over-binding suppresses tool availability.</li></ul><section class="xref"><h2 id="patterns-variables--cross-references">Cross references</h2><div class="xgrid"><div class="xcell"><h3>Depends on</h3><p class="xhint">Read these first.</p><div class="xlinks"><a href="#/t/ascript-variables">Variables</a></div></div><div class="xcell"><h3>Used by</h3><p class="xhint">Topics that build on this one.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a></div></div><div class="xcell"><h3>Related</h3><p class="xhint">Sits alongside this topic.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a> <a href="#/t/patterns-conditionals">Pattern: conditionals</a></div></div><div class="xcell"><h3>Advanced next</h3><p class="xhint">Where to go once this is solid.</p><div class="xlinks"><a href="#/t/patterns-lists">Pattern: list variables</a></div></div></div><div class="seealso"><h3>Official sources</h3><ul><li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-patterns-variables.html" target="_blank" rel="noopener">Using Variables Effectively</a></li></ul></div></section></div>
 <nav class="pagenav"><a class="pn prev" href="#/t/patterns-transitions"><em>Previous</em><b>Pattern: transitions</b></a><a class="pn next" href="#/t/patterns-lists"><em>Next</em><b>Pattern: list variables</b></a></nav>
 </article>
 <article class="topic" id="t-patterns-lists" data-id="patterns-lists" data-area="patterns" hidden>
@@ -3375,7 +3601,7 @@ public class InventoryRetriever {
 <li><b>Callouts are the usual bottleneck.</b> An action making several sequential external calls eats the agent's 120-second budget quickly.</li>
 <li><b>No long-running work.</b> If the job takes minutes, queue it and tell the customer you will follow up rather than making them wait.</li>
 <li><b>Keep payloads small.</b> Everything you return that is not filtered becomes context the agent carries for the rest of the session.</li>
-</ul><h2 id="actions-apex--testing-and-debugging">Testing and debugging</h2><ol class="steps"><li><b>Unit test the Apex directly</b> with ordinary test classes. This is the cheapest place to catch logic errors, and it is why <code>@InvocableMethod</code> is a pleasant default.</li><li><b>Test bulk behaviour</b> by passing a list of several requests and asserting that outputs line up positionally with inputs.</li><li><b>Preview the agent</b> with <code>agent preview</code> or the VS Code preview pane to see the action in a real conversation.</li><li><b>Attach the Apex Replay Debugger</b> while previewing to step through the class as the agent invokes it.</li><li><b>Check enhanced event logs</b> for what inputs actually arrived — a common surprise is an empty input from an unpopulated variable binding.</li></ol><h2 id="actions-apex--common-mistakes">Common mistakes</h2><table><thead><tr><th>Mistake</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Non-static or multiple invocable methods</td><td>Class does not surface as an action</td><td>One <code>static</code> invocable method per class</td></tr><tr><td>Returning a filtered or reordered list</td><td>Outputs attach to the wrong inputs</td><td>One output per input, in order</td></tr><tr><td>Fields not marked <code>@InvocableVariable</code></td><td>Parameter missing in Builder</td><td>Annotate every exposed field</td></tr><tr><td>Uncaught exception</td><td>The agent surfaces the generic error message</td><td>Catch and return a typed failure result</td></tr><tr><td><code>without sharing</code> by default</td><td>Agent sees records the running user should not</td><td>Declare <code>with sharing</code></td></tr><tr><td>Returning prose instead of fields</td><td>Nothing to branch on, large context</td><td>Typed outputs plus a precomputed decision</td></tr></tbody></table><h2 id="actions-apex--revision-notes">Revision notes</h2><ul>
+</ul><h2 id="actions-apex--testing-and-debugging">Testing and debugging</h2><ol class="steps"><li><b>Unit test the Apex directly</b> with ordinary test classes. This is the cheapest place to catch logic errors, and it is why <code>@InvocableMethod</code> is a pleasant default.</li><li><b>Test bulk behaviour</b> by passing a list of several requests and asserting that outputs line up positionally with inputs.</li><li><b>Preview the agent</b> with <code>agent preview</code> or the VS Code preview pane to see the action in a real conversation.</li><li><b>Attach the Apex Replay Debugger</b> while previewing to step through the class as the agent invokes it.</li><li><b>Check enhanced event logs</b> for what inputs actually arrived — a common surprise is an empty input from an unpopulated variable binding.</li></ol><h2 id="actions-apex--common-mistakes">Common mistakes</h2><table><thead><tr><th>Mistake</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Non-static or multiple invocable methods</td><td>Class does not surface as an action</td><td>One <code>static</code> invocable method per class</td></tr><tr><td>Returning a filtered or reordered list</td><td>Outputs attach to the wrong inputs</td><td>One output per input, in order</td></tr><tr><td>Fields not marked <code>@InvocableVariable</code></td><td>Parameter missing in Builder</td><td>Annotate every exposed field</td></tr><tr><td>Uncaught exception</td><td>The agent surfaces the generic error message</td><td>Catch and return a typed failure result</td></tr><tr><td><code>without sharing</code> by default</td><td>Agent sees records the running user should not</td><td>Declare <code>with sharing</code></td></tr><tr><td>Returning prose instead of fields</td><td>Nothing to branch on, large context</td><td>Typed outputs plus a precomputed decision</td></tr></tbody></table><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Whether a product is still under warranty is date arithmetic, so it lives in an Apex action that returns a boolean. The model only turns the answer into a friendly sentence. It never works out cover dates itself.</p><a class="btn small" href="#/trace/5">See it at turn 5 of the trace</a></aside><h2 id="actions-apex--revision-notes">Revision notes</h2><ul>
 <li><code>@InvocableMethod</code> on a <code>static</code> method taking and returning <code>List</code>; wrapper classes with <code>@InvocableVariable</code> fields.</li>
 <li>Output list pairs positionally with the input list — never filter or reorder.</li>
 <li>Target syntax is <code>apex://ClassName</code>.</li>
@@ -3407,7 +3633,7 @@ public class InventoryRetriever {
 <li><b>Keep components presentational.</b> Business logic belongs in the action, not in the LWC.</li>
 <li><b>Add global copy where users transcribe.</b> Reference numbers, case numbers, tracking codes.</li>
 <li><b>Check accessibility.</b> These components appear inside a conversation that may be read by a screen reader; a card with no accessible text is worse than the sentence it replaced.</li>
-</ul><h2 id="actions-ui--revision-notes">Revision notes</h2><ul>
+</ul><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The registered products come back as a list the customer taps on, not a paragraph to retype. A tap sets the product variable cleanly, so the next step never has to parse free text.</p><a class="btn small" href="#/trace/4">See it at turn 4 of the trace</a></aside><h2 id="actions-ui--revision-notes">Revision notes</h2><ul>
 <li>Lightning types improve the UI of custom actions in Lightning Experience, especially for complex inputs and outputs.</li>
 <li>Link them through an output parameter of type <code>object</code> plus <code>complex_data_type_name</code>.</li>
 <li>Global copy adds consistent copy behaviour to components in agent responses.</li>
@@ -3653,7 +3879,7 @@ public class InventoryRetriever {
 <li>Write descriptions, because the planner service reads them.</li>
 <li>Use <code>includeInPrompt</code> deliberately: values used only by logic do not need to occupy prompt space.</li>
 <li>Remember to drop <code>__c</code> when referencing custom-field-derived context variables.</li>
-</ul><h2 id="agent-api-variables--revision-notes">Revision notes</h2><ul>
+</ul><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Over Apple Messages, the platform supplies the session, the messaging user and the linked Contact as context variables, so the agent never asks the customer who they are. A custom client calling the Agent API would have to pass the same context itself.</p><a class="btn small" href="#/trace/1">See it at turn 1 of the trace</a></aside><h2 id="agent-api-variables--revision-notes">Revision notes</h2><ul>
 <li>Variables go in a <code>variables</code> array on start session, and on send message for editable ones.</li>
 <li><code>$Context</code> variables are read-only after start, except <code>$Context.EndUserLanguage</code>.</li>
 <li>Drop <code>__c</code> for custom-field-derived context variables.</li>
@@ -3960,7 +4186,7 @@ testCases:
 <li>Seed the data your tests assume, or they will fail for reasons unrelated to the agent.</li>
 <li>Unit-test Apex actions separately and fast; that is where logic bugs should be caught.</li>
 <li>Expect a small amount of variance. A single flaky run is not necessarily a regression — but an assertion that is flaky <em>every</em> run is testing the wrong thing.</li>
-</ul><h2 id="testing--revision-notes">Revision notes</h2><ul>
+</ul><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>The sample claim turns straight into a test case: the opening message, the expected subagent, the expected actions and what the reply should and shouldn't do. Then the next change can't quietly break claims.</p><a class="btn small" href="#/trace/10">See it at turn 10 of the trace</a></aside><h2 id="testing--revision-notes">Revision notes</h2><ul>
 <li>Three surfaces: Testing Center (UI, CSV), Agentforce DX (CLI, YAML), Testing API (code, XML). DX and API support custom evaluations.</li>
 <li>Loop: <code>agent generate test-spec</code> &rarr; customise &rarr; <code>agent test create</code> &rarr; <code>agent test run</code> &rarr; preview and debug &rarr; CI.</li>
 <li>Assert on <code>expectedTopic</code>, <code>expectedActions</code>, and <code>expectedOutcome</code> — not exact wording.</li>
@@ -3983,7 +4209,7 @@ testCases:
 <li><b>Error rates by status code</b>, especially 423 (a client concurrency bug) and 500 timeouts (an action performance problem).</li>
 <li><b>Credit consumption per conversation</b>, so cost surprises arrive as a trend rather than as an invoice.</li>
 <li><b>Action failure rates</b>, per action.</li>
-</ul><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Decide what goes into enhanced event logs before enabling them in production. Richer conversation logging is genuinely useful for debugging and is also a larger store of customer-supplied text — which may include things customers should not have typed. Check it against your retention and data handling policy rather than discovering the question during an audit.</p></div><h2 id="observability--revision-notes">Revision notes</h2><ul>
+</ul><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Decide what goes into enhanced event logs before enabling them in production. Richer conversation logging is genuinely useful for debugging and is also a larger store of customer-supplied text — which may include things customers should not have typed. Check it against your retention and data handling policy rather than discovering the question during an audit.</p></div><aside class="wc-box" aria-label="In the Warranty Claims Agent"><p class="wc-head"><span class="tr-avatar wc-av" aria-hidden="true">W</span><b>In the Warranty Claims Agent</b><span class="wc-s">Sample trace</span></p><p>Every turn of the sample claim leaves a trace: which subagent ran, which actions fired, what the model saw. If a customer reports a wrong answer, that trace is the first place to look.</p><a class="btn small" href="#/trace/10">See it at turn 10 of the trace</a></aside><h2 id="observability--revision-notes">Revision notes</h2><ul>
 <li>Enable enhanced event logs deliberately — off by default, and a data-handling decision in production.</li>
 <li>Session tracing export gives one unified JSON view of a full session.</li>
 <li>Capture <code>externalSessionKey</code>, <code>sessionId</code>, <code>traceId</code>, <code>planId</code>, <code>feedbackId</code>.</li>
@@ -4203,6 +4429,7 @@ testCases:
       b.setAttribute('aria-selected', String(b.dataset.view === view));
     });
     if (view === 'roadmap') requestAnimationFrame(drawWires);
+    if (view !== 'trace' && window.AFTrace) window.AFTrace.leave();
   }
 
   function openTopic(id, anchor) {
@@ -4224,6 +4451,7 @@ testCases:
     if (parts[0] === 't' && parts[1]) return openTopic(parts[1], parts[2]);
     if (parts[0] === 'tree') return show('tree');
     if (parts[0] === 'study') return show('study');
+    if (parts[0] === 'trace') { show('trace'); if (window.AFTrace) window.AFTrace.open(parts[1]); return; }
     if (parts[0] === 'area' && parts[1]) {
       show('roadmap');
       var el = document.getElementById('area-' + parts[1]);
@@ -4837,5 +5065,316 @@ testCases:
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
+<script>(function () {
+  'use strict';
+  var view = document.getElementById('view-trace');
+  if (!view) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* ---------------------------------------------------------------- story
+     Each step adds messages to the chat and names the one concept doing
+     the work. rail: logic | model | platform.
+     msg kinds: c = customer, a = agent, s = system line.                */
+  var STEPS = [
+    {
+      concept: 'Context variables', rail: 'platform',
+      msgs: [
+        { k: 's', t: 'Session opened over Apple Messages' },
+        { k: 'c', t: 'Hi, my blender stopped working last week. Is it still under warranty?' }
+      ],
+      body: 'Before the agent reads a word, the channel fills three context variables: the messaging session, ' +
+            'the Apple Messages user, and the Contact linked to them. Nobody asks the customer who they are. ' +
+            'These three are the real variables on the Warranty Claims Agent.',
+      code: '# Filled by the channel, never by the model\n' +
+            '$Context.RoutableId    # messaging session\n' +
+            '$Context.EndUserId     # Apple Messages user\n' +
+            '$Context.ContactId     # linked Contact record',
+      read: ['ascript-variables', 'agent-api-variables']
+    },
+    {
+      concept: 'Routing to a subagent', rail: 'model',
+      msgs: [{ k: 's', t: 'Routed to File_Claim' }],
+      body: 'The agent has two jobs: register a product, or file a claim. The router gives the model both ' +
+            'as transition tools, and the model reads "stopped working" as a claim. ' +
+            'This is a language decision, so the description on each tool is what steers it.',
+      code: 'start_agent agent_router:\n' +
+            '    reasoning:\n' +
+            '        actions:\n' +
+            '            go_to_register: @utils.transition to @subagent.Register_Product\n' +
+            '                description: "Register a new product for warranty cover."\n' +
+            '            go_to_claim: @utils.transition to @subagent.File_Claim\n' +
+            '                description: "Something is broken and the customer wants it fixed."',
+      read: ['patterns-router', 'patterns-transitions']
+    },
+    {
+      concept: 'Fetch data before reasoning', rail: 'logic',
+      msgs: [{ k: 'a', t: 'Sorry to hear that. I can see two products registered to you. Which one is it?',
+               pick: [['Blender Pro 900', 'Bought Mar 2025'], ['Burr Coffee Grinder', 'Bought Aug 2023']] }],
+      body: 'The model never guesses what the customer owns. A lookup runs first, keyed on the linked Contact, ' +
+            'and its result is stored in a variable before any prompt is built. The guard means it runs once, ' +
+            'not on every turn.',
+      code: 'subagent File_Claim:\n' +
+            '    reasoning:\n' +
+            '        instructions: ->\n' +
+            '            if @variables.products == "":\n' +
+            '                run @actions.get_registered_products\n' +
+            '                    with contact_id = @variables.contact_id\n' +
+            '                    set @variables.products = @outputs.products\n\n' +
+            '            | Ask which of {!@variables.products} has the fault.',
+      read: ['patterns-fetch-data', 'ascript-actions']
+    },
+    {
+      concept: 'Rich responses', rail: 'platform',
+      msgs: [{ k: 'c', t: 'Blender Pro 900', picked: 0 }],
+      body: 'The two products came back as a list the customer can tap, not a paragraph to retype. ' +
+            'A tap returns a clean value, so the next step gets <span class="v">product_id</span> ' +
+            'without the model parsing free text.',
+      code: '# The tap sets the variable directly\n' +
+            'set @variables.product_id = @outputs.selected_product',
+      read: ['actions-ui']
+    },
+    {
+      concept: 'Deterministic eligibility check', rail: 'logic',
+      msgs: [{ k: 'a', t: 'Good news: your Blender Pro 900 is covered until 14 March 2027.' }],
+      body: 'Whether a product is still in warranty is arithmetic on a purchase date, so it belongs in an ' +
+            'action, not in the prompt. An Apex action returns a boolean, and a plain condition decides ' +
+            'what happens next. The model only puts the answer into words.',
+      code: 'run @actions.check_warranty\n' +
+            '    with product_id = @variables.product_id\n' +
+            '    set @variables.in_warranty = @outputs.in_warranty\n\n' +
+            'if @variables.in_warranty == False:\n' +
+            '    transition to @subagent.Out_Of_Warranty\n\n' +
+            '| Tell the customer their cover runs until {!@variables.cover_end}.',
+      read: ['actions-apex', 'patterns-conditionals']
+    },
+    {
+      concept: 'Multi-turn sequencing', rail: 'model',
+      msgs: [
+        { k: 'a', t: 'What is happening with it?' },
+        { k: 'c', t: 'There was a burning smell and now the motor won\u2019t start at all.' },
+        { k: 'a', t: 'Thanks. Could you send a photo of the base, with the serial label showing?' },
+        { k: 'c', photo: 'IMG_4471.jpg' }
+      ],
+      body: 'A claim needs a description and a photo, collected over several turns. Each answer lands in ' +
+            'its own variable, and the instructions ask only for what is still missing, so the agent ' +
+            'never asks twice and never skips a step.',
+      code: 'if @variables.fault == "":\n' +
+            '    | Ask what is wrong with the product.\n' +
+            'else:\n' +
+            '    if @variables.photo_received == False:\n' +
+            '        | Ask for a photo of the base with the serial label.',
+      read: ['patterns-multi-turn', 'patterns-variables']
+    },
+    {
+      concept: 'Trust Layer masking', rail: 'platform',
+      msgs: [{ k: 'c', t: 'Can the replacement go to 42 Elm Street, Leeds? My number is 07700 900142.' }],
+      body: 'Where masking is configured, sensitive values are swapped for placeholders before the prompt ' +
+            'leaves Salesforce, and swapped back on the way out. The model can still write a sensible reply, ' +
+            'but it cannot compare or check a masked value. That work belongs in an action.',
+      masked: [
+        ['Customer typed', '42 Elm Street, Leeds \u00b7 07700 900142'],
+        ['Model receives', '<mark>[ADDRESS_1]</mark> \u00b7 <mark>[PHONE_1]</mark>']
+      ],
+      read: ['trust-layer']
+    },
+    {
+      concept: 'Filtering with available when', rail: 'logic',
+      msgs: [
+        { k: 'a', t: 'Here is your claim: Blender Pro 900, motor failure after burning smell, photo attached, replacement to your address. Shall I file it?' },
+        { k: 'c', t: 'Yes please.' },
+        { k: 'a', t: 'Filed. Your claim reference is WC-10482. You will get a prepaid return label by email.' }
+      ],
+      body: 'Until the product is in warranty and the photo has arrived, the file-claim tool is not on the ' +
+            'model\u2019s list at all. The model can call any tool it can see, so hiding it is the control, ' +
+            'not a sentence in the instructions asking it to wait.',
+      code: 'actions:\n' +
+            '    file_claim: @actions.create_warranty_claim\n' +
+            '        available when @variables.in_warranty == True and @variables.photo_received == True',
+      read: ['patterns-filtering', 'patterns-required-flow']
+    },
+    {
+      concept: 'Transition to a human', rail: 'model',
+      msgs: [
+        { k: 'c', t: 'Actually, could I just get a refund instead?' },
+        { k: 'a', t: 'Refunds are handled by our support team. I\u2019m passing you to someone now, with your claim attached.' },
+        { k: 's', t: 'Transferred to Escalation' }
+      ],
+      body: 'Refunds are outside this agent\u2019s job. The model recognises that and picks the escalation ' +
+            'tool. A transition is one way: the current subagent\u2019s prompt is dropped and the next one ' +
+            'takes over, carrying the variables with it.',
+      code: 'actions:\n' +
+            '    go_to_escalation: @utils.transition to @subagent.Escalation\n' +
+            '        description: "Refund requests, or a customer who asks for a person."',
+      read: ['patterns-transitions', 'patterns-router']
+    },
+    {
+      concept: 'Trace it, then test it', rail: 'platform',
+      msgs: [{ k: 's', t: 'Session ended' }],
+      body: 'Every turn above leaves a trace: which subagent ran, which actions fired, what the model saw. ' +
+            'When something goes wrong, that is where you look first. Then the same conversation becomes ' +
+            'a test case, so the next change can\u2019t quietly break it.',
+      expect: [
+        ['Customer says', '<code>My blender stopped working. Is it still under warranty?</code>'],
+        ['Expect subagent', '<code>File_Claim</code>'],
+        ['Expect actions', '<code>get_registered_products</code>, <code>check_warranty</code>'],
+        ['Expect reply', 'States the cover end date. Does not file a claim yet.']
+      ],
+      read: ['observability', 'testing']
+    }
+  ];
+
+  /* ------------------------------------------------------------- helpers */
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function title(id) {
+    var h = document.querySelector('#t-' + id + ' h1');
+    return h ? h.textContent : id;
+  }
+  function hiLine(raw) {
+    var out = '', last = 0, m;
+    var re = /(#.*$)|("[^"]*")|(\$Context\.\w+|@[\w.]+)|(\b(?:start_agent|subagent|reasoning|instructions|actions|description|available when|if|else|run|with|set|transition to|and|True|False)\b)/g;
+    while ((m = re.exec(raw))) {
+      out += esc(raw.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'r' : 'k';
+      out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(raw.slice(last));
+  }
+  function highlight(src) {
+    var promptCol = -1;
+    return src.split('\n').map(function (line) {
+      var ind = line.search(/\S/);
+      if (ind >= 0 && line.charAt(ind) === '|') { promptCol = ind; return '<span class="p">' + esc(line) + '</span>'; }
+      if (promptCol >= 0 && ind > promptCol) return '<span class="p">' + esc(line) + '</span>';
+      promptCol = -1;
+      return hiLine(line);
+    }).join('\n');
+  }
+  var RAIL = { logic: 'Logic you control', model: 'Language the model interprets', platform: 'Platform and channel' };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------ elements */
+  var chat = $('.tr-chat', view), now = $('.tr-now', view), list = $('.tr-steps', view);
+  var count = $('.tr-count', view), prev = $('.tr-prev', view), next = $('.tr-next', view), play = $('.tr-play', view);
+  var cur = 0, timer = null;
+
+  STEPS.forEach(function (s, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<button class="rail-' + s.rail + '"><span class="tr-n">' + (i + 1) + '</span>' +
+      '<span class="tr-dot" aria-hidden="true"></span><span>' + esc(s.concept) + '</span></button>';
+    li.firstChild.addEventListener('click', function () { stop(); go(i); });
+    list.appendChild(li);
+  });
+
+  function msgHtml(m, picked) {
+    if (m.k === 's') return '<div class="tr-sys"><span class="tr-dot" aria-hidden="true"></span>' + esc(m.t) + '</div>';
+    var inner = m.photo
+      ? '<div class="tr-photo"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><rect x="1" y="1" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3.5" fill="currentColor"/><path d="M4 26l10-9 7 6 5-4 9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo \u00b7 ' + esc(m.photo) + '</span></div>'
+      : esc(m.t);
+    if (m.pick) {
+      inner += '<div class="tr-pick" role="list">' + m.pick.map(function (p, j) {
+        return '<div role="listitem"' + (picked === j ? ' class="sel"' : '') + '><span>' + esc(p[0]) + '</span><small>' + esc(p[1]) + '</small></div>';
+      }).join('') + '</div>';
+    }
+    return '<div class="tr-msg ' + m.k + '">' + inner + '</div>';
+  }
+
+  function renderChat(step, animate) {
+    var picked = null, html = '';
+    for (var i = 0; i <= step; i++) STEPS[i].msgs.forEach(function (m) { if (m.picked != null) picked = m.picked; });
+    for (var j = 0; j <= step; j++) {
+      var s = STEPS[j];
+      s.msgs.forEach(function (m, n) {
+        var h = msgHtml(m, picked);
+        var cls = j === step ? (animate ? 'now' : '') : 'old';
+        h = h.replace(/^<div class="([^"]+)"/, '<div class="$1 rail-' + s.rail + (cls ? ' ' + cls : '') + '" style="--i:' + n + '"');
+        html += h;
+      });
+    }
+    chat.innerHTML = html;
+    requestAnimationFrame(function () { chat.scrollTop = chat.scrollHeight; });
+  }
+
+  function renderNow(i) {
+    var s = STEPS[i];
+    var h = '<div class="tr-swap"><p class="tr-rail"><span class="tr-dot" style="width:8px;height:8px;border-radius:50%" aria-hidden="true"></span>' +
+      RAIL[s.rail] + '</p><h2>' + esc(s.concept) + '</h2><p>' + s.body + '</p>';
+    if (s.code) h += '<pre class="tr-code"><code>' + highlight(s.code) + '</code></pre>';
+    if (s.masked) h += '<div class="tr-masked">' + s.masked.map(function (r) {
+      return '<div><span>' + r[0] + '</span><b>' + (r[1].indexOf('<mark>') >= 0 ? r[1] : esc(r[1])) + '</b></div>';
+    }).join('') + '</div>';
+    if (s.expect) h += '<div class="tr-expect">' + s.expect.map(function (r) {
+      return '<div><span>' + r[0] + '</span><div>' + r[1] + '</div></div>';
+    }).join('') + '</div>';
+    h += '<div class="tr-read">' + s.read.map(function (id, n) {
+      return '<a href="#/t/' + id + '">' + (n === 0 ? 'Read' : 'Also') + ' <small>' + esc(title(id)) + '</small></a>';
+    }).join('') + '</div></div>';
+    now.className = 'tr-now rail-' + s.rail;
+    now.innerHTML = h;
+  }
+
+  function go(i, animate) {
+    cur = Math.max(0, Math.min(STEPS.length - 1, i));
+    renderChat(cur, animate !== false && !reduce);
+    renderNow(cur);
+    Array.prototype.forEach.call(list.querySelectorAll('button'), function (b, j) {
+      b.classList.toggle('past', j < cur);
+      if (j === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    count.textContent = 'Turn ' + (cur + 1) + ' of ' + STEPS.length;
+    prev.disabled = cur === 0;
+    next.textContent = cur === STEPS.length - 1 ? 'Start again' : 'Next turn';
+    if (location.hash.indexOf('#/trace') === 0 && history.replaceState) {
+      history.replaceState(null, '', '#/trace/' + (cur + 1));
+    }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    play.setAttribute('aria-pressed', 'false');
+    play.querySelector('span').textContent = 'Play';
+  }
+  function step(d) {
+    if (d > 0 && cur === STEPS.length - 1) return go(0);
+    go(cur + d);
+  }
+
+  next.addEventListener('click', function () { stop(); step(1); });
+  prev.addEventListener('click', function () { stop(); step(-1); });
+  play.addEventListener('click', function () {
+    if (timer) return stop();
+    if (cur === STEPS.length - 1) go(0);
+    play.setAttribute('aria-pressed', 'true');
+    play.querySelector('span').textContent = 'Pause';
+    timer = setInterval(function () {
+      if (cur >= STEPS.length - 1) return stop();
+      go(cur + 1);
+    }, 4200);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!view.classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(-1); }
+  });
+
+  /* entry from the router: #/trace or #/trace/N */
+  window.AFTrace = {
+    open: function (n) {
+      var i = parseInt(n, 10);
+      go(isNaN(i) ? cur : i - 1, false);
+    },
+    leave: stop
+  };
+  var m0 = location.hash.match(/^#\/trace(?:\/(\d+))?/);
+  go(m0 && m0[1] ? parseInt(m0[1], 10) - 1 : 0, false);
+})();</script>
+
 </body>
 </html>
