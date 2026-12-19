@@ -1150,6 +1150,81 @@ td code{font-size:12.6px}
 .rm-headline{padding:26px 0 0}
 .rm-headline h1{margin:0 0 10px;font:560 clamp(36px,4vw,56px)/1 var(--ff-display);letter-spacing:-.025em;color:var(--text-strong)}
 .rm-headline .lede{margin:0 0 6px}
+
+/* ============================================================ LINE MAP
+   Roadmap: one line per area, one stop per topic. Selecting a stop
+   lights up everything it builds on, across lines.                     */
+.lm{position:relative;margin-top:30px;background:var(--surface);border:1px solid var(--line-solid);border-radius:18px;
+  padding:22px 26px 10px}
+.lm-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.lm-wires path{fill:none;stroke:var(--text-strong);stroke-width:1.6;opacity:.55;stroke-linecap:round}
+.lm-line{display:block;padding:14px 0 20px}
+.lm-line + .lm-line{border-top:1px solid var(--line)}
+.lm-name{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.lm-name h2{margin:0;font:600 17px/1.25 var(--ff-display);color:var(--text-strong)}
+.lm-name p{margin:0;font-size:13.5px;color:var(--dimmer)}
+.lm-track{position:relative;display:flex;list-style:none;margin:0;padding:6px 0 0}
+.lm-track::before{content:"";position:absolute;left:10px;right:10px;top:16px;height:4px;border-radius:2px;
+  background:color-mix(in srgb,var(--ac) 20%,#fff)}
+.lm-fill{position:absolute;left:10px;top:16px;height:4px;border-radius:2px;background:var(--ac);width:0;transition:width .4s ease}
+.lm-stop{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  padding-right:6px;transition:opacity .2s}
+.lm-dot{position:relative;z-index:4;width:22px;height:22px;border-radius:50%;padding:0;cursor:pointer;
+  background:#fff;border:3px solid var(--ac);transition:background .15s,box-shadow .2s}
+.lm-dot::after{content:"";position:absolute;left:5px;top:4px;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg);opacity:0}
+.lm-dot:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.lm-stop.done .lm-dot{background:var(--ac)}
+.lm-stop.done .lm-dot::after{opacity:1}
+.lm-stop.next .lm-dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 26%,transparent)}
+.lm-label{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;max-width:100%}
+.lm-label b{display:block;font-size:13.5px;font-weight:500;line-height:1.28;color:var(--text-strong);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.lm-label span{display:block;margin-top:3px;font-size:12px;color:var(--dimmer)}
+.lm-label:hover b{color:var(--ac)}
+.lm-dense .lm-stop{padding-right:3px}
+.lm-dense .lm-label b{font-size:12.4px;letter-spacing:-.005em}
+.lm-stop.done .lm-label b{color:var(--dim)}
+.lm-stop.dim{opacity:.2}
+.lm.focus .lm-stop{opacity:.2}
+.lm.focus .lm-stop.hl{opacity:1}
+.lm.focus .lm-stop.me .lm-label b{color:var(--ac);font-weight:650}
+.lm.focus .lm-stop.me .lm-dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 30%,transparent)}
+
+.lm-panel{position:sticky;bottom:16px;z-index:20;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 26px;
+  align-items:center;padding:16px 20px;border-radius:14px;background:var(--text-strong);color:#fff;box-shadow:var(--shadow)}
+.lm-panel[hidden]{display:none}
+.lm-panel h3{margin:0 0 3px;font:600 19px/1.25 var(--ff-display);color:#fff}
+.lm-panel p{margin:0;font-size:14.5px;color:#FFFFFFC0;max-width:70ch}
+.lm-needs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13.5px;color:#FFFFFFA0}
+.lm-needs button{padding:4px 10px;border-radius:20px;border:1px solid #FFFFFF40;background:none;color:#fff;font:500 13px var(--ff-body);cursor:pointer}
+.lm-needs button:hover{background:#FFFFFF1A}
+.lm-needs .ok{border-color:#FFFFFF20;color:#FFFFFF99;text-decoration:line-through}
+.lm-pact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.lm-pact a,.lm-pact button{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font:600 14.5px var(--ff-body);
+  text-decoration:none;cursor:pointer;white-space:nowrap}
+.lm-pact a{background:#fff;color:var(--text-strong);border:0}
+.lm-pact button{background:none;color:#fff;border:1px solid #FFFFFF55}
+.lm-pact .x{padding:10px 12px}
+.lm-foot{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:14px;color:var(--dim)}
+.lm-foot i{display:inline-block;width:13px;height:13px;border-radius:50%;border:3px solid var(--dim);margin-right:7px;vertical-align:-2px}
+.lm-foot i.f{background:var(--dim)}
+.lm-foot i.n{box-shadow:0 0 0 4px #0000001A}
+
+@media (max-width:1100px){
+  .lm{padding:16px 16px 6px}
+  .lm-wires{display:none}
+  .lm-track{flex-direction:column;gap:12px;padding:0 0 0 2px}
+  .lm-track::before{left:15px;right:auto;top:8px;bottom:8px;width:4px;height:auto}
+  .lm-dot{width:32px;height:32px;flex:none}
+  .lm-dot::after{left:9px;top:9px;width:9px;height:4px}
+  .lm-fill{display:none}
+  .lm-stop{flex-direction:row;align-items:center;gap:12px}
+  .lm-label b{font-size:15px}
+  .lm-panel{grid-template-columns:minmax(0,1fr);bottom:10px}
+  .lm-pact{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.lm-fill,.lm-stop{transition:none}}
+
 /* topbar: keep four tabs and search usable on phones */
 @media (max-width:640px){
   .topbar{gap:8px;padding:0 12px}
@@ -1540,576 +1615,9 @@ register_warranty: @actions.register_warranty
       <div class="pathpick" role="group" aria-label="Highlight a learning path">
         <span>Learning path</span>
       </div>
-      <p class="pathnote">Pick a path to highlight only the topics it covers. Click any node to open it.</p>
+      <p class="pathnote">Pick a path to highlight only the topics it covers. Select a topic to see what it builds on.</p>
     </div>
-    <div class="rm"><div class="rm-track"><svg class="rm-wires" aria-hidden="true"></svg>
-<section class="rm-stage" data-area="orientation" id="area-orientation">
-<header class="rm-head">
-  <div><h2>Orientation</h2><p>What the moving parts are, and the one distinction that explains most confusing behaviour.</p>
-  <span class="rm-count">4 topics &middot; ~29 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="mental-model" tabindex="0" role="button" aria-label="Open The mental model">
-    <button class="rm-check" data-done="mental-model" aria-label="Mark The mental model as done"></button>
-    <span class="rm-title">The mental model</span>
-    <span class="rm-sum">Before any syntax: what an Agentforce agent actually is, what runs where, and the one distinction that explains most confusing behaviour.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">9m</span>
-      <span class="rm-dep">no prerequisites</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="architecture" tabindex="0" role="button" aria-label="Open Platform architecture">
-    <button class="rm-check" data-done="architecture" aria-label="Mark Platform architecture as done"></button>
-    <span class="rm-title">Platform architecture</span>
-    <span class="rm-sum">The layers between a customer message and a Salesforce record write, and which team owns each one.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs The mental model</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="trust-layer" tabindex="0" role="button" aria-label="Open The Einstein Trust Layer">
-    <button class="rm-check" data-done="trust-layer" aria-label="Mark The Einstein Trust Layer as done"></button>
-    <span class="rm-title">The Einstein Trust Layer</span>
-    <span class="rm-sum">What Salesforce puts between your data and a third-party model, and what it still leaves you responsible for.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs The mental model</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="glossary" tabindex="0" role="button" aria-label="Open Glossary">
-    <button class="rm-check" data-done="glossary" aria-label="Mark Glossary as done"></button>
-    <span class="rm-title">Glossary</span>
-    <span class="rm-sum">Every term, symbol, metadata type, and API name in one place — including the ones Salesforce renamed.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs The mental model</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="build" id="area-build">
-<header class="rm-head">
-  <div><h2>Building agents</h2><p>The language. How an agent is shaped, how a turn executes, and how you control it.</p>
-  <span class="rm-count">10 topics &middot; ~97 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="agent-anatomy" tabindex="0" role="button" aria-label="Open Anatomy of an agent">
-    <button class="rm-check" data-done="agent-anatomy" aria-label="Mark Anatomy of an agent as done"></button>
-    <span class="rm-title">Anatomy of an agent</span>
-    <span class="rm-sum">The containment hierarchy from agent down to action, what each level is responsible for, and how a subagent gets chosen.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">9m</span>
-      <span class="rm-dep">needs The mental model</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="agent-script" tabindex="0" role="button" aria-label="Open Agent Script">
-    <button class="rm-check" data-done="agent-script" aria-label="Mark Agent Script as done"></button>
-    <span class="rm-title">Agent Script</span>
-    <span class="rm-sum">The language that lets one file contain both business rules you can guarantee and language the model interprets.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs The mental model, Anatomy of an agent</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="ascript-blocks" tabindex="0" role="button" aria-label="Open Script blocks">
-    <button class="rm-check" data-done="ascript-blocks" aria-label="Mark Script blocks as done"></button>
-    <span class="rm-title">Script blocks</span>
-    <span class="rm-sum">Every top-level block, its properties, and what each one is really deciding.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs Agent Script, Anatomy of an agent</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="ascript-flow" tabindex="0" role="button" aria-label="Open Flow of control">
-    <button class="rm-check" data-done="ascript-flow" aria-label="Mark Flow of control as done"></button>
-    <span class="rm-title">Flow of control</span>
-    <span class="rm-sum">The exact order in which the runtime parses a subagent and assembles a prompt — and why that order explains most surprising behaviour.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">11m</span>
-      <span class="rm-dep">needs Script blocks, The mental model</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="ascript-variables" tabindex="0" role="button" aria-label="Open Variables">
-    <button class="rm-check" data-done="ascript-variables" aria-label="Mark Variables as done"></button>
-    <span class="rm-title">Variables</span>
-    <span class="rm-sum">The agent's typed state: custom, linked, and system variables, their types, and when the model is allowed to set them.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">11m</span>
-      <span class="rm-dep">needs Script blocks</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="ascript-expressions" tabindex="0" role="button" aria-label="Open Expressions and operators">
-    <button class="rm-check" data-done="ascript-expressions" aria-label="Mark Expressions and operators as done"></button>
-    <span class="rm-title">Expressions and operators</span>
-    <span class="rm-sum">The complete operator set — which is small on purpose — and every shape a conditional expression can take.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Flow of control</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="ascript-actions" tabindex="0" role="button" aria-label="Open Actions">
-    <button class="rm-check" data-done="ascript-actions" aria-label="Mark Actions as done"></button>
-    <span class="rm-title">Actions</span>
-    <span class="rm-sum">Defining executable tasks, the three ways they can be invoked, and the properties that control safety, context, and cost.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs Script blocks, Variables</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="ascript-tools" tabindex="0" role="button" aria-label="Open Tools (reasoning actions)">
-    <button class="rm-check" data-done="ascript-tools" aria-label="Mark Tools (reasoning actions) as done"></button>
-    <span class="rm-title">Tools (reasoning actions)</span>
-    <span class="rm-sum">What you hand the model, how it chooses, and how available when turns a suggestion into an enforced boundary.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs Actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="ascript-utils" tabindex="0" role="button" aria-label="Open Utils">
-    <button class="rm-check" data-done="ascript-utils" aria-label="Mark Utils as done"></button>
-    <span class="rm-title">Utils</span>
-    <span class="rm-sum">The four built-in verbs: transition, setVariables, escalate, and end_session — and the traps in each.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">9m</span>
-      <span class="rm-dep">needs Tools (reasoning actions), Flow of control</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="ascript-models" tabindex="0" role="button" aria-label="Open Configuring models">
-    <button class="rm-check" data-done="ascript-models" aria-label="Mark Configuring models as done"></button>
-    <span class="rm-title">Configuring models</span>
-    <span class="rm-sum">Overriding the model per agent or subagent, which models are tested, and the classifier that can only transition.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Script blocks</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="patterns" id="area-patterns">
-<header class="rm-head">
-  <div><h2>Patterns</h2><p>The twelve official Agent Script patterns, each with its code, its trade-off, and when not to use it.</p>
-  <span class="rm-count">13 topics &middot; ~92 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-overview" tabindex="0" role="button" aria-label="Open Patterns overview">
-    <button class="rm-check" data-done="patterns-overview" aria-label="Mark Patterns overview as done"></button>
-    <span class="rm-title">Patterns overview</span>
-    <span class="rm-sum">The twelve official Agent Script patterns, the general guidance behind them, and how to pick between the three enforcement mechanisms.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Flow of control, Tools (reasoning actions)</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-router" tabindex="0" role="button" aria-label="Open Pattern: agent router">
-    <button class="rm-check" data-done="patterns-router" aria-label="Mark Pattern: agent router as done"></button>
-    <span class="rm-title">Pattern: agent router</span>
-    <span class="rm-sum">Structuring the entry point, writing descriptions the model can actually route on, and when to not have a router at all.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Patterns overview, Script blocks</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-filtering" tabindex="0" role="button" aria-label="Open Pattern: filtering with available when">
-    <button class="rm-check" data-done="patterns-filtering" aria-label="Mark Pattern: filtering with available when as done"></button>
-    <span class="rm-title">Pattern: filtering with available when</span>
-    <span class="rm-sum">Hiding subagents and tools when business rules aren't met — and why availability is permission, not suggestion.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Patterns overview, Tools (reasoning actions)</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-required-flow" tabindex="0" role="button" aria-label="Open Pattern: required workflow">
-    <button class="rm-check" data-done="patterns-required-flow" aria-label="Mark Pattern: required workflow as done"></button>
-    <span class="rm-title">Pattern: required workflow</span>
-    <span class="rm-sum">Forcing a prerequisite step with a conditional transition — the enforcement primitive that available when is not.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Pattern: filtering with available when, Flow of control</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-multi-turn" tabindex="0" role="button" aria-label="Open Pattern: multi-turn sequencing">
-    <button class="rm-check" data-done="patterns-multi-turn" aria-label="Mark Pattern: multi-turn sequencing as done"></button>
-    <span class="rm-title">Pattern: multi-turn sequencing</span>
-    <span class="rm-sum">Step variables that turn the router into a state machine, for long branching flows where each answer decides the next question.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Pattern: required workflow, Variables</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-fetch-data" tabindex="0" role="button" aria-label="Open Pattern: fetch data before reasoning">
-    <button class="rm-check" data-done="patterns-fetch-data" aria-label="Mark Pattern: fetch data before reasoning as done"></button>
-    <span class="rm-title">Pattern: fetch data before reasoning</span>
-    <span class="rm-sum">Loading current data into the prompt before the model sees it, and guarding the fetch so it happens once.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Patterns overview, Actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-chaining" tabindex="0" role="button" aria-label="Open Pattern: action chaining">
-    <button class="rm-check" data-done="patterns-chaining" aria-label="Mark Pattern: action chaining as done"></button>
-    <span class="rm-title">Pattern: action chaining</span>
-    <span class="rm-sum">Four ways to guarantee a sequence of actions, and why chained inputs can't be slot-filled.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Actions, Pattern: fetch data before reasoning</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-conditionals" tabindex="0" role="button" aria-label="Open Pattern: conditionals">
-    <button class="rm-check" data-done="patterns-conditionals" aria-label="Mark Pattern: conditionals as done"></button>
-    <span class="rm-title">Pattern: conditionals</span>
-    <span class="rm-sum">Branching prompts, actions, and transitions deterministically — including else if, which changes how tiered logic should be written.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Flow of control, Expressions and operators</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-references" tabindex="0" role="button" aria-label="Open Pattern: resource references">
-    <button class="rm-check" data-done="patterns-references" aria-label="Mark Pattern: resource references as done"></button>
-    <span class="rm-title">Pattern: resource references</span>
-    <span class="rm-sum">Naming variables, actions, and subagents inside prompt text to steer the model toward the right resource.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Variables, Tools (reasoning actions)</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-transitions" tabindex="0" role="button" aria-label="Open Pattern: transitions">
-    <button class="rm-check" data-done="patterns-transitions" aria-label="Mark Pattern: transitions as done"></button>
-    <span class="rm-title">Pattern: transitions</span>
-    <span class="rm-sum">Model-chosen versus deterministic transitions, the two spellings of the same command, and how to avoid loops.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Utils, Flow of control</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-variables" tabindex="0" role="button" aria-label="Open Pattern: using variables">
-    <button class="rm-check" data-done="patterns-variables" aria-label="Mark Pattern: using variables as done"></button>
-    <span class="rm-title">Pattern: using variables</span>
-    <span class="rm-sum">Initialisation, descriptions, slot filling — and why binding too many tool inputs makes tools stop being selected.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Variables</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="patterns-lists" tabindex="0" role="button" aria-label="Open Pattern: list variables">
-    <button class="rm-check" data-done="patterns-lists" aria-label="Mark Pattern: list variables as done"></button>
-    <span class="rm-title">Pattern: list variables</span>
-    <span class="rm-sum">Collections, indexing, len(), and the fact that Agent Script has no loop — so iteration happens across conversation turns.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Pattern: using variables, Variables</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="patterns-overrides" tabindex="0" role="button" aria-label="Open Pattern: system overrides">
-    <button class="rm-check" data-done="patterns-overrides" aria-label="Mark Pattern: system overrides as done"></button>
-    <span class="rm-title">Pattern: system overrides</span>
-    <span class="rm-sum">Replacing agent-level instructions inside one subagent to resolve contradictions and change persona.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Script blocks</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="examples" id="area-examples">
-<header class="rm-head">
-  <div><h2>Worked examples</h2><p>Complete agents and end-to-end builds you can read, copy, and adapt.</p>
-  <span class="rm-count">4 topics &middot; ~37 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="example-customer-support" tabindex="0" role="button" aria-label="Open Example: customer support agent">
-    <button class="rm-check" data-done="example-customer-support" aria-label="Mark Example: customer support agent as done"></button>
-    <span class="rm-title">Example: customer support agent</span>
-    <span class="rm-sum">The smallest complete agent that demonstrates both rails, gating, transitions, slot filling, and caching.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">9m</span>
-      <span class="rm-dep">needs Script blocks, Actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="example-interview" tabindex="0" role="button" aria-label="Open Example: step-variable interview agent">
-    <button class="rm-check" data-done="example-interview" aria-label="Mark Example: step-variable interview agent as done"></button>
-    <span class="rm-title">Example: step-variable interview agent</span>
-    <span class="rm-sum">A seven-state screening flow where each subagent validates one answer and chooses the next state.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Pattern: multi-turn sequencing</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="example-apex-action" tabindex="0" role="button" aria-label="Open Example: custom Apex action">
-    <button class="rm-check" data-done="example-apex-action" aria-label="Mark Example: custom Apex action as done"></button>
-    <span class="rm-title">Example: custom Apex action</span>
-    <span class="rm-sum">End to end: import data, write an invocable class that builds SOQL from a natural-language question, and grant the three permissions it needs.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs Apex actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="example-rag-jargon" tabindex="0" role="button" aria-label="Open Example: grounding with a terminology map">
-    <button class="rm-check" data-done="example-rag-jargon" aria-label="Mark Example: grounding with a terminology map as done"></button>
-    <span class="rm-title">Example: grounding with a terminology map</span>
-    <span class="rm-sum">When retrieval misses because customers use different words than your index — translate the query instead of re-indexing the content.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Pattern: fetch data before reasoning, The Einstein Trust Layer</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="actions" id="area-actions">
-<header class="rm-head">
-  <div><h2>Actions & extensibility</h2><p>Turning your own code into something the agent can run, and making its answers richer.</p>
-  <span class="rm-count">4 topics &middot; ~31 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="actions-overview" tabindex="0" role="button" aria-label="Open Action types">
-    <button class="rm-check" data-done="actions-overview" aria-label="Mark Action types as done"></button>
-    <span class="rm-title">Action types</span>
-    <span class="rm-sum">Four ways to turn code into an agent action, three ways to enhance one, and how to choose without reading all seven pages.</span>
-    <span class="rm-foot"><span class="lvl lvl-beginner">Beginner</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="actions-apex" tabindex="0" role="button" aria-label="Open Apex actions">
-    <button class="rm-check" data-done="actions-apex" aria-label="Mark Apex actions as done"></button>
-    <span class="rm-title">Apex actions</span>
-    <span class="rm-sum">Writing an invocable method the agent can call, designing its interface for the logic rail, and the limits that bite.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">11m</span>
-      <span class="rm-dep">needs Action types, Actions</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="actions-ui" tabindex="0" role="button" aria-label="Open Rich responses">
-    <button class="rm-check" data-done="actions-ui" aria-label="Mark Rich responses as done"></button>
-    <span class="rm-title">Rich responses</span>
-    <span class="rm-sum">Lightning types and global copy: rendering structured action output as UI instead of letting the model paraphrase it.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Actions, Action types</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="actions-citations" tabindex="0" role="button" aria-label="Open Citations">
-    <button class="rm-check" data-done="actions-citations" aria-label="Mark Citations as done"></button>
-    <span class="rm-title">Citations</span>
-    <span class="rm-sum">Attaching verifiable sources to generated answers, and how they arrive over the API.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Action types, The Einstein Trust Layer</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="api" id="area-api">
-<header class="rm-head">
-  <div><h2>APIs & integration</h2><p>Reaching the agent from outside Salesforce, and calling models directly.</p>
-  <span class="rm-count">7 topics &middot; ~62 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="agent-api" tabindex="0" role="button" aria-label="Open Agent API">
-    <button class="rm-check" data-done="agent-api" aria-label="Mark Agent API as done"></button>
-    <span class="rm-title">Agent API</span>
-    <span class="rm-sum">Talking to an agent over REST from anywhere — what it is for, what it costs, and when a channel would serve you better.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Platform architecture</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="agent-api-auth" tabindex="0" role="button" aria-label="Open Authentication and setup">
-    <button class="rm-check" data-done="agent-api-auth" aria-label="Mark Authentication and setup as done"></button>
-    <span class="rm-title">Authentication and setup</span>
-    <span class="rm-sum">External client app, scopes, client credentials, and the My Domain mistake that accounts for most failed first calls.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs Agent API</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="agent-api-lifecycle" tabindex="0" role="button" aria-label="Open Session lifecycle">
-    <button class="rm-check" data-done="agent-api-lifecycle" aria-label="Mark Session lifecycle as done"></button>
-    <span class="rm-title">Session lifecycle</span>
-    <span class="rm-sum">Start, send, stream, end, and feedback — with the five streaming events and the UI requirement most clients get wrong.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs Authentication and setup</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="agent-api-variables" tabindex="0" role="button" aria-label="Open Passing context over the API">
-    <button class="rm-check" data-done="agent-api-variables" aria-label="Mark Passing context over the API as done"></button>
-    <span class="rm-title">Passing context over the API</span>
-    <span class="rm-sum">Sending variables into a session, which ones are frozen after start, and why external visibility is a trust boundary.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Session lifecycle, Variables</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="agent-api-errors" tabindex="0" role="button" aria-label="Open Errors and resilience">
-    <button class="rm-check" data-done="agent-api-errors" aria-label="Mark Errors and resilience as done"></button>
-    <span class="rm-title">Errors and resilience</span>
-    <span class="rm-sum">Every documented status code, what a 500 usually really means, and how to retry without duplicating a write.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Session lifecycle, Authentication and setup</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="models-api" tabindex="0" role="button" aria-label="Open Models API">
-    <button class="rm-check" data-done="models-api" aria-label="Mark Models API as done"></button>
-    <span class="rm-title">Models API</span>
-    <span class="rm-sum">Calling models directly from Apex or REST — generation, chat, embeddings — with toxicity scores and token counts in the response.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">11m</span>
-      <span class="rm-dep">needs The Einstein Trust Layer</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="prompt-builder" tabindex="0" role="button" aria-label="Open Prompt templates">
-    <button class="rm-check" data-done="prompt-builder" aria-label="Mark Prompt templates as done"></button>
-    <span class="rm-title">Prompt templates</span>
-    <span class="rm-sum">Reusable, grounded, versioned prompts — and when a template beats both an agent and a raw model call.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">6m</span>
-      <span class="rm-dep">needs Models API</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="ops" id="area-ops">
-<header class="rm-head">
-  <div><h2>Delivery & operations</h2><p>Getting it into version control, testing it, shipping it, and watching it in production.</p>
-  <span class="rm-count">5 topics &middot; ~47 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="agentforce-dx" tabindex="0" role="button" aria-label="Open Agentforce DX">
-    <button class="rm-check" data-done="agentforce-dx" aria-label="Mark Agentforce DX as done"></button>
-    <span class="rm-title">Agentforce DX</span>
-    <span class="rm-sum">The pro-code workflow: authoring bundles, CLI commands, preview, and keeping your project and org from drifting apart.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs Agent Script, Platform architecture</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="metadata" tabindex="0" role="button" aria-label="Open Metadata and deployment">
-    <button class="rm-check" data-done="metadata" aria-label="Mark Metadata and deployment as done"></button>
-    <span class="rm-title">Metadata and deployment</span>
-    <span class="rm-sum">Which components an agent is made of, how they reference each other, and the deployment order that follows.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">needs Platform architecture, Agentforce DX</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="deploy-walkthrough" tabindex="0" role="button" aria-label="Open Deploying between orgs">
-    <button class="rm-check" data-done="deploy-walkthrough" aria-label="Mark Deploying between orgs as done"></button>
-    <span class="rm-title">Deploying between orgs</span>
-    <span class="rm-sum">Manifest by lifecycle stage, the three version-naming conventions, and string replacement for the agent username.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs Metadata and deployment, Agentforce DX</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="testing" tabindex="0" role="button" aria-label="Open Testing agents">
-    <button class="rm-check" data-done="testing" aria-label="Mark Testing agents as done"></button>
-    <span class="rm-title">Testing agents</span>
-    <span class="rm-sum">Three testing surfaces, the YAML spec format, and what to assert on when the output is not deterministic.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">10m</span>
-      <span class="rm-dep">needs Agentforce DX</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="observability" tabindex="0" role="button" aria-label="Open Observability and debugging">
-    <button class="rm-check" data-done="observability" aria-label="Mark Observability and debugging as done"></button>
-    <span class="rm-title">Observability and debugging</span>
-    <span class="rm-sum">The identifiers to capture, a debugging order that works, and what to watch once the agent is live.</span>
-    <span class="rm-foot"><span class="lvl lvl-advanced">Advanced</span>
-      <span class="rm-min">9m</span>
-      <span class="rm-dep">needs Flow of control, Session lifecycle</span></span>
-  </div>
-</div>
-</div></section>
-<section class="rm-stage" data-area="applied" id="area-applied">
-<header class="rm-head">
-  <div><h2>Applied</h2><p>Putting it together on a real project, plus recall material.</p>
-  <span class="rm-count">4 topics &middot; ~39 min</span></div>
-</header>
-<div class="rm-rows">
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="project-playbook" tabindex="0" role="button" aria-label="Open Building your own project">
-    <button class="rm-check" data-done="project-playbook" aria-label="Mark Building your own project as done"></button>
-    <span class="rm-title">Building your own project</span>
-    <span class="rm-sum">A staged plan from deciding whether you need an agent at all through to production monitoring — and how to bring me a problem.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs Apex actions, Testing agents, Observability and debugging</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="antipatterns" tabindex="0" role="button" aria-label="Open Anti-pattern catalogue">
-    <button class="rm-check" data-done="antipatterns" aria-label="Mark Anti-pattern catalogue as done"></button>
-    <span class="rm-title">Anti-pattern catalogue</span>
-    <span class="rm-sum">Failure modes across architecture, script, actions, integration, and process — and the three that cause the most damage.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">8m</span>
-      <span class="rm-dep">no prerequisites</span></span>
-  </div>
-</div>
-<div class="rm-row rm-left">
-  <div class="rm-node" data-id="interview" tabindex="0" role="button" aria-label="Open Interview questions">
-    <button class="rm-check" data-done="interview" aria-label="Mark Interview questions as done"></button>
-    <span class="rm-title">Interview questions</span>
-    <span class="rm-sum">Questions by level, with the answers I would want to hear — short, specific, and willing to name a trade-off.</span>
-    <span class="rm-foot"><span class="lvl lvl-architect">Architect</span>
-      <span class="rm-min">12m</span>
-      <span class="rm-dep">needs The mental model, Flow of control, Session lifecycle, Metadata and deployment</span></span>
-  </div>
-</div>
-<div class="rm-row rm-right">
-  <div class="rm-node" data-id="revision" tabindex="0" role="button" aria-label="Open Revision sheet">
-    <button class="rm-check" data-done="revision" aria-label="Mark Revision sheet as done"></button>
-    <span class="rm-title">Revision sheet</span>
-    <span class="rm-sum">Everything worth memorising on one page: syntax, blocks, endpoints, status codes, metadata, CLI, and ten rules.</span>
-    <span class="rm-foot"><span class="lvl lvl-intermediate">Intermediate</span>
-      <span class="rm-min">7m</span>
-      <span class="rm-dep">needs Glossary</span></span>
-  </div>
-</div>
-</div></section>
-</div></div>
+    <div class="lm" id="lm" aria-label="Roadmap line map"></div>
   </div>
 </section>
 
@@ -5016,7 +4524,7 @@ testCases:
     if (parts[0] === 'area' && parts[1]) {
       show('roadmap');
       var el = document.getElementById('area-' + parts[1]);
-      if (el) requestAnimationFrame(function () { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); });
+      if (el) requestAnimationFrame(function () { el.scrollIntoView({ block: 'start', behavior: 'instant' }); });
       return;
     }
     show('agent');
@@ -5094,7 +4602,7 @@ testCases:
           n.classList.toggle('dim', p.ids.indexOf(n.dataset.id) < 0);
         });
       } else {
-        pathnote.textContent = 'Pick a path to highlight only the topics it covers. Click any node to open it.';
+        pathnote.textContent = 'Pick a path to highlight only the topics it covers. Select a topic to see what it builds on.';
         $$('.rm-node').forEach(function (n) { n.classList.remove('dim'); });
       }
     });
@@ -6116,6 +5624,149 @@ testCases:
   };
   var m0 = location.hash.match(/^#\/trace(?:\/(\d+))?/);
   go(m0 && m0[1] ? parseInt(m0[1], 10) - 1 : 0, false);
+})();</script>
+
+<script>(function () {
+  'use strict';
+  var D = window.AFKB, host = document.getElementById('lm');
+  if (!D || !host) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function short(l) { var s = l.replace(/^(Pattern|Example): /, ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var T = {}, ORDER = [], KIDS = {};
+  D.areas.forEach(function (a) {
+    a.topics.forEach(function (t) { T[t.id] = { id: t.id, label: t.label, summary: t.summary, level: t.level, minutes: t.minutes, deps: (t.deps || []), area: a }; ORDER.push(t.id); });
+  });
+  ORDER.forEach(function (id) { T[id].deps = T[id].deps.filter(function (d) { return T[d]; }); T[id].deps.forEach(function (d) { (KIDS[d] = KIDS[d] || []).push(id); }); });
+  function ancestors(id, s) { s = s || {}; T[id].deps.forEach(function (d) { if (!s[d]) { s[d] = 1; ancestors(d, s); } }); return s; }
+  function doneMap() { try { return JSON.parse(localStorage.getItem('afkb-done') || '{}'); } catch (e) { return {}; } }
+
+  /* ------------------------------------------------------------ markup */
+  var html = '<svg class="lm-wires" aria-hidden="true"></svg>';
+  D.areas.forEach(function (a) {
+    html += '<section class="lm-line' + (a.topics.length > 10 ? ' lm-dense' : '') + '" id="area-' + a.slug + '" style="--ac:' + a.color + '"><div class="lm-name"><h2>' + esc(a.label) +
+      '</h2><p class="lm-count"></p></div><ol class="lm-track"><span class="lm-fill" aria-hidden="true"></span>' +
+      a.topics.map(function (t) {
+        return '<li class="lm-stop" data-id="' + t.id + '"><button class="lm-dot" type="button" data-done="' + t.id + '" aria-label="Mark ' + esc(t.label) + ' as done"></button>' +
+          '<button class="lm-label" type="button" data-sel="' + t.id + '" aria-pressed="false"><b>' + esc(short(t.label)) + '</b><span>' + t.minutes + ' min</span></button></li>';
+      }).join('') + '</ol></section>';
+  });
+  html += '<div class="lm-panel" hidden aria-live="polite"></div>';
+  host.innerHTML = html;
+  var wires = $('.lm-wires', host), panel = $('.lm-panel', host);
+  var foot = document.createElement('p'); foot.className = 'lm-foot';
+  host.parentNode.insertBefore(foot, host.nextSibling);
+
+  /* -------------------------------------------------------- progress */
+  var selected = null, pathIds = null;
+  function paint() {
+    var d = doneMap(), nextSet = false, n = 0, mins = 0;
+    ORDER.forEach(function (id) {
+      var el = $('.lm-stop[data-id="' + id + '"]', host), on = !!d[id];
+      el.classList.toggle('done', on);
+      if (on) n++; else mins += T[id].minutes;
+      var isNext = !on && !nextSet && T[id].deps.every(function (x) { return d[x]; }) && (!pathIds || pathIds.indexOf(id) > -1);
+      if (isNext) nextSet = true;
+      el.classList.toggle('next', isNext);
+      $('.lm-dot', el).setAttribute('aria-label', (on ? 'Mark ' + T[id].label + ' as not done' : 'Mark ' + T[id].label + ' as done'));
+    });
+    $$('.lm-line', host).forEach(function (line) {
+      var stops = $$('.lm-stop', line), last = -1, k = 0;
+      stops.forEach(function (s, i) { if (s.classList.contains('done')) { last = i; k++; } });
+      $('.lm-count', line).textContent = stops.length + ' topics \u00b7 ' + k + ' done';
+      var fill = $('.lm-fill', line);
+      if (last < 0) fill.style.width = '0';
+      else {
+        var tr = line.querySelector('.lm-track').getBoundingClientRect(), dot = $('.lm-dot', stops[last]).getBoundingClientRect();
+        fill.style.width = Math.max(0, dot.left + dot.width / 2 - tr.left - 10) + 'px';
+      }
+    });
+    foot.innerHTML = '<span><i class="f"></i>Done</span><span><i></i>Not yet</span><span><i class="n"></i>Your next topic</span><span>' +
+      n + ' of ' + ORDER.length + ' done' + (n < ORDER.length ? ' \u00b7 about ' + Math.max(1, Math.round(mins / 60)) + ' hours left' : '') + '</span>';
+    if (selected) showPanel(selected);
+  }
+
+  /* ------------------------------------------------- prerequisite light */
+  function center(id) {
+    var r = host.getBoundingClientRect(), b = $('.lm-stop[data-id="' + id + '"] .lm-dot', host).getBoundingClientRect();
+    return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top];
+  }
+  function light(id) {
+    $$('.lm-stop', host).forEach(function (s) { s.classList.remove('hl', 'me'); });
+    $$('.lm-label', host).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sel === id)); });
+    if (!id) { host.classList.remove('focus'); wires.innerHTML = ''; return; }
+    var A = ancestors(id); host.classList.add('focus');
+    Object.keys(A).concat([id]).forEach(function (x) { $('.lm-stop[data-id="' + x + '"]', host).classList.add('hl'); });
+    $('.lm-stop[data-id="' + id + '"]', host).classList.add('me');
+    if (window.innerWidth <= 1100) { wires.innerHTML = ''; return; }
+    var p = '';
+    Object.keys(A).concat([id]).forEach(function (x) {
+      T[x].deps.forEach(function (d) {
+        var a = center(d), b = center(x);
+        if (Math.abs(a[1] - b[1]) < 4) {
+          var lift = Math.min(46, 16 + Math.abs(b[0] - a[0]) / 6);
+          p += '<path d="M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + (a[1] - lift) + ',' + b[0] + ' ' + (b[1] - lift) + ',' + b[0] + ' ' + b[1] + '"/>';
+        } else {
+          var my = (a[1] + b[1]) / 2;
+          p += '<path d="M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + my + ',' + b[0] + ' ' + my + ',' + b[0] + ' ' + b[1] + '"/>';
+        }
+      });
+    });
+    wires.innerHTML = p;
+  }
+
+  /* ---------------------------------------------------------- panel */
+  function chip(id, d) { return '<button type="button" data-sel="' + id + '"' + (d[id] ? ' class="ok"' : '') + '>' + esc(short(T[id].label)) + '</button>'; }
+  function showPanel(id) {
+    var t = T[id], d = doneMap();
+    var needs = t.deps.length ? 'Builds on ' + t.deps.map(function (x) { return chip(x, d); }).join('') : 'No prerequisites';
+    var kids = (KIDS[id] || []);
+    panel.innerHTML = '<div><h3>' + esc(t.label) + '</h3><p>' + esc(t.summary) + '</p><div class="lm-needs">' + needs + '</div>' +
+      (kids.length ? '<div class="lm-needs">Leads to ' + kids.slice(0, 6).map(function (x) { return chip(x, d); }).join('') + (kids.length > 6 ? ' and ' + (kids.length - 6) + ' more' : '') + '</div>' : '') +
+      '</div><div class="lm-pact"><a href="#/t/' + id + '">Open topic</a><button type="button" data-done="' + id + '">' + (d[id] ? 'Mark as not done' : 'Mark as done') + '</button>' +
+      '<button type="button" class="x" data-close aria-label="Close">\u2715</button></div>';
+    panel.hidden = false;
+  }
+  function select(id) {
+    selected = id; light(id);
+    if (id) showPanel(id); else panel.hidden = true;
+  }
+
+  host.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-sel]');
+    if (s) { select(selected === s.dataset.sel && !panel.contains(s) ? null : s.dataset.sel); return; }
+    if (e.target.closest('[data-close]')) { select(null); return; }
+    if (!e.target.closest('.lm-panel,[data-done]') && selected) select(null);
+  });
+  host.addEventListener('mouseover', function (e) {
+    var s = e.target.closest('.lm-label');
+    if (s && window.matchMedia('(hover: hover)').matches) light(s.dataset.sel);
+  });
+  host.addEventListener('mouseleave', function () { light(selected); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && selected) select(null); });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-done]')) setTimeout(paint, 0); });
+
+  /* learning paths: the chips are built by the main script */
+  var pick = $('.pathpick');
+  if (pick) pick.addEventListener('click', function () {
+    setTimeout(function () {
+      var on = $('.pchip[aria-pressed="true"]', pick), p = null;
+      if (on) D.paths.forEach(function (x) { if (x.name === on.textContent) p = x; });
+      pathIds = p ? p.ids : null;
+      $$('.lm-stop', host).forEach(function (s) { s.classList.toggle('dim', !!pathIds && pathIds.indexOf(s.dataset.id) < 0); });
+      paint();
+    }, 0);
+  });
+
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { paint(); light(selected); }, 150); });
+  window.addEventListener('hashchange', function () { if (/^#\/(roadmap|area)/.test(location.hash)) requestAnimationFrame(function () { paint(); light(selected); }); });
+  requestAnimationFrame(paint);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
+  var am = location.hash.match(/^#\/area\/([a-z-]+)/);
+  if (am) requestAnimationFrame(function () { var el = document.getElementById('area-' + am[1]); if (el) el.scrollIntoView({ block: 'start' }); });
 })();</script>
 
 </body>
