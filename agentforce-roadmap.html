@@ -805,6 +805,172 @@ td code{font-size:12.6px}
   .rate{justify-content:center}
   .gloss{max-width:min(310px,calc(100vw - 32px))}
 }
+
+/* ================================================================ TRACE
+   "Trace a claim": one warranty conversation, stepped turn by turn,
+   with the concept that does the work lit up beside it.
+   Rails reuse the site motif: logic = violet, model = teal,
+   platform = amber.
+   ===================================================================== */
+#view-trace .wrap{max-width:1240px;padding-top:40px}
+.tr-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 48px;align-items:end;margin:0 0 26px}
+.tr-head .lede{margin-bottom:0}
+.tr-aside{padding-bottom:4px}
+.tr-head h1{margin:0 0 12px;font:800 clamp(30px,3.6vw,44px)/1.04 var(--ff-display);
+  letter-spacing:-.04em;color:var(--text-strong);text-wrap:balance}
+.tr-head .lede{margin-bottom:14px}
+.tr-note{margin:0;font-size:14px;line-height:1.55;color:var(--dimmer);max-width:68ch}
+.tr-note b{color:var(--dim);font-weight:500}
+
+.tr-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;
+  font-size:14px;color:var(--dim)}
+.tr-legend li{display:flex;align-items:center;gap:9px}
+.tr-legend i{width:3px;height:16px;border-radius:2px;flex:none}
+
+.rail-logic{--rail:var(--violet-hi);--rail-soft:var(--violet-soft)}
+.rail-model{--rail:var(--teal);--rail-soft:var(--teal-soft)}
+.rail-platform{--rail:var(--amber);--rail-soft:var(--amber-soft)}
+.tr-legend i,.tr-dot{background:var(--rail)}
+
+.tr-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+
+/* ------------------------------------------------------------ messages */
+.tr-phone{background:#000;border:1px solid var(--line-solid);border-radius:22px;overflow:hidden;
+  display:flex;flex-direction:column;height:clamp(480px,calc(100vh - 340px),680px);
+  position:sticky;top:84px}
+.tr-phone-head{display:flex;align-items:center;gap:11px;padding:13px 16px;
+  border-bottom:1px solid #FFFFFF14;background:#111113}
+.tr-avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--violet),var(--teal));color:#fff;
+  font:800 13px var(--ff-display)}
+.tr-phone-head div b{display:block;font:600 14.5px/1.2 var(--ff-body);color:var(--text-strong)}
+.tr-phone-head div span{display:block;font-size:12.5px;color:var(--dimmer)}
+
+.tr-chat{flex:1;overflow-y:auto;padding:18px 14px 22px;display:flex;flex-direction:column;gap:6px;
+  scroll-behavior:smooth;scrollbar-width:thin;
+  font:400 15.5px/1.38 -apple-system,BlinkMacSystemFont,"SF Pro Text",var(--ff-body)}
+.tr-empty{margin:auto;text-align:center;color:var(--dimmer);font:400 14px/1.5 var(--ff-body);max-width:26ch}
+
+.tr-msg{max-width:78%;padding:8px 13px;border-radius:19px;word-wrap:break-word;
+  transition:opacity .3s ease}
+.tr-msg.c{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:6px}
+.tr-msg.a{align-self:flex-start;background:#26262A;color:#EDEDF0;border-bottom-left-radius:6px}
+.tr-msg + .tr-msg.c,.tr-msg + .tr-msg.a{margin-top:2px}
+.tr-sys + .tr-msg,.tr-msg + .tr-sys{margin-top:10px}
+.tr-sys{align-self:center;display:flex;align-items:center;gap:7px;padding:3px 0;
+  font:500 12.5px var(--ff-mono);color:var(--dimmer);transition:opacity .3s ease}
+.tr-sys .tr-dot{width:7px;height:7px;border-radius:50%}
+
+.tr-chat .old{opacity:.42}
+.tr-chat .now{animation:trIn .42s cubic-bezier(.2,.8,.2,1) both}
+.tr-chat .now:nth-child(n){animation-delay:calc(var(--i,0) * 160ms)}
+@keyframes trIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.tr-pick{margin-top:9px;border-radius:13px;overflow:hidden;background:#1B1B1E}
+.tr-pick div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:14.5px}
+.tr-pick div + div{border-top:1px solid #FFFFFF12}
+.tr-pick small{color:var(--dimmer);font-size:12.5px}
+.tr-pick .sel{background:#0A84FF26;color:#fff}
+
+.tr-photo{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.tr-photo svg{flex:none}
+.tr-photo span{font-size:13.5px;opacity:.9}
+
+.tr-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:19px;background:#26262A}
+.tr-typing i{width:7px;height:7px;border-radius:50%;background:#8E8E93;animation:trDot 1s infinite}
+.tr-typing i:nth-child(2){animation-delay:.15s}.tr-typing i:nth-child(3){animation-delay:.3s}
+@keyframes trDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+.tr-ctl{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #FFFFFF14;background:#111113}
+.tr-ctl .tr-count{margin-right:auto;font:500 13.5px var(--ff-body);color:var(--dim);font-variant-numeric:tabular-nums}
+.tr-ctl .btn{padding:8px 14px;font-size:14px}
+.tr-ctl .btn[disabled]{opacity:.38;pointer-events:none}
+.tr-play svg{margin-right:6px}
+
+/* -------------------------------------------------------------- panel */
+.tr-panel{min-width:0}
+.tr-now{position:relative;background:var(--surface);border:1px solid var(--line-solid);border-radius:var(--r-lg);
+  padding:24px 26px 24px 30px;overflow:hidden}
+.tr-now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rail);
+  transition:background .3s ease}
+.tr-now .tr-rail{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:500 14px var(--ff-body);color:var(--rail)}
+.tr-now h2{margin:0 0 10px;font:800 clamp(24px,2.6vw,32px)/1.08 var(--ff-display);letter-spacing:-.03em;
+  color:var(--text-strong);text-wrap:balance}
+.tr-now p{margin:0 0 16px;font-size:16.5px;line-height:1.62;color:var(--text);max-width:62ch}
+.tr-now p code,.tr-now p .v{font:500 14px var(--ff-mono);color:var(--text-strong);background:var(--raise);
+  padding:1px 6px;border-radius:5px}
+.tr-swap{animation:trSwap .36s ease both}
+@keyframes trSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.tr-code{margin:0 0 16px;background:var(--bg);border:1px solid var(--line-solid);border-radius:var(--r);
+  padding:14px 16px;overflow-x:auto;font:400 13.5px/1.6 var(--ff-mono);color:#C9CBD3;tab-size:4}
+.tr-code .k{color:var(--violet-hi)}
+.tr-code .r{color:#B4BCFF}
+.tr-code .p{color:var(--teal)}
+.tr-code .c{color:var(--dimmer)}
+.tr-code .s{color:#E6C08A}
+
+.tr-masked{margin:0 0 16px;display:grid;gap:8px}
+.tr-masked div{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline;
+  padding:10px 14px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line-solid);font-size:14.5px}
+.tr-masked span{color:var(--dim);font-size:13.5px}
+.tr-masked mark{background:var(--amber-soft);color:var(--amber);padding:0 5px;border-radius:4px;font:500 13.5px var(--ff-mono)}
+
+.tr-expect{margin:0 0 16px;display:grid;gap:0;border:1px solid var(--line-solid);border-radius:var(--r);overflow:hidden}
+.tr-expect > div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 14px;font-size:14.5px;background:var(--bg)}
+.tr-expect > div + div{border-top:1px solid var(--line)}
+.tr-expect span{color:var(--dim)}
+.tr-expect code{font:500 13.5px var(--ff-mono);color:var(--text-strong)}
+
+.tr-read{display:flex;flex-wrap:wrap;gap:8px}
+.tr-read a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px;text-decoration:none;
+  border:1px solid var(--line-solid);background:var(--surface2);color:var(--text-strong);font:500 14.5px var(--ff-body)}
+.tr-read a:hover{border-color:var(--rail);color:var(--text-strong)}
+.tr-read a small{color:var(--dim);font-size:13px;font-weight:400}
+
+.tr-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tr-steps button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;
+  border-radius:10px;border:1px solid transparent;background:none;color:var(--dimmer);cursor:pointer;
+  font:500 14.5px/1.3 var(--ff-body);transition:background .2s,color .2s,border-color .2s}
+.tr-steps button:hover{background:var(--surface);color:var(--text)}
+.tr-steps .tr-n{flex:none;width:22px;font:500 12.5px var(--ff-mono);font-variant-numeric:tabular-nums;color:var(--dimmer)}
+.tr-steps .tr-dot{width:8px;height:8px;border-radius:50%;flex:none;opacity:.3;transition:opacity .2s,box-shadow .2s}
+.tr-steps .past{color:var(--dim)}
+.tr-steps .past .tr-dot{opacity:.9}
+.tr-steps [aria-current="step"]{background:var(--surface);border-color:var(--line-solid);color:var(--text-strong)}
+.tr-steps [aria-current="step"] .tr-dot{opacity:1;box-shadow:0 0 0 4px var(--rail-soft)}
+
+.tr-hero-link{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 30px;font-size:15px;color:var(--dim)}
+
+@media (max-width:980px){
+  .tr-head{grid-template-columns:1fr}
+  .tr-grid{grid-template-columns:1fr}
+  .tr-phone{position:relative;top:0;height:min(560px,62vh);min-height:420px}
+  .tr-steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #view-trace .wrap{padding:26px 16px 80px}
+  .tr-now{padding:20px 18px 20px 22px}
+  .tr-masked div,.tr-expect > div{grid-template-columns:1fr;gap:2px}
+  .tr-ctl .btn{padding:8px 11px}
+  .tr-play span{display:none}
+  .tr-play svg{margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tr-chat{scroll-behavior:auto}
+  .tr-chat .now,.tr-swap{animation:none}
+}
+
+/* topbar: keep four tabs and search usable on phones */
+@media (max-width:640px){
+  .topbar{gap:8px;padding:0 12px}
+  .brand-txt{display:none}
+  .brand{margin-right:0}
+  .prog{display:none}
+  .search-open{min-width:0;width:36px;padding:0;justify-content:center}
+  .search-open span,.search-open kbd{display:none}
+  .viewbar button{padding:6px 10px}
+}
 </style>
 </head>
 <body>
@@ -821,6 +987,7 @@ td code{font-size:12.6px}
     <button role="tab" data-view="roadmap" aria-selected="true">Roadmap</button>
     <button role="tab" data-view="tree" aria-selected="false">Tree</button>
     <button role="tab" data-view="study" aria-selected="false">Study<span class="duedot" hidden></span></button>
+    <button role="tab" data-view="trace" aria-selected="false">Trace</button>
   </div>
 
   <span style="flex:1"></span>
@@ -869,6 +1036,9 @@ td code{font-size:12.6px}
           <span><i class="sw-prompt"></i>Prompt text is assembled, then sent</span>
         </div>
       </div>
+
+      <p class="tr-hero-link">See both rails at work in a real agent, one turn at a time.
+        <a class="btn small" href="#/trace">Trace a warranty claim</a></p>
 
       <div class="pathpick" role="group" aria-label="Highlight a learning path">
         <span>Learning path</span>
@@ -1529,6 +1699,50 @@ td code{font-size:12.6px}
       <h2 class="bigh2">Session complete</h2>
       <p class="donetext"></p>
       <button class="btn primary startstudy">Study more</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== TRACE -->
+<section class="view" id="view-trace">
+  <div class="wrap">
+    <div class="tr-head">
+      <div>
+      <h1>Follow one warranty claim through the agent</h1>
+      <p class="lede">A customer messages the <b>Warranty Claims Agent</b> about a broken blender.
+      Step through the conversation and watch which part of Agentforce does the work at each turn,
+      and which rail it runs on.</p>
+      </div>
+      <div class="tr-aside">
+      <p class="tr-note"><b>Sample conversation.</b> The agent, its Apple Messages for Business channel and its three
+      context variables are real. Subagent and action names, products and replies are illustrative.</p>
+      <ul class="tr-legend">
+        <li class="rail-logic"><i></i>Logic you control</li>
+        <li class="rail-model"><i></i>Language the model interprets</li>
+        <li class="rail-platform"><i></i>Platform and channel</li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="tr-grid">
+      <div class="tr-phone">
+        <div class="tr-phone-head">
+          <span class="tr-avatar" aria-hidden="true">W</span>
+          <div><b>Warranty Claims Agent</b><span>Apple Messages for Business</span></div>
+        </div>
+        <div class="tr-chat" aria-label="Conversation so far" tabindex="0"></div>
+        <div class="tr-ctl">
+          <span class="tr-count" aria-live="polite"></span>
+          <button class="btn small tr-prev" aria-label="Previous step">Back</button>
+          <button class="btn small tr-play" aria-pressed="false"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span>Play</span></button>
+          <button class="btn primary small tr-next">Next turn</button>
+        </div>
+      </div>
+
+      <div class="tr-panel">
+        <div class="tr-now" aria-live="polite"></div>
+        <ol class="tr-steps" aria-label="Concepts in this conversation"></ol>
+      </div>
     </div>
   </div>
 </section>
@@ -4203,6 +4417,7 @@ testCases:
       b.setAttribute('aria-selected', String(b.dataset.view === view));
     });
     if (view === 'roadmap') requestAnimationFrame(drawWires);
+    if (view !== 'trace' && window.AFTrace) window.AFTrace.leave();
   }
 
   function openTopic(id, anchor) {
@@ -4224,6 +4439,7 @@ testCases:
     if (parts[0] === 't' && parts[1]) return openTopic(parts[1], parts[2]);
     if (parts[0] === 'tree') return show('tree');
     if (parts[0] === 'study') return show('study');
+    if (parts[0] === 'trace') { show('trace'); if (window.AFTrace) window.AFTrace.open(parts[1]); return; }
     if (parts[0] === 'area' && parts[1]) {
       show('roadmap');
       var el = document.getElementById('area-' + parts[1]);
@@ -4837,5 +5053,316 @@ testCases:
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
+<script>(function () {
+  'use strict';
+  var view = document.getElementById('view-trace');
+  if (!view) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* ---------------------------------------------------------------- story
+     Each step adds messages to the chat and names the one concept doing
+     the work. rail: logic | model | platform.
+     msg kinds: c = customer, a = agent, s = system line.                */
+  var STEPS = [
+    {
+      concept: 'Context variables', rail: 'platform',
+      msgs: [
+        { k: 's', t: 'Session opened over Apple Messages' },
+        { k: 'c', t: 'Hi, my blender stopped working last week. Is it still under warranty?' }
+      ],
+      body: 'Before the agent reads a word, the channel fills three context variables: the messaging session, ' +
+            'the Apple Messages user, and the Contact linked to them. Nobody asks the customer who they are. ' +
+            'These three are the real variables on the Warranty Claims Agent.',
+      code: '# Filled by the channel, never by the model\n' +
+            '$Context.RoutableId    # messaging session\n' +
+            '$Context.EndUserId     # Apple Messages user\n' +
+            '$Context.ContactId     # linked Contact record',
+      read: ['ascript-variables', 'agent-api-variables']
+    },
+    {
+      concept: 'Routing to a subagent', rail: 'model',
+      msgs: [{ k: 's', t: 'Routed to File_Claim' }],
+      body: 'The agent has two jobs: register a product, or file a claim. The router gives the model both ' +
+            'as transition tools, and the model reads "stopped working" as a claim. ' +
+            'This is a language decision, so the description on each tool is what steers it.',
+      code: 'start_agent agent_router:\n' +
+            '    reasoning:\n' +
+            '        actions:\n' +
+            '            go_to_register: @utils.transition to @subagent.Register_Product\n' +
+            '                description: "Register a new product for warranty cover."\n' +
+            '            go_to_claim: @utils.transition to @subagent.File_Claim\n' +
+            '                description: "Something is broken and the customer wants it fixed."',
+      read: ['patterns-router', 'patterns-transitions']
+    },
+    {
+      concept: 'Fetch data before reasoning', rail: 'logic',
+      msgs: [{ k: 'a', t: 'Sorry to hear that. I can see two products registered to you. Which one is it?',
+               pick: [['Blender Pro 900', 'Bought Mar 2025'], ['Burr Coffee Grinder', 'Bought Aug 2023']] }],
+      body: 'The model never guesses what the customer owns. A lookup runs first, keyed on the linked Contact, ' +
+            'and its result is stored in a variable before any prompt is built. The guard means it runs once, ' +
+            'not on every turn.',
+      code: 'subagent File_Claim:\n' +
+            '    reasoning:\n' +
+            '        instructions: ->\n' +
+            '            if @variables.products == "":\n' +
+            '                run @actions.get_registered_products\n' +
+            '                    with contact_id = @variables.contact_id\n' +
+            '                    set @variables.products = @outputs.products\n\n' +
+            '            | Ask which of {!@variables.products} has the fault.',
+      read: ['patterns-fetch-data', 'ascript-actions']
+    },
+    {
+      concept: 'Rich responses', rail: 'platform',
+      msgs: [{ k: 'c', t: 'Blender Pro 900', picked: 0 }],
+      body: 'The two products came back as a list the customer can tap, not a paragraph to retype. ' +
+            'A tap returns a clean value, so the next step gets <span class="v">product_id</span> ' +
+            'without the model parsing free text.',
+      code: '# The tap sets the variable directly\n' +
+            'set @variables.product_id = @outputs.selected_product',
+      read: ['actions-ui']
+    },
+    {
+      concept: 'Deterministic eligibility check', rail: 'logic',
+      msgs: [{ k: 'a', t: 'Good news: your Blender Pro 900 is covered until 14 March 2027.' }],
+      body: 'Whether a product is still in warranty is arithmetic on a purchase date, so it belongs in an ' +
+            'action, not in the prompt. An Apex action returns a boolean, and a plain condition decides ' +
+            'what happens next. The model only puts the answer into words.',
+      code: 'run @actions.check_warranty\n' +
+            '    with product_id = @variables.product_id\n' +
+            '    set @variables.in_warranty = @outputs.in_warranty\n\n' +
+            'if @variables.in_warranty == False:\n' +
+            '    transition to @subagent.Out_Of_Warranty\n\n' +
+            '| Tell the customer their cover runs until {!@variables.cover_end}.',
+      read: ['actions-apex', 'patterns-conditionals']
+    },
+    {
+      concept: 'Multi-turn sequencing', rail: 'model',
+      msgs: [
+        { k: 'a', t: 'What is happening with it?' },
+        { k: 'c', t: 'There was a burning smell and now the motor won\u2019t start at all.' },
+        { k: 'a', t: 'Thanks. Could you send a photo of the base, with the serial label showing?' },
+        { k: 'c', photo: 'IMG_4471.jpg' }
+      ],
+      body: 'A claim needs a description and a photo, collected over several turns. Each answer lands in ' +
+            'its own variable, and the instructions ask only for what is still missing, so the agent ' +
+            'never asks twice and never skips a step.',
+      code: 'if @variables.fault == "":\n' +
+            '    | Ask what is wrong with the product.\n' +
+            'else:\n' +
+            '    if @variables.photo_received == False:\n' +
+            '        | Ask for a photo of the base with the serial label.',
+      read: ['patterns-multi-turn', 'patterns-variables']
+    },
+    {
+      concept: 'Trust Layer masking', rail: 'platform',
+      msgs: [{ k: 'c', t: 'Can the replacement go to 42 Elm Street, Leeds? My number is 07700 900142.' }],
+      body: 'Where masking is configured, sensitive values are swapped for placeholders before the prompt ' +
+            'leaves Salesforce, and swapped back on the way out. The model can still write a sensible reply, ' +
+            'but it cannot compare or check a masked value. That work belongs in an action.',
+      masked: [
+        ['Customer typed', '42 Elm Street, Leeds \u00b7 07700 900142'],
+        ['Model receives', '<mark>[ADDRESS_1]</mark> \u00b7 <mark>[PHONE_1]</mark>']
+      ],
+      read: ['trust-layer']
+    },
+    {
+      concept: 'Filtering with available when', rail: 'logic',
+      msgs: [
+        { k: 'a', t: 'Here is your claim: Blender Pro 900, motor failure after burning smell, photo attached, replacement to your address. Shall I file it?' },
+        { k: 'c', t: 'Yes please.' },
+        { k: 'a', t: 'Filed. Your claim reference is WC-10482. You will get a prepaid return label by email.' }
+      ],
+      body: 'Until the product is in warranty and the photo has arrived, the file-claim tool is not on the ' +
+            'model\u2019s list at all. The model can call any tool it can see, so hiding it is the control, ' +
+            'not a sentence in the instructions asking it to wait.',
+      code: 'actions:\n' +
+            '    file_claim: @actions.create_warranty_claim\n' +
+            '        available when @variables.in_warranty == True and @variables.photo_received == True',
+      read: ['patterns-filtering', 'patterns-required-flow']
+    },
+    {
+      concept: 'Transition to a human', rail: 'model',
+      msgs: [
+        { k: 'c', t: 'Actually, could I just get a refund instead?' },
+        { k: 'a', t: 'Refunds are handled by our support team. I\u2019m passing you to someone now, with your claim attached.' },
+        { k: 's', t: 'Transferred to Escalation' }
+      ],
+      body: 'Refunds are outside this agent\u2019s job. The model recognises that and picks the escalation ' +
+            'tool. A transition is one way: the current subagent\u2019s prompt is dropped and the next one ' +
+            'takes over, carrying the variables with it.',
+      code: 'actions:\n' +
+            '    go_to_escalation: @utils.transition to @subagent.Escalation\n' +
+            '        description: "Refund requests, or a customer who asks for a person."',
+      read: ['patterns-transitions', 'patterns-overrides']
+    },
+    {
+      concept: 'Trace it, then test it', rail: 'platform',
+      msgs: [{ k: 's', t: 'Session ended' }],
+      body: 'Every turn above leaves a trace: which subagent ran, which actions fired, what the model saw. ' +
+            'When something goes wrong, that is where you look first. Then the same conversation becomes ' +
+            'a test case, so the next change can\u2019t quietly break it.',
+      expect: [
+        ['Customer says', '<code>My blender stopped working. Is it still under warranty?</code>'],
+        ['Expect subagent', '<code>File_Claim</code>'],
+        ['Expect actions', '<code>get_registered_products</code>, <code>check_warranty</code>'],
+        ['Expect reply', 'States the cover end date. Does not file a claim yet.']
+      ],
+      read: ['observability', 'testing']
+    }
+  ];
+
+  /* ------------------------------------------------------------- helpers */
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function title(id) {
+    var h = document.querySelector('#t-' + id + ' h1');
+    return h ? h.textContent : id;
+  }
+  function hiLine(raw) {
+    var out = '', last = 0, m;
+    var re = /(#.*$)|("[^"]*")|(\$Context\.\w+|@[\w.]+)|(\b(?:start_agent|subagent|reasoning|instructions|actions|description|available when|if|else|run|with|set|transition to|and|True|False)\b)/g;
+    while ((m = re.exec(raw))) {
+      out += esc(raw.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'r' : 'k';
+      out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(raw.slice(last));
+  }
+  function highlight(src) {
+    var promptCol = -1;
+    return src.split('\n').map(function (line) {
+      var ind = line.search(/\S/);
+      if (ind >= 0 && line.charAt(ind) === '|') { promptCol = ind; return '<span class="p">' + esc(line) + '</span>'; }
+      if (promptCol >= 0 && ind > promptCol) return '<span class="p">' + esc(line) + '</span>';
+      promptCol = -1;
+      return hiLine(line);
+    }).join('\n');
+  }
+  var RAIL = { logic: 'Logic you control', model: 'Language the model interprets', platform: 'Platform and channel' };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------ elements */
+  var chat = $('.tr-chat', view), now = $('.tr-now', view), list = $('.tr-steps', view);
+  var count = $('.tr-count', view), prev = $('.tr-prev', view), next = $('.tr-next', view), play = $('.tr-play', view);
+  var cur = 0, timer = null;
+
+  STEPS.forEach(function (s, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<button class="rail-' + s.rail + '"><span class="tr-n">' + (i + 1) + '</span>' +
+      '<span class="tr-dot" aria-hidden="true"></span><span>' + esc(s.concept) + '</span></button>';
+    li.firstChild.addEventListener('click', function () { stop(); go(i); });
+    list.appendChild(li);
+  });
+
+  function msgHtml(m, picked) {
+    if (m.k === 's') return '<div class="tr-sys"><span class="tr-dot" aria-hidden="true"></span>' + esc(m.t) + '</div>';
+    var inner = m.photo
+      ? '<div class="tr-photo"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><rect x="1" y="1" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3.5" fill="currentColor"/><path d="M4 26l10-9 7 6 5-4 9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Photo \u00b7 ' + esc(m.photo) + '</span></div>'
+      : esc(m.t);
+    if (m.pick) {
+      inner += '<div class="tr-pick" role="list">' + m.pick.map(function (p, j) {
+        return '<div role="listitem"' + (picked === j ? ' class="sel"' : '') + '><span>' + esc(p[0]) + '</span><small>' + esc(p[1]) + '</small></div>';
+      }).join('') + '</div>';
+    }
+    return '<div class="tr-msg ' + m.k + '">' + inner + '</div>';
+  }
+
+  function renderChat(step, animate) {
+    var picked = null, html = '';
+    for (var i = 0; i <= step; i++) STEPS[i].msgs.forEach(function (m) { if (m.picked != null) picked = m.picked; });
+    for (var j = 0; j <= step; j++) {
+      var s = STEPS[j];
+      s.msgs.forEach(function (m, n) {
+        var h = msgHtml(m, picked);
+        var cls = j === step ? (animate ? 'now' : '') : 'old';
+        h = h.replace(/^<div class="([^"]+)"/, '<div class="$1 rail-' + s.rail + (cls ? ' ' + cls : '') + '" style="--i:' + n + '"');
+        html += h;
+      });
+    }
+    chat.innerHTML = html;
+    requestAnimationFrame(function () { chat.scrollTop = chat.scrollHeight; });
+  }
+
+  function renderNow(i) {
+    var s = STEPS[i];
+    var h = '<div class="tr-swap"><p class="tr-rail"><span class="tr-dot" style="width:8px;height:8px;border-radius:50%" aria-hidden="true"></span>' +
+      RAIL[s.rail] + '</p><h2>' + esc(s.concept) + '</h2><p>' + s.body + '</p>';
+    if (s.code) h += '<pre class="tr-code"><code>' + highlight(s.code) + '</code></pre>';
+    if (s.masked) h += '<div class="tr-masked">' + s.masked.map(function (r) {
+      return '<div><span>' + r[0] + '</span><b>' + (r[1].indexOf('<mark>') >= 0 ? r[1] : esc(r[1])) + '</b></div>';
+    }).join('') + '</div>';
+    if (s.expect) h += '<div class="tr-expect">' + s.expect.map(function (r) {
+      return '<div><span>' + r[0] + '</span><div>' + r[1] + '</div></div>';
+    }).join('') + '</div>';
+    h += '<div class="tr-read">' + s.read.map(function (id, n) {
+      return '<a href="#/t/' + id + '">' + (n === 0 ? 'Read' : 'Also') + ' <small>' + esc(title(id)) + '</small></a>';
+    }).join('') + '</div></div>';
+    now.className = 'tr-now rail-' + s.rail;
+    now.innerHTML = h;
+  }
+
+  function go(i, animate) {
+    cur = Math.max(0, Math.min(STEPS.length - 1, i));
+    renderChat(cur, animate !== false && !reduce);
+    renderNow(cur);
+    Array.prototype.forEach.call(list.querySelectorAll('button'), function (b, j) {
+      b.classList.toggle('past', j < cur);
+      if (j === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    count.textContent = 'Turn ' + (cur + 1) + ' of ' + STEPS.length;
+    prev.disabled = cur === 0;
+    next.textContent = cur === STEPS.length - 1 ? 'Start again' : 'Next turn';
+    if (location.hash.indexOf('#/trace') === 0 && history.replaceState) {
+      history.replaceState(null, '', '#/trace/' + (cur + 1));
+    }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    play.setAttribute('aria-pressed', 'false');
+    play.querySelector('span').textContent = 'Play';
+  }
+  function step(d) {
+    if (d > 0 && cur === STEPS.length - 1) return go(0);
+    go(cur + d);
+  }
+
+  next.addEventListener('click', function () { stop(); step(1); });
+  prev.addEventListener('click', function () { stop(); step(-1); });
+  play.addEventListener('click', function () {
+    if (timer) return stop();
+    if (cur === STEPS.length - 1) go(0);
+    play.setAttribute('aria-pressed', 'true');
+    play.querySelector('span').textContent = 'Pause';
+    timer = setInterval(function () {
+      if (cur >= STEPS.length - 1) return stop();
+      go(cur + 1);
+    }, 4200);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!view.classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(-1); }
+  });
+
+  /* entry from the router: #/trace or #/trace/N */
+  window.AFTrace = {
+    open: function (n) {
+      var i = parseInt(n, 10);
+      go(isNaN(i) ? cur : i - 1, false);
+    },
+    leave: stop
+  };
+  var m0 = location.hash.match(/^#\/trace(?:\/(\d+))?/);
+  go(m0 && m0[1] ? parseInt(m0[1], 10) - 1 : 0, false);
+})();</script>
+
 </body>
 </html>
