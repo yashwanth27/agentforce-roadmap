@@ -984,6 +984,7 @@ td code{font-size:12.6px}
 .wc-av{width:26px;height:26px;font-size:11px}
 .wc-s{margin-left:auto;font-size:13px;color:var(--dimmer);white-space:nowrap}
 .wc-head{max-width:none !important}
+@media (max-width:400px){.wc-head{flex-wrap:wrap}.wc-s{margin-left:36px;white-space:normal}}
 .wc-box > p{margin:0 0 14px;color:var(--text)}
 .wc-box .btn{text-decoration:none}
 .wc-box ul{margin:0 0 4px;padding-left:20px}.wc-box li{margin:4px 0}
@@ -1290,6 +1291,32 @@ td code{font-size:12.6px}
   .in-left{order:0}
 }
 @media (prefers-reduced-motion:reduce){.in-prompt p{animation:none}}
+
+
+/* ==================================================== WHAT THE MODEL SEES */
+.mv{margin:-8px 0 24px;padding:14px 16px 14px;border:1px solid var(--line-solid);border-top:0;border-radius:0 0 var(--r) var(--r);
+  background:linear-gradient(180deg,var(--teal-soft),transparent 70%),var(--surface)}
+.codewrap + .mv{margin-top:-14px}
+.mv-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px}
+.mv-h b{font:600 15px var(--ff-display);color:var(--text-strong)}
+.mv-h span{font-size:13.5px;color:var(--dimmer)}
+.mv-conds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.mv-conds button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 6px 5px 10px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line-solid);background:var(--surface);font:inherit;text-align:left}
+.mv-conds code{font:500 12.5px var(--ff-mono);color:var(--text);background:none;padding:0;overflow-wrap:anywhere}
+.mv-conds em{font:600 12px var(--ff-body);font-style:normal;padding:2px 8px;border-radius:5px;background:var(--teal);color:#fff;flex:none}
+.mv-conds button[aria-pressed="false"] em{background:var(--raise);color:var(--dim)}
+.mv-conds button:hover{border-color:var(--teal)}
+.mv-own{margin:10px 0 4px;font:500 13px var(--ff-mono);color:var(--dim)}
+.mv-logic{margin:0 0 8px;font-size:14px;color:var(--violet)}
+.mv-logic code,.mv-go code{font:500 12.5px var(--ff-mono);background:var(--violet-soft);padding:1px 5px;border-radius:4px}
+.mv-go{margin:0;font-size:14.5px;color:var(--rose)}
+.mv-out{display:grid;gap:6px}
+.mv-out p{margin:0;padding:8px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--text-strong)}
+.mv-val{display:inline-block;padding:0 6px;border-radius:5px;background:var(--amber-soft);color:var(--amber);font:500 12.5px/1.6 var(--ff-mono)}
+.mv-val::before{content:"\2039"}.mv-val::after{content:"\203A"}
+.mv-ref{font:500 13px var(--ff-mono);color:var(--violet)}
+.mv-none{margin:0;font-size:14.5px;color:var(--dimmer)}
 
 /* topbar: keep four tabs and search usable on phones */
 @media (max-width:640px){
@@ -5963,6 +5990,153 @@ testCases:
     if (e.target.closest('.tr-inside')) { e.preventDefault(); stop(); go(0); root.scrollIntoView({ block: 'start' }); }
   });
   render();
+})();</script>
+
+<script>(function () {
+  'use strict';
+  /* "What the model sees": resolve an Agent Script example the way the
+     runtime does — keep plain prompt lines, keep the branch whose condition
+     is true, run logic first — and show only the text that reaches the model.
+     Conditions are toggles, because an example has no real variable values. */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function ind(l) { return l.match(/^\s*/)[0].length; }
+  var KW = /^(if |else\b|run |set |transition to |\||#|with |@utils\.)/;
+
+  function parseRegion(lines) {
+    // returns a list of nodes: {t:'p',text} {t:'run',name} {t:'set',text} {t:'go',name} {t:'chain',arms:[{cond,body}]}
+    var i = 0;
+    function block(minIndent) {
+      var out = [];
+      while (i < lines.length) {
+        var raw = lines[i], s = raw.trim();
+        if (!s || s.charAt(0) === '#') { i++; continue; }
+        var d = ind(raw);
+        if (d < minIndent) break;
+        if (/^if\s/.test(s)) {
+          var chain = { t: 'chain', arms: [] };
+          while (i < lines.length) {
+            var r2 = lines[i], s2 = r2.trim();
+            if (!s2 || s2.charAt(0) === '#') { i++; continue; }
+            var m = s2.match(/^(?:else\s+if|if)\s+(.*):\s*$/), e = /^else\s*:\s*$/.test(s2);
+            if (ind(r2) !== d || (!m && !e) || (m && /^if\s/.test(s2) && chain.arms.length)) break;
+            i++;
+            chain.arms.push({ cond: m ? m[1].trim() : null, body: block(d + 1) });
+            if (e) break;
+          }
+          out.push(chain); continue;
+        }
+        if (s.charAt(0) === '|') {
+          var text = s.slice(1).trim(); i++;
+          while (i < lines.length && lines[i].trim() && ind(lines[i]) > d && !KW.test(lines[i].trim())) { text += ' ' + lines[i].trim(); i++; }
+          out.push({ t: 'p', text: text }); continue;
+        }
+        var mr = s.match(/^run\s+@actions\.(\w+)/);
+        if (mr) { i++; while (i < lines.length && lines[i].trim() && ind(lines[i]) > d && /^(with|set)\s/.test(lines[i].trim())) i++; out.push({ t: 'run', name: mr[1] }); continue; }
+        var mg = s.match(/^transition to\s+@(?:subagent|topic)\.(\w+)/);
+        if (mg) { i++; out.push({ t: 'go', name: mg[1] }); continue; }
+        if (/^set\s/.test(s)) { i++; out.push({ t: 'set', text: s.slice(4).trim() }); continue; }
+        i++;
+      }
+      return out;
+    }
+    return block(0);
+  }
+
+  function regions(code) {
+    var L = code.replace(/\s+$/, '').split('\n'), out = [], owner = null;
+    for (var k = 0; k < L.length; k++) {
+      var om = L[k].match(/^\s*(start_agent|subagent)\s+(\w+)\s*:/);
+      if (om) owner = om[1] + ' ' + om[2];
+      if (/^\s*instructions\s*:\s*->\s*$/.test(L[k])) {
+        var base = ind(L[k]), body = [];
+        for (var j = k + 1; j < L.length; j++) { if (L[j].trim() && ind(L[j]) <= base) break; body.push(L[j]); }
+        var minD = Infinity; body.forEach(function (b) { if (b.trim()) minD = Math.min(minD, ind(b)); });
+        body = body.map(function (b) { return b.trim() ? b.slice(minD) : ''; });
+        var nodes = parseRegion(body);
+        if (nodes.length) out.push({ owner: owner, nodes: nodes });
+        k = j - 1;
+      }
+    }
+    return out;
+  }
+
+  function conds(nodes, acc) {
+    nodes.forEach(function (n) { if (n.t === 'chain') n.arms.forEach(function (a) { if (a.cond && acc.indexOf(a.cond) < 0) acc.push(a.cond); conds(a.body, acc); }); });
+    return acc;
+  }
+
+  function evaluate(nodes, truth, res) {
+    for (var k = 0; k < nodes.length; k++) {
+      if (res.go) return;
+      var n = nodes[k];
+      if (n.t === 'p') res.prompt.push(n.text);
+      else if (n.t === 'run') res.logic.push('runs <code>' + esc(n.name) + '</code>');
+      else if (n.t === 'set') res.logic.push('sets <code>' + esc(n.text) + '</code>');
+      else if (n.t === 'go') { res.go = n.name; return; }
+      else if (n.t === 'chain') {
+        for (var a = 0; a < n.arms.length; a++) {
+          var arm = n.arms[a];
+          if (arm.cond === null || truth[arm.cond]) { evaluate(arm.body, truth, res); break; }
+        }
+      }
+    }
+  }
+
+  function fmt(text) {
+    return esc(text)
+      .replace(/\{!@variables\.([\w.\[\]]+)\}/g, '<span class="mv-val" title="Filled with the variable\u2019s value">$1</span>')
+      .replace(/\{!@actions\.(\w+)\}/g, '<span class="mv-ref" title="Names the tool">$1</span>')
+      .replace(/\{!@subagents?\.(\w+)\}/g, '<span class="mv-ref">$1</span>')
+      .replace(/\{!([^}]+)\}/g, function (m, x) { return '<span class="mv-val">' + x.replace(/@variables\./g, '') + '</span>'; });
+  }
+
+  function build(pre) {
+    var lns = pre.querySelectorAll('code > .ln');
+    var src = lns.length ? Array.prototype.map.call(lns, function (x) { return x.textContent; }).join('\n') : pre.textContent;
+    var R = regions(src);
+    var interesting = R.some(function (r) {
+      return conds(r.nodes, []).length || JSON.stringify(r.nodes).indexOf('"run"') > -1 || JSON.stringify(r.nodes).indexOf('{!') > -1;
+    });
+    if (!R.length || !interesting) return;
+    var all = []; R.forEach(function (r) { conds(r.nodes, all); });
+    // conditions that test one variable for different values can't all be true
+    function lhs(c) { var m = c.match(/^(.+?)\s*==\s*(.+)$/); return m ? m[1].trim() : null; }
+    var truth = {}, seen = {};
+    all.forEach(function (c) { var k = lhs(c); truth[c] = !(k && seen[k]); if (k) seen[k] = 1; });
+    var box = document.createElement('div'); box.className = 'mv';
+    var anchor = pre.closest('figure') || pre;
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+
+    function render() {
+      var h = '<p class="mv-h"><b>What the model sees</b>' +
+        (all.length ? '<span>Tap a condition to flip it.</span>' : '<span>After the runtime resolves this example.</span>') + '</p>';
+      if (all.length) h += '<div class="mv-conds">' + all.map(function (c, i) {
+        return '<button type="button" data-i="' + i + '" aria-pressed="' + truth[c] + '"><code>' + esc(c) + '</code><em>' + (truth[c] ? 'true' : 'false') + '</em></button>';
+      }).join('') + '</div>';
+      R.forEach(function (r) {
+        var res = { prompt: [], logic: [], go: null };
+        evaluate(r.nodes, truth, res);
+        if (R.length > 1 && r.owner) h += '<p class="mv-own">' + esc(r.owner) + '</p>';
+        if (res.logic.length) h += '<p class="mv-logic">Before the model is called, the runtime ' + res.logic.join(', ') + '.</p>';
+        if (res.go) h += '<p class="mv-go">Transitions to <code>' + esc(res.go) + '</code>. This prompt is discarded and the model is never called here.</p>';
+        else h += res.prompt.length ? '<div class="mv-out">' + res.prompt.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') + '</div>'
+          : '<p class="mv-none">No text is sent from these instructions.</p>';
+      });
+      box.innerHTML = h;
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]'); if (!b) return;
+      var c = all[+b.dataset.i]; truth[c] = !truth[c];
+      if (truth[c] && lhs(c)) all.forEach(function (o) { if (o !== c && lhs(o) === lhs(c)) truth[o] = false; });
+      render();
+      var nb = box.querySelector('button[data-i="' + b.dataset.i + '"]'); if (nb) nb.focus();
+    });
+    render();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.topic pre.ascript'), function (pre) {
+    try { build(pre); } catch (e) { /* leave the example as it was */ }
+  });
 })();</script>
 
 </body>
