@@ -1225,6 +1225,72 @@ td code{font-size:12.6px}
 }
 @media (prefers-reduced-motion:reduce){.lm-fill,.lm-stop{transition:none}}
 
+
+/* ====================================================== INSIDE ONE MESSAGE */
+.in-wrap{margin-top:80px;padding-top:40px;border-top:1px solid var(--line-solid);scroll-margin-top:70px}
+.in-wrap > h2{margin:0 0 10px;font:560 clamp(28px,3vw,40px)/1.08 var(--ff-display);letter-spacing:-.02em;color:var(--text-strong)}
+.in-wrap > .lede{margin:0 0 22px;max-width:66ch}
+.in-phases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;list-style:none;padding:0}
+.in-phases li{padding:7px 14px;border-radius:999px;border:1px solid var(--line-solid);background:var(--surface);font-size:14px;color:var(--dimmer)}
+.in-phases li.done{color:var(--dim)}
+.in-phases li.on{background:var(--text-strong);border-color:var(--text-strong);color:#fff}
+.in-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.in-left{display:grid;gap:14px}
+.in-chat{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line-solid);
+  font:400 15px/1.38 -apple-system,BlinkMacSystemFont,var(--ff-body)}
+.in-chat .m{max-width:82%;padding:8px 13px;border-radius:18px}
+.in-chat .c{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:6px}
+.in-chat .a{align-self:flex-start;background:#E9E9EB;color:#111;border-bottom-left-radius:6px}
+.in-chat .wait{align-self:flex-start;color:var(--dimmer);font-size:13.5px;padding:4px 2px}
+.in-code{margin:0;background:var(--surface);border:1px solid var(--line-solid);border-radius:14px;padding:12px 0;
+  font:400 12.6px/1.55 var(--ff-mono);color:var(--text);overflow:hidden}
+.in-code .l{display:block;position:relative;white-space:pre-wrap;padding:2px 14px 2px calc(var(--d) * 2.2ch + 3ch);text-indent:-1.5ch;
+  border-left:3px solid transparent;transition:background .25s,opacity .25s,border-color .25s}
+.in-code .l.p{color:var(--teal)}
+.in-code .l.c{color:var(--dimmer)}
+.in-code .l.gap{height:10px;padding:0}
+.in-code .l.kept{border-left-color:var(--teal);background:var(--teal-soft)}
+.in-code .l.ran{border-left-color:var(--violet);background:var(--violet-soft)}
+.in-code .l.dropped{opacity:.38;text-decoration:line-through;text-decoration-color:#0005}
+.in-code .l.cur{outline:2px solid var(--text-strong);outline-offset:-2px;opacity:1;text-decoration:none}
+.in-code .l.past{opacity:.45}
+.in-right{display:grid;gap:12px;position:sticky;top:78px}
+.in-cap{position:relative;background:var(--surface);border:1px solid var(--line-solid);border-radius:14px;padding:16px 18px 16px 22px}
+.in-cap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:14px 0 0 14px;background:var(--rail)}
+.in-cap .in-rail{margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--rail)}
+.in-cap h3{margin:0 0 6px;font:600 20px/1.25 var(--ff-display);color:var(--text-strong)}
+.in-cap p{margin:0;font-size:15.5px;line-height:1.55;color:var(--text)}
+.in-cap code{font:500 13px var(--ff-mono);background:var(--raise);padding:1px 5px;border-radius:4px}
+.in-ctl{display:flex;align-items:center;gap:8px}
+.in-ctl .in-count{margin-right:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.in-ctl .btn{padding:8px 14px;font-size:14px}
+.in-ctl .btn[disabled]{opacity:.38;pointer-events:none}
+.in-box{background:var(--surface);border:1px solid var(--line-solid);border-radius:14px;padding:12px 16px}
+.in-box h4{margin:0 0 8px;font:600 14px var(--ff-body);color:var(--text-strong)}
+.in-vars{width:100%;border-collapse:collapse;font:400 12.8px/1.4 var(--ff-mono)}
+.in-vars td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
+.in-vars tr:first-child td{border-top:0}
+.in-vars td:first-child{color:var(--dim);white-space:nowrap}
+.in-vars tr.chk td{background:#F4E9C8}
+.in-vars tr.set td{background:var(--violet-soft);color:var(--violet)}
+.in-prompt{display:grid;gap:6px;min-height:40px}
+.in-prompt p{margin:0;padding:8px 10px;border-radius:8px;background:var(--teal-soft);font-size:14px;line-height:1.45;color:var(--text);animation:inIn .3s ease both}
+.in-prompt .empty{background:none;color:var(--dimmer);padding:2px 0}
+.in-prompt .who{background:none;padding:0;font-size:13px;color:var(--dim)}
+.in-tools{display:flex;flex-wrap:wrap;gap:6px}
+.in-tools span{font:500 12.5px var(--ff-mono);padding:4px 9px;border-radius:7px;background:var(--surface2);border:1px solid var(--line-solid)}
+.in-tools span.pick{background:var(--text-strong);color:#fff;border-color:var(--text-strong)}
+.in-tools span.hid{opacity:.5;text-decoration:line-through;border-style:dashed}
+.in-tools .empty{background:none;border:0;padding:0;font:400 14px var(--ff-body);color:var(--dimmer)}
+@keyframes inIn{from{opacity:0;transform:translateY(4px)}}
+.tr-inside{margin-top:4px}
+@media (max-width:1100px){
+  .in-grid{grid-template-columns:minmax(0,1fr)}
+  .in-right{position:static;order:-1}
+  .in-left{order:0}
+}
+@media (prefers-reduced-motion:reduce){.in-prompt p{animation:none}}
+
 /* topbar: keep four tabs and search usable on phones */
 @media (max-width:640px){
   .topbar{gap:8px;padding:0 12px}
@@ -1741,6 +1807,31 @@ register_warranty: @actions.register_warranty
         <ol class="tr-steps" aria-label="Concepts in this conversation"></ol>
       </div>
     </div>
+
+    <section class="in-wrap" id="inside" aria-labelledby="inside-h">
+      <h2 id="inside-h">Inside one message</h2>
+      <p class="lede">Turn 9 again, slowed right down. The customer sends one message, and you watch the runtime work through the
+      script line by line: what it keeps, what it skips, what it builds, and the moment the model finally gets called.</p>
+      <ol class="in-phases" aria-label="Where this step happens"></ol>
+      <div class="in-grid">
+        <div class="in-left">
+          <div class="in-chat" aria-live="polite"></div>
+          <pre class="in-code" aria-label="WarrantyDesk script, abridged"></pre>
+        </div>
+        <div class="in-right">
+          <div class="in-cap" aria-live="polite"></div>
+          <div class="in-ctl">
+            <span class="in-count"></span>
+            <button class="btn small in-prev" type="button">Back</button>
+            <button class="btn small in-play" type="button" aria-pressed="false">Play</button>
+            <button class="btn primary small in-next" type="button">Next step</button>
+          </div>
+          <div class="in-box"><h4>Variables</h4><table class="in-vars"></table></div>
+          <div class="in-box"><h4>The prompt</h4><div class="in-prompt"></div></div>
+          <div class="in-box"><h4>Tools the model can see</h4><div class="in-tools"></div></div>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -5348,6 +5439,7 @@ testCases:
     },
     {
       "concept": "Answers held in variables, guarded in the prompt",
+    "inside": true,
       "rail": "model",
       "msgs": [
         {
@@ -5562,7 +5654,8 @@ testCases:
     h += '<div class="tr-read">' + s.read.map(function (id, n) {
       return '<a href="#/t/' + id + '">' + (n === 0 ? 'Read' : 'Also') + ' <small>' + esc(title(id)) + '</small></a>';
     }).join('') + (s.fix ? '<a class="tr-fixlink" href="#/review/' + s.fix + '">Suggested fix <small>' +
-      esc(fixTitle(s.fix)) + '</small></a>' : '') + '</div></div>';
+      esc(fixTitle(s.fix)) + '</small></a>' : '') +
+      (s.inside ? '<button class="btn small tr-inside" type="button">Step inside this message</button>' : '') + '</div></div>';
     now.className = 'tr-now rail-' + s.rail;
     now.innerHTML = h;
   }
@@ -5610,6 +5703,7 @@ testCases:
     if (!view.classList.contains('on') || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (t && t.closest && t.closest('#inside')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); stop(); step(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(-1); }
   });
@@ -5767,6 +5861,108 @@ testCases:
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
   var am = location.hash.match(/^#\/area\/([a-z-]+)/);
   if (am) requestAnimationFrame(function () { var el = document.getElementById('area-' + am[1]); if (el) el.scrollIntoView({ block: 'start' }); });
+})();</script>
+
+<script>window.INSIDE={"lines": [["r0", 0, "start_agent warranty_router:", ""], ["r1", 1, "reasoning:", ""], ["r2", 2, "instructions: ->", ""], ["r3", 3, "| You are a router only. Do not answer questions yourself", "p"], ["r3b", 3, "  and do not call business actions. …", "p"], ["r4", 2, "actions:", ""], ["r5", 3, "go_to_registration: @utils.transition to @subagent.registration", ""], ["r6", 3, "go_to_claim: @utils.transition to @subagent.claim_intake", ""], ["r7", 3, "… five more transitions", "c"], ["gap", 0, "", ""], ["s0", 0, "subagent claim_intake:", ""], ["s1", 1, "reasoning:", ""], ["s2", 2, "instructions: ->", ""], ["s3", 3, "| File a warranty claim by working through these steps in order. …", "p"], ["i1", 3, "if @variables.warranty_active == False:", ""], ["i1p", 4, "| You have not confirmed a covered product yet. …", "p"], ["i2", 3, "if @variables.claim_asset_id == \"\" and @variables.claim_serial == \"\":", ""], ["i2p", 4, "| You do not know which product the claim is against. …", "p"], ["i3", 3, "if @variables.defect_category == \"\":", ""], ["i3p", 4, "| You do not have a defect category yet. Ask what kind of problem it is. …", "p"], ["i4", 3, "if @variables.defect_description == \"\":", ""], ["i4p", 4, "| You do not have a description of the problem yet, so you cannot file. …", "p"], ["i5", 3, "if @variables.claim_filed == True:", ""], ["i5p", 4, "| A claim has already been filed earlier in this conversation. …", "p"], ["a0", 2, "actions:", ""], ["a1", 3, "find_products: @actions.get_customer_assets", ""], ["a2", 3, "remember_claim_product: @utils.setVariables", ""], ["a3", 3, "remember_defect: @utils.setVariables", ""], ["a3b", 4, "with defect_category = ...", ""], ["a3c", 4, "with defect_description = ...", ""], ["a4", 3, "create_claim: @actions.create_claim", ""], ["a4b", 4, "available when @variables.defect_description != \"\" and @variables.defect_category != \"\"", ""], ["a5", 3, "escalate_now: @utils.escalate", ""]], "P": {"router": "You are a router only. Do not answer questions yourself and do not call business actions. …", "s3": "File a warranty claim by working through these steps in order. …", "i3p": "You do not have a defect category yet. Ask what kind of problem it is. …", "i4p": "You do not have a description of the problem yet, so you cannot file. …"}, "V0": [["warranty_active", "True"], ["claim_asset_id", "\"02i…\" (set by the product lookup)"], ["claim_serial", "\"\""], ["defect_category", "\"\""], ["defect_description", "\"\""], ["claim_filed", "False"]], "steps": [{"phase": 0, "rail": "platform", "title": "A new message arrives", "text": "The customer is in the middle of filing a claim. Even so, the message doesn’t go straight to claim_intake. Every message starts at <code>start_agent</code>, the router.", "cur": ["r0"], "bubble": "c"}, {"phase": 0, "rail": "logic", "title": "The router’s instructions are resolved", "text": "The runtime reads the router from the top. There are no conditions here, so its one paragraph goes straight into the router’s prompt.", "cur": ["r3", "r3b"], "kept": ["r3", "r3b"], "prompt": ["router"]}, {"phase": 0, "rail": "model", "title": "First model call: pick a transition", "text": "The model gets the router prompt, the chat so far and seven transitions to choose from. Choosing is its only job here.", "cur": ["r5", "r6", "r7"], "tools": ["go_to_registration", "go_to_claim", "go_to_status", "go_to_pickup", "go_to_escalation", "go_to_off_topic", "go_to_ambiguous"], "model": "Router prompt + chat history + 7 transitions"}, {"phase": 0, "rail": "model", "title": "The model picks go_to_claim", "text": "“Leaking” and “grinds” match the claim transition, and the chat shows a claim in progress. This decision is language, so it’s the model’s.", "cur": ["r6"], "ran": ["r6"], "tools": ["go_to_registration", "go_to_claim", "go_to_status", "go_to_pickup", "go_to_escalation", "go_to_off_topic", "go_to_ambiguous"], "pick": "go_to_claim"}, {"phase": 1, "rail": "logic", "title": "Transition: claim_intake starts from the top", "text": "The router’s prompt is thrown away. A transition is one way, and the new subagent is read from its first line. The variables keep their values.", "cur": ["s0"], "prompt": [], "tools": []}, {"phase": 1, "rail": "logic", "title": "Plain text is always kept", "text": "The first instruction has no condition around it, so it goes into the prompt.", "cur": ["s3"], "kept": ["s3"], "prompt": ["s3"]}, {"phase": 1, "rail": "logic", "title": "Condition false: skipped", "text": "<code>warranty_active</code> is True, so this condition is false. Its paragraph is dropped. The model will never see it, or know it existed.", "cur": ["i1"], "skip": ["i1", "i1p"], "check": ["warranty_active"]}, {"phase": 1, "rail": "logic", "title": "Condition false: skipped", "text": "The product lookup already set <code>claim_asset_id</code>, so the claim is pinned to a product. This paragraph is dropped too.", "cur": ["i2"], "skip": ["i2", "i2p"], "check": ["claim_asset_id", "claim_serial"]}, {"phase": 1, "rail": "logic", "title": "Condition true: kept", "text": "No defect category yet, so this paragraph joins the prompt.", "cur": ["i3"], "kept": ["i3", "i3p"], "prompt": ["s3", "i3p"], "check": ["defect_category"]}, {"phase": 1, "rail": "logic", "title": "Condition true: kept", "text": "No description yet either, so this paragraph joins the prompt as well.", "cur": ["i4"], "kept": ["i4", "i4p"], "prompt": ["s3", "i3p", "i4p"], "check": ["defect_description"]}, {"phase": 1, "rail": "logic", "title": "Condition false: skipped", "text": "No claim has been filed in this chat, so the last paragraph is dropped.", "cur": ["i5"], "skip": ["i5", "i5p"], "check": ["claim_filed"]}, {"phase": 1, "rail": "logic", "title": "Which tools can the model see?", "text": "<code>create_claim</code> is only available when a category and a description exist. Both are still empty, so the tool is hidden. The model can’t file a claim this turn, however the customer asks.", "cur": ["a4", "a4b"], "skip": ["a4", "a4b"], "tools": ["find_products", "remember_claim_product", "remember_defect", "escalate_now", "to_registration"], "hidden": ["create_claim"], "check": ["defect_category", "defect_description"]}, {"phase": 2, "rail": "model", "title": "Only now is the model called", "text": "Everything up to here was logic. The model receives three short paragraphs, the chat and five tools. It sees no <code>if</code>, no skipped text and no hidden tool.", "cur": [], "tools": ["find_products", "remember_claim_product", "remember_defect", "escalate_now", "to_registration"], "hidden": ["create_claim"], "model": "3 paragraphs + chat history + 5 tools"}, {"phase": 2, "rail": "model", "title": "The model calls remember_defect", "text": "It copies the category and the description out of the customer’s message into two variables. From here on, logic can check them instead of re-reading the chat.", "cur": ["a3", "a3b", "a3c"], "ran": ["a3", "a3b", "a3c"], "tools": ["find_products", "remember_claim_product", "remember_defect", "escalate_now", "to_registration"], "hidden": ["create_claim"], "set": [["defect_category", "\"Not Working\""], ["defect_description", "\"It started leaking on Monday and now it grinds.\""]]}, {"phase": 3, "rail": "model", "title": "The model writes the reply", "text": "Following the steps in its prompt, it moves on to the photo. <code>claim_intake</code> has no <code>after_reasoning</code> block, so the message is finished.", "cur": [], "bubble": "a"}, {"phase": 3, "rail": "logic", "title": "What changes next time", "text": "On the next message, the router runs again and claim_intake is resolved again. This time both defect conditions are false, so those paragraphs disappear, and <code>create_claim</code> becomes visible. Same script, different prompt, because the variables changed.", "cur": ["i3", "i4", "a4b"], "preview": true}], "msg": "Not working. It started leaking on Monday and now it grinds.", "reply": "Thanks. Could you send one photo of the unit with the nameplate visible?"};</script>
+<script>(function () {
+  'use strict';
+  var I = window.INSIDE, root = document.getElementById('inside');
+  if (!I || !root) return;
+  var $ = function (s) { return root.querySelector(s); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  var RAIL = { logic: 'Logic you control', model: 'Language the model reads', platform: 'Platform and channel' };
+  var PH = ['Router', 'Subagent logic', 'Model', 'Reply'];
+
+  $('.in-code').innerHTML = I.lines.map(function (l) {
+    return '<span class="l ' + (l[0] === 'gap' ? 'gap' : l[3]) + '" data-l="' + l[0] + '" style="--d:' + l[1] + '">' + esc(l[2]) + '</span>';
+  }).join('');
+  $('.in-phases').innerHTML = PH.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+
+  var cur = 0, timer = null;
+  function state(n) {
+    var st = { kept: {}, skip: {}, ran: {}, prompt: [], tools: [], hidden: [], vars: {}, set: {}, pick: null, model: null, reply: false };
+    I.V0.forEach(function (v) { st.vars[v[0]] = v[1]; });
+    for (var i = 0; i <= n; i++) {
+      var s = I.steps[i];
+      (s.kept || []).forEach(function (x) { st.kept[x] = 1; });
+      (s.skip || []).forEach(function (x) { st.skip[x] = 1; });
+      (s.ran || []).forEach(function (x) { st.ran[x] = 1; });
+      if (s.prompt) st.prompt = s.prompt;
+      if (s.tools) { st.tools = s.tools; st.hidden = s.hidden || []; st.pick = null; }
+      if (s.pick) st.pick = s.pick;
+      if (s.model) st.model = s.model;
+      if (s.bubble === 'a') st.reply = true;
+      st.set = {};
+      (s.set || []).forEach(function (v) { st.vars[v[0]] = v[1]; st.set[v[0]] = 1; });
+    }
+    return st;
+  }
+
+  function render() {
+    var s = I.steps[cur], st = state(cur), C = {};
+    (s.cur || []).forEach(function (x) { C[x] = 1; });
+    Array.prototype.forEach.call(root.querySelectorAll('.in-code .l'), function (el) {
+      var id = el.dataset.l;
+      el.classList.toggle('kept', !!st.kept[id] && !s.preview);
+      el.classList.toggle('dropped', !!st.skip[id] && !s.preview);
+      el.classList.toggle('ran', !!st.ran[id] && !s.preview);
+      el.classList.toggle('cur', !!C[id]);
+      el.classList.toggle('past', s.phase >= 1 && /^r/.test(id) && !C[id]);
+    });
+    var curEl = root.querySelector('.in-code .l.cur');
+    if (curEl && window.innerWidth > 1100) {
+      var r = curEl.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > window.innerHeight - 20) curEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    Array.prototype.forEach.call(root.querySelectorAll('.in-phases li'), function (li, i) {
+      li.classList.toggle('on', i === s.phase); li.classList.toggle('done', i < s.phase);
+    });
+    var cap = $('.in-cap');
+    cap.className = 'in-cap rail-' + s.rail;
+    cap.innerHTML = '<p class="in-rail">' + RAIL[s.rail] + '</p><h3>' + esc(s.title) + '</h3><p>' + s.text + '</p>';
+    $('.in-count').textContent = 'Step ' + (cur + 1) + ' of ' + I.steps.length;
+    $('.in-prev').disabled = cur === 0;
+    $('.in-next').textContent = cur === I.steps.length - 1 ? 'Start again' : 'Next step';
+
+    var chk = {}; (s.check || []).forEach(function (x) { chk[x] = 1; });
+    $('.in-vars').innerHTML = I.V0.map(function (v) {
+      var k = v[0];
+      return '<tr class="' + (st.set[k] ? 'set' : chk[k] ? 'chk' : '') + '"><td>' + k + '</td><td>' + esc(st.vars[k]) + '</td></tr>';
+    }).join('');
+
+    var who = s.phase === 0 ? 'Router prompt' : 'claim_intake prompt';
+    $('.in-prompt').innerHTML = st.prompt.length
+      ? '<p class="who">' + who + (st.model && s.phase >= 2 ? ' \u00b7 sent to the model' : ' \u00b7 being built') + '</p>' +
+        st.prompt.map(function (k) { return '<p>' + esc(I.P[k]) + '</p>'; }).join('')
+      : '<p class="empty">' + (s.phase === 1 ? 'Empty. The router\u2019s prompt was thrown away.' : 'Nothing yet.') + '</p>';
+
+    $('.in-tools').innerHTML = st.tools.length
+      ? st.tools.map(function (t) { return '<span' + (t === st.pick ? ' class="pick"' : '') + '>' + t + '</span>'; }).join('') +
+        st.hidden.map(function (t) { return '<span class="hid" title="Hidden by available when">' + t + '</span>'; }).join('')
+      : '<span class="empty">None yet. Tools are worked out once the instructions are resolved.</span>';
+
+    $('.in-chat').innerHTML = '<div class="m c">' + esc(I.msg) + '</div>' +
+      (st.reply ? '<div class="m a">' + esc(I.reply) + '</div>' : '<div class="wait">WarrantyDesk is working\u2026</div>');
+  }
+
+  function go(i) { cur = (i + I.steps.length) % I.steps.length; render(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } $('.in-play').setAttribute('aria-pressed', 'false'); $('.in-play').textContent = 'Play'; }
+  $('.in-next').addEventListener('click', function () { stop(); go(cur + 1); });
+  $('.in-prev').addEventListener('click', function () { stop(); go(cur - 1); });
+  $('.in-play').addEventListener('click', function () {
+    if (timer) return stop();
+    if (cur === I.steps.length - 1) go(0);
+    $('.in-play').setAttribute('aria-pressed', 'true'); $('.in-play').textContent = 'Pause';
+    timer = setInterval(function () { if (cur >= I.steps.length - 1) return stop(); go(cur + 1); }, 4200);
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.tr-inside')) { e.preventDefault(); stop(); go(0); root.scrollIntoView({ block: 'start' }); }
+  });
+  render();
 })();</script>
 
 </body>
