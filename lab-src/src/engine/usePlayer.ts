@@ -66,7 +66,9 @@ export function usePlayer(scenarios: Scenario[], isHeld: (step: Step) => boolean
   }, [scenario.id, pos]);
 
   useEffect(() => {
-    const onHash = () => { setPlaying(false); setPos(fromHash(scenarios)); };
+    const onHash = () => {
+      if (window.location.hash.startsWith('#/map')) return;
+      setPlaying(false); setPos(fromHash(scenarios)); };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, [scenarios]);

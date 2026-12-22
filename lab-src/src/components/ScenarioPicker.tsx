@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Scenario } from '../engine/types.ts';
 
-interface Props { scenarios: Scenario[]; current: Scenario; answers: Record<string, number> }
+interface Props { scenarios: Scenario[]; current?: Scenario; answers: Record<string, number> }
 
 function score(scenario: Scenario, answers: Record<string, number>) {
   const asked = scenario.chapters.flatMap((c) => c.steps).filter((s) => s.ask);
@@ -34,5 +34,10 @@ export function ScenarioPicker({ scenarios, current, answers }: Props) {
       </ul>
     </div>
   );
-  return <nav ref={nav} className="picker" aria-label="Scenarios">{group('works', 'When it works')}{group('fails', 'When it goes wrong')}</nav>;
+  return <nav ref={nav} className="picker" aria-label="Scenarios">
+    <div>
+      <h2 id="group-map">The whole agent</h2>
+      <ul aria-labelledby="group-map"><li><a href="#/map" aria-current={current ? undefined : 'page'}>Architecture map</a></li></ul>
+    </div>
+    {group('works', 'When it works')}{group('fails', 'When it goes wrong')}</nav>;
 }

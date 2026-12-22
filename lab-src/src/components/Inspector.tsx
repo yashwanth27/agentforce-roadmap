@@ -17,16 +17,16 @@ export function EvidenceTag({ kind, subject }: { kind: Evidence; subject: string
 
 const DECIDER = { person: 'A person', deterministic: 'Fixed rules decide', model: 'The model decides' } as const;
 
-interface Props { step: Step; number: number; subject: string; next: string; question: ReactNode; open: boolean }
+interface Props { step: Step; number: number; subject: string; next: string; question: ReactNode; open: boolean; mapHref?: string }
 
 /** While a question is `open`, what comes next stays hidden. */
-export function Inspector({ step, number, subject, next, question, open }: Props) {
+export function Inspector({ step, number, subject, next, question, open, mapHref }: Props) {
   return (
     <section className="panel inspector" aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         <m.div key={step.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
           <h2>{number}. {step.title}</h2>
-          <p className="who"><code>{step.component}</code><span className={`decider ${step.kind}`}>{DECIDER[step.kind]}</span></p>
+          <p className="who"><code>{step.component}</code><span className={`decider ${step.kind}`}>{DECIDER[step.kind]}</span>{mapHref && <a href={mapHref}>See it on the map</a>}</p>
           <dl>
             <dt>Input</dt><dd>{step.input}</dd>
             <dt>What happens</dt>
