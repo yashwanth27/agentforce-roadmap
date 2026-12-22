@@ -29,3 +29,5 @@ export function useAnswers() {
   }), []);
   return { ...saved, setAsk, answer, clear };
 }
+
+export type AnswerStore = ReturnType<typeof useAnswers>;

@@ -38,7 +38,7 @@ Every page is written to reinforce that distinction.
 - **Tree**: area, topic, section. Type to filter.
 - **Study**: revision cards with spaced repetition.
 - **Trace**: a conversation with WarrantyDesk, and which part of Agentforce did the work at each turn.
-- **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs. Five scenarios: one that works and four that go wrong, with questions along the way.
+- **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs. Five scenarios: one that works and four that go wrong, with questions along the way. Its [architecture map](https://yashwanth27.github.io/agentforce-roadmap/lab/#/map) shows every subagent, tool, Apex class and record, and lets you follow a message across them.
 
 There is also full-text search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>), copy buttons on code blocks, and deep links to any section.
 
@@ -55,7 +55,7 @@ The Lab is a simulation, not a recording. Each step says where its claim comes f
 | **Simulated** | A plausible model decision; a real run may differ |
 | **Recommendation** | Advice, not a rule of the platform |
 
-The source is in `lab-src/` (React, TypeScript, Motion). The built files in `lab/` are committed, so GitHub Pages needs no build step.
+The source is in `lab-src/` (React, TypeScript, Motion, React Flow). The built files in `lab/` are committed, so GitHub Pages needs no build step.
 
 ```bash
 cd lab-src && npm ci && npm run build
