@@ -1,0 +1,97 @@
+[
+ {
+  "id": "b0",
+  "text": "// Without a queue",
+  "note": "The version that loses messages."
+ },
+ {
+  "id": "b1",
+  "text": "async function send(text) {",
+  "note": "Called every time the customer presses send."
+ },
+ {
+  "id": "b2",
+  "text": "  await postMessage(text);",
+  "note": "Sends at once, even if the last reply hasn’t arrived."
+ },
+ {
+  "id": "b3",
+  "text": "}",
+  "note": "The end of the function. Nothing here remembers a message that failed."
+ },
+ {
+  "id": "g0",
+  "text": "",
+  "note": ""
+ },
+ {
+  "id": "q0",
+  "text": "// With a queue",
+  "note": "The version that keeps every message, in order."
+ },
+ {
+  "id": "q1",
+  "text": "let queue = Promise.resolve();",
+  "note": "One queue for each session. It starts out empty."
+ },
+ {
+  "id": "q2",
+  "text": "function send(text) {",
+  "note": "Called every time the customer presses send."
+ },
+ {
+  "id": "q3",
+  "text": "  queue = queue",
+  "note": "Adds this message to the end of the line."
+ },
+ {
+  "id": "q4",
+  "text": "    .then(() => postMessage(text))",
+  "note": "Runs only when the message before it is finished."
+ },
+ {
+  "id": "q5",
+  "text": "    .catch((err) => showError(err));",
+  "note": "A failure is shown to the customer, and the line keeps moving."
+ },
+ {
+  "id": "q6",
+  "text": "}",
+  "note": "The end of the function."
+ },
+ {
+  "id": "g1",
+  "text": "",
+  "note": ""
+ },
+ {
+  "id": "p0",
+  "text": "// Used by both",
+  "note": "The call to the Agent API itself."
+ },
+ {
+  "id": "p1",
+  "text": "async function postMessage(text) {",
+  "note": "Sends one message and waits for the whole reply."
+ },
+ {
+  "id": "p2",
+  "text": "  const res = await fetch(messagesUrl, request(text));",
+  "note": "One HTTP request to the session’s messages endpoint."
+ },
+ {
+  "id": "p3",
+  "text": "  if (!res.ok) throw new Error(`Agent API ${res.status}`);",
+  "note": "A 423 ends up here. If nobody catches the error, the customer never hears about it."
+ },
+ {
+  "id": "p4",
+  "text": "  return res.json();",
+  "note": "Reached only when the full reply has arrived."
+ },
+ {
+  "id": "p5",
+  "text": "}",
+  "note": "The end of the function."
+ }
+]

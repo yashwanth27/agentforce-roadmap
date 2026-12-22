@@ -26,9 +26,10 @@ function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-interface Props { steps: Step[]; current: number; onSelect: (step: number) => void }
+interface Props { steps: Step[]; current: number; hideNext: boolean; onSelect: (step: number) => void }
 
-export function Swimlanes({ steps, current, onSelect }: Props) {
+/** `hideNext` keeps the road ahead out of sight while a question about it is open. */
+export function Swimlanes({ steps, current, hideNext, onSelect }: Props) {
   const [scroller, width] = useWidth<HTMLDivElement>();
   const col = Math.max(MIN_COL, width / steps.length);
   const at = (i: number) => ({ x: col * (i + 0.5), y: ROW * (LANES.findIndex((l) => l.id === steps[i].lane) + 0.5) });
@@ -41,6 +42,7 @@ export function Swimlanes({ steps, current, onSelect }: Props) {
   }).join(' ');
   const here = at(current);
   const used = new Set(steps.map((s) => s.lane));
+  const shown = hideNext ? steps.slice(0, current + 1) : steps;
 
   useEffect(() => {
     const el = scroller.current;
@@ -51,8 +53,8 @@ export function Swimlanes({ steps, current, onSelect }: Props) {
     <div className="lanes">
       <ul className="lane-names" style={{ gridAutoRows: ROW }}>
         {LANES.map((lane) => (
-          <li key={lane.id} className={lane.id === steps[current].lane ? 'on' : used.has(lane.id) ? '' : 'unused'}>
-            {lane.name}{!used.has(lane.id) && <small>not used here</small>}
+          <li key={lane.id} className={lane.id === steps[current].lane ? 'on' : hideNext || used.has(lane.id) ? '' : 'unused'}>
+            {lane.name}{!hideNext && !used.has(lane.id) && <small>not used here</small>}
           </li>
         ))}
       </ul>
@@ -62,11 +64,11 @@ export function Swimlanes({ steps, current, onSelect }: Props) {
           {width > 0 && (
             <>
               <svg width="100%" height="100%" aria-hidden="true">
-                <path className="route" d={path(steps.length - 1)} />
+                <path className="route" d={path(shown.length - 1)} />
                 <path className="route done" d={path(current)} />
               </svg>
               <ol>
-                {steps.map((step, i) => (
+                {shown.map((step, i) => (
                   <li key={step.id} style={{ left: at(i).x, top: at(i).y }}>
                     <button type="button" className={`node ${step.kind}${i < current ? ' past' : ''}${i === current ? ' on' : ''}`}
                       aria-current={i === current ? 'step' : undefined} aria-label={`Step ${i + 1}: ${step.title}`} title={step.title}

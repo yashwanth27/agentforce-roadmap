@@ -1626,6 +1626,21 @@ if @variables.failed_lookups &gt;= 2:
     transition to @subagent.escalation</code></pre>
         </article>
 
+        <article class="ag-fix" id="rv-save-failed">
+          <div class="ag-fix-text">
+            <h3>A failed save has no instructions</h3>
+            <p>If Salesforce rejects the registration, Apex returns a message, but no variable keeps it and no condition mentions it. The model has to improvise. Store the message and plan the reply. <a href="lab/#/write-fails/1/7">See it happen in the Lab</a>.</p>
+            <a class="ag-more" href="#/t/ascript-flow">Flow of control</a>
+          </div>
+<pre class="ascript"><code># sketch: in register_warranty
+set @variables.register_message = @outputs.message
+
+# in the instructions
+if @variables.register_message != "" and @variables.registration_done == False and @variables.needs_escalation == False:
+    | The registration was not saved. If the action asked for a corrected detail, ask for it.
+      Otherwise say it did not save, offer to try once more, then offer a person. Never repeat technical wording.</code></pre>
+        </article>
+
         <article class="ag-fix" id="rv-choices">
           <div class="ag-fix-text">
             <h3>Fixed choices are typed as free text</h3>
@@ -4132,7 +4147,7 @@ public class InventoryRetriever {
 <li><b>Set a client timeout below 120 seconds</b> so you control the user experience rather than waiting for the platform's ceiling.</li>
 <li><b>Have a degraded path.</b> When the agent is unavailable, offer a form, a case, or a phone number — not a spinner.</li>
 </ul><div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Idempotency deserves real thought. The API gives you no idempotency key, and actions can have side effects, so a naive retry can duplicate a write. If your agent performs mutations, make the underlying Apex or flow idempotent — check for an existing record before creating one, key on a client-supplied reference — rather than relying on the transport to be exactly-once.</p></div><h2 id="agent-api-errors--worked-answer-http-423-and-the-send-queue">Worked answer: HTTP 423 and the send queue</h2>
-<p class="wa-q">The question: <em>An agent returns HTTP 423. What happened, and what is the client-side fix?</em></p><p>One session handles one message at a time. While the agent is still working on a reply, the session is locked, and anything else sent to it is rejected with <b>423 Locked</b>. This applies to apps that call the Agent API themselves; a messaging channel such as Apple Messages sends the messages for you.</p><figure class="codewrap"><figcaption>What goes wrong</figcaption><pre><code>00s   customer sends &quot;My pump is leaking&quot;   → request 1 (agent is busy for 10s)
+<p class="wa-q">The question: <em>An agent returns HTTP 423. What happened, and what is the client-side fix?</em></p><p>One session handles one message at a time. While the agent is still working on a reply, the session is locked, and anything else sent to it is rejected with <b>423 Locked</b>. This applies to apps that call the Agent API themselves; a messaging channel such as Apple Messages sends the messages for you. <a href="lab/#/locked/1/1">Step through both versions in the Lab</a>.</p><figure class="codewrap"><figcaption>What goes wrong</figcaption><pre><code>00s   customer sends &quot;My pump is leaking&quot;   → request 1 (agent is busy for 10s)
 03s   customer sends &quot;It&#x27;s the AquaFlow&quot;    → request 2
       ✗ 423 Locked: the session is still working on request 1
 10s   reply to request 1 arrives</code></pre></figure><p>The second message is lost unless the app noticed the 423. A double tap on the send button is the same bug in its most common form.</p><figure class="codewrap"><figcaption>The buggy client</figcaption><pre><code>async function send(text) {

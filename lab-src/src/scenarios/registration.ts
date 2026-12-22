@@ -1,91 +1,24 @@
-import type { Scenario, Source, Step } from '../engine/types.ts';
+import type { Scenario } from '../engine/types.ts';
+import {
+  AFTER, ALWAYS, BASE_LINES, COMPLETE, CONDITIONS, EMPTY_VARIABLES, FLOW, LOOKUP_RESULT, LOOP, NOT_CHECKED, SEE_ACTIONS, SEE_REASONS, TOOLS, UTILS,
+  enterRouter, registration,
+} from './warrantydesk.ts';
 
 /*
  * WarrantyDesk (version 7) registering a pump over Apple Messages.
- * Real: subagents, actions, conditions, inputs and outputs, and the script text.
+ * Real: subagents, actions, conditions, inputs and outputs, the script text and what the Apex does.
  * Invented: the customer, the serial, the dates, and what the model chooses to say.
  */
 
-const GUIDE = 'https://developer.salesforce.com/docs/ai/agentforce/guide/';
-const FLOW: Source = { label: 'Agent Script: Flow of Control', href: `${GUIDE}ascript-flow.html` };
-const TOOLS: Source = { label: 'Agent Script: Tools', href: `${GUIDE}ascript-ref-tools.html` };
-const UTILS: Source = { label: 'Agent Script: Utils', href: `${GUIDE}ascript-ref-utils.html` };
-const AFTER: Source = { label: 'Agent Script: After Reasoning', href: `${GUIDE}ascript-ref-before-after-reasoning.html` };
-const LOOP: Source = {
-  label: 'Salesforce skill library: Instruction Resolution',
-  href: 'https://github.com/forcedotcom/afv-library/blob/main/skills/agentforce-generate/references/instruction-resolution.md',
-};
-
-const SEE_ROUTING = 'sf agent trace read --session-id <ID> --format detail --dimension routing';
-const SEE_ACTIONS = 'sf agent trace read --session-id <ID> --format detail --dimension actions';
-const SEE_REASONS = 'sf agent trace read --session-id <ID> --format detail --dimension grounding';
-
-const TRANSITIONS = ['go_to_registration', 'go_to_claim', 'go_to_status', 'go_to_pickup', 'go_to_escalation', 'go_to_off_topic', 'go_to_ambiguous'];
-const ALWAYS = ['to_claim', 'escalate_now'];
-
-const ROUTER_PROMPT = {
-  owner: 'warranty_router',
-  text: [
-    'You are a router only. Do not answer questions yourself and do not call business actions. A first message that contains a serial number … means the customer wants to register a warranty. Route to registration.',
-  ],
-};
-const BASE =
-  'Register the warranty on the serial number the customer gives you, in this order. First, record the serial with remember_serial, then confirm it with check_serial. Then ask for the customer\'s full name, wait for the answer, then ask for their email address. One question per message. Then call register_warranty …';
-const NOT_CHECKED = 'No serial has been looked up yet. If the conversation already contains a serial number, record and check it now. …';
-const COMPLETE = 'Registration is complete. Confirm the details once, … and ask nothing further.';
-const registration = (...text: string[]) => ({ owner: 'registration', text: [BASE, ...text] });
-
-const BASE_LINES = ['s3', 's4', 's5', 's6'];
-const CONDITIONS = { i1: ['i1', 'i1p'], i2: ['i2', 'i2p'], i3: ['i3', 'i3p'], i4: ['i4', 'i4p'], i5: ['i5', 'i5p'] };
-const ROUTER_TOOLS = { visible: TRANSITIONS, hidden: [] };
-
-/** The three router steps every message begins with. */
-function enterRouter(prefix: string, messageNote: string, why: string, whyLogic: string): Step[] {
-  return [
-    {
-      id: `${prefix}-router`, lane: 'platform', kind: 'deterministic', component: 'start_agent warranty_router', title: 'The router is resolved',
-      input: messageNote,
-      processing: 'Every message enters at start_agent. The runtime reads the router’s instructions from top to bottom. There are no conditions in them, so all of the text is kept.',
-      output: 'A finished router prompt, and seven transitions offered as tools.',
-      evidence: 'documented', source: FLOW,
-      current: ['r0', 'r3', 'r4'], kept: ['r3', 'r4'], resetLines: true, prompt: ROUTER_PROMPT, tools: ROUTER_TOOLS,
-    },
-    {
-      id: `${prefix}-route`, lane: 'llm', kind: 'model', component: 'Model call: routing', title: 'The model picks a transition',
-      input: 'The router prompt, the conversation so far, and the names and descriptions of seven tools.',
-      processing: whyLogic,
-      output: why,
-      evidence: 'simulated', source: TOOLS, observe: SEE_ROUTING,
-      current: ['r6', 'r7'], tools: ROUTER_TOOLS, picked: 'go_to_registration',
-    },
-    {
-      id: `${prefix}-transition`, lane: 'platform', kind: 'deterministic', component: '@utils.transition to', title: 'Control moves to registration',
-      input: 'The chosen tool, go_to_registration.',
-      processing: 'A transition is one way. The router’s prompt is thrown away, and registration is read from its first line. Variables keep their values.',
-      output: 'registration is now the running subagent.',
-      evidence: 'documented', source: UTILS, observe: SEE_ROUTING,
-      current: ['s0'], resetLines: true, prompt: { owner: 'registration', text: [] }, tools: { visible: [], hidden: [] },
-    },
-  ];
-}
-
 export const registrationScenario: Scenario = {
   id: 'registration',
+  group: 'works',
+  subject: 'WarrantyDesk',
+  code: 'registration',
+  stateTitle: 'Variables',
   title: 'Registering a pump',
   intro: 'A customer scans the QR code on a new pump. WarrantyDesk needs three messages to register it. Step through what happens behind each reply.',
-  variables: {
-    ContactId: '""',
-    serial_number: '""',
-    serial_found: 'False',
-    serial_lookup_message: '""',
-    asset_id: '""',
-    product_name: '""',
-    already_registered: 'False',
-    customer_first_name: '""',
-    registration_done: 'False',
-    needs_escalation: 'False',
-    warranty_end_date: '""',
-  },
+  variables: EMPTY_VARIABLES,
   chapters: [
     {
       id: 'serial',
@@ -134,6 +67,14 @@ export const registrationScenario: Scenario = {
           output: 'serial_number now has a value.',
           evidence: 'documented', source: UTILS, observe: SEE_ACTIONS,
           current: ['t1a'], set: { serial_number: '"SN-00042-1"' },
+          ask: {
+            question: 'serial_number now has a value. What happens before the model is asked again?',
+            options: [
+              { text: 'Apex looks the serial up straight away', why: 'Nothing calls check_serial yet. It is a tool, so the model has to choose it.' },
+              { text: 'The instructions and the tool list are rebuilt', correct: true, why: 'A tool call may have changed a variable, so every condition is checked again before the next model call.' },
+              { text: 'The customer is asked to confirm the serial', why: 'Nothing in the script asks for that. The customer hears nothing until the loop ends.' },
+            ],
+          },
         },
         {
           id: 'serial-round-2', lane: 'platform', kind: 'deterministic', component: 'Round 2', title: 'Everything is rebuilt, and a tool appears',
@@ -157,8 +98,8 @@ export const registrationScenario: Scenario = {
         {
           id: 'serial-apex', lane: 'backend', kind: 'deterministic', component: 'CheckSerialRegistrationAction', title: 'Apex looks up the pump',
           input: 'serialNumber: "SN-00042-1"',
-          processing: 'The action’s definition says this class reports whether the serial exists, whether it is registered, and until when it is covered. The code inside the class isn’t shown here. The customer sees “Looking up that serial number...” meanwhile.',
-          output: 'found: true, alreadyRegistered: false, productName: "AquaFlow 300", contactFirstName: "Priya", message: "Serial found …", and more.',
+          processing: 'The class searches Assets for this serial number. It reports the product, the first name on the order and whether the pump is already registered, plus a message written for the agent. The customer sees “Looking up that serial number...” meanwhile.',
+          output: 'found: true, alreadyRegistered: false, productName: "AquaFlow 300", contactFirstName: "Priya", message: "AquaFlow 300 (serial SN-00042-1) is in our records and not registered yet. …"',
           evidence: 'implementation', observe: SEE_ACTIONS,
           current: ['d1', 'd1a', 'd1b'],
         },
@@ -169,7 +110,7 @@ export const registrationScenario: Scenario = {
           output: 'Five variables change. The other two, already_registered and warranty_end_date, were returned but keep the values they had.',
           evidence: 'implementation',
           current: ['t2c', 't2d', 't2e'],
-          set: { serial_found: 'True', serial_lookup_message: '"Serial found …"', asset_id: '"02i…"', product_name: '"AquaFlow 300"', customer_first_name: '"Priya"' },
+          set: LOOKUP_RESULT,
         },
         {
           id: 'serial-round-3', lane: 'platform', kind: 'deterministic', component: 'Round 3', title: 'Rebuilt again, with a shorter prompt',
@@ -209,6 +150,14 @@ export const registrationScenario: Scenario = {
           processing: 'This is a new message in the same session, so the variables still hold everything learned so far.',
           output: 'The message, plus variables that are already filled in.',
           evidence: 'documented', source: FLOW,
+          ask: {
+            question: 'The agent was in the middle of registering a pump. Where does this message go first?',
+            options: [
+              { text: 'Back to registration, where it left off', why: 'The agent doesn’t stay inside a subagent between messages. The variables are what survives.' },
+              { text: 'Straight to the model, with the last prompt', why: 'Prompts aren’t kept. A new one is built for every message.' },
+              { text: 'To the router, like every message', correct: true, why: 'Every message enters at start_agent, even in the middle of a task.' },
+            ],
+          },
         },
         ...enterRouter('name', 'The message “Priya Shah”, and the variables from last time.',
           'go_to_registration',
@@ -276,8 +225,8 @@ export const registrationScenario: Scenario = {
         {
           id: 'email-apex', lane: 'backend', kind: 'deterministic', component: 'RegisterWarrantyAction', title: 'Apex checks who is asking',
           input: 'serialNumber: "SN-00042-1", customerName: "Priya Shah", customerEmail: "priya.shah@example.com"',
-          processing: 'The action’s definition says this class compares the name and email with the person who placed the order, and only then activates the warranty. The code inside the class isn’t shown here. No wording in the chat can skip this check.',
-          output: 'success: true, needsEscalation: false, warrantyEndDate: "14 March 2029"',
+          processing: 'The class loads the contact on the order and compares the name and email. They match, so it marks the Asset as Registered and works out the end date. No wording in the chat can skip this check.',
+          output: 'success: true, needsEscalation: false, warrantyEndDate: "14 Mar 2029"',
           evidence: 'implementation', observe: SEE_ACTIONS,
           current: ['d2', 'd2a', 'd2b'],
         },
@@ -287,7 +236,15 @@ export const registrationScenario: Scenario = {
           processing: 'success goes into registration_done, and the date into warranty_end_date. If the identity had not matched, needs_escalation would have become True instead.',
           output: 'registration_done is True.',
           evidence: 'implementation',
-          current: ['t3e', 't3f', 't3g'], set: { registration_done: 'True', warranty_end_date: '"14 March 2029"' },
+          current: ['t3e', 't3f', 't3g'], set: { registration_done: 'True', warranty_end_date: '"14 Mar 2029"' },
+          ask: {
+            question: 'registration_done just became True. How does the model find out?',
+            options: [
+              { text: 'A paragraph saying registration is complete joins the prompt', correct: true, why: 'The condition on registration_done is now true, so the text under it is sent. The model never sees the condition itself.' },
+              { text: 'It reads the if line and sees that it is true', why: 'The model never sees an if line. It only receives the text that survives.' },
+              { text: 'It checks the variable', why: 'The model can’t look up variables. It sees a value only when the script puts it in the text.' },
+            ],
+          },
         },
         {
           id: 'email-round-2', lane: 'platform', kind: 'deterministic', component: 'Round 2', title: 'A new paragraph appears',
@@ -303,7 +260,7 @@ export const registrationScenario: Scenario = {
           id: 'email-answer', lane: 'llm', kind: 'model', component: 'Model call, round 2', title: 'The model confirms',
           input: 'The rebuilt prompt, the conversation and the result from Apex.',
           processing: 'The new paragraph says to confirm the details once and ask nothing further. The model replies in text.',
-          output: '“You’re all set, Priya. Your AquaFlow 300 (SN-00042-1) is covered until 14 March 2029.”',
+          output: '“You’re all set, Priya. Your AquaFlow 300 (SN-00042-1) is covered until 14 Mar 2029.”',
           evidence: 'simulated', source: LOOP, observe: SEE_REASONS,
           current: ['i5p'],
         },
@@ -311,7 +268,7 @@ export const registrationScenario: Scenario = {
           id: 'email-reply', lane: 'customer', kind: 'person', component: 'Apple Messages', title: 'The pump is registered',
           input: 'The model’s text.',
           processing: 'No tool was called, so the loop ends. The next message, even months later, will start at the router again.',
-          output: 'The customer reads: “You’re all set, Priya. Your AquaFlow 300 (SN-00042-1) is covered until 14 March 2029.”',
+          output: 'The customer reads: “You’re all set, Priya. Your AquaFlow 300 (SN-00042-1) is covered until 14 Mar 2029.”',
           evidence: 'documented', source: FLOW,
         },
       ],

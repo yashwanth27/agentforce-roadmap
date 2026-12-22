@@ -10,6 +10,12 @@ export type Evidence = 'documented' | 'implementation' | 'recommendation' | 'sim
 
 export interface Source { label: string; href: string }
 
+export interface Question {
+  question: string;
+  /** Exactly one option is correct. Every option says why it is right or wrong. */
+  options: { text: string; why: string; correct?: true }[];
+}
+
 export interface Tip { text: string; href?: string; linkLabel?: string }
 
 export interface Step {
@@ -26,6 +32,8 @@ export interface Step {
   /** How to see this step in a real run, when the platform exposes it. */
   observe?: string;
   tip?: Tip;
+  /** Asked after this step, before the next one is revealed. */
+  ask?: Question;
   /** Script line ids, by what the step does to them. */
   current?: string[];
   kept?: string[];
@@ -38,14 +46,21 @@ export interface Step {
   picked?: string;
 }
 
-export interface Chapter { id: string; message: string; steps: Step[] }
+export type CodeId = 'registration' | 'queue';
+
+export interface Chapter { id: string; message: string; label?: string; steps: Step[] }
 
 export interface ScriptLine { id: string; text: string; note: string }
 
 export interface Scenario {
   id: string;
+  group: 'works' | 'fails';
   title: string;
   intro: string;
+  /** Whose design the “own design” label refers to. */
+  subject: string;
+  code: CodeId;
+  stateTitle: string;
   variables: Record<string, string>;
   chapters: Chapter[];
 }

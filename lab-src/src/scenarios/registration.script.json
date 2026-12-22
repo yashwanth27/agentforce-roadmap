@@ -221,8 +221,13 @@
  },
  {
   "id": "t4",
-  "text": "            … two more: to_claim, escalate_now",
-  "note": "Shortened. These are always available in this subagent."
+  "text": "            … one more: to_claim",
+  "note": "Shortened. It moves the conversation to claim_intake, and is always available here."
+ },
+ {
+  "id": "t5",
+  "text": "            escalate_now: @utils.escalate",
+  "note": "A built-in tool that hands the conversation to a person. It has no available when, so it is always on offer."
  },
  {
   "id": "d0",
@@ -258,5 +263,30 @@
   "id": "d2b",
   "text": "            progress_indicator_message: \"Registering your warranty...\"",
   "note": "Shown to the customer while the action runs."
+ },
+ {
+  "id": "g1",
+  "text": "",
+  "note": ""
+ },
+ {
+  "id": "c0",
+  "text": "connection messaging:",
+  "note": "How this agent hands a messaging conversation to a person."
+ },
+ {
+  "id": "c1",
+  "text": "    outbound_route_type: \"OmniChannelFlow\"",
+  "note": "Omni-Channel decides who takes the conversation."
+ },
+ {
+  "id": "c2",
+  "text": "    outbound_route_name: \"flow://WarrantyDesk_Messaging_Routing\"",
+  "note": "The flow that does the routing."
+ },
+ {
+  "id": "c3",
+  "text": "    escalation_message: \"One moment, I'm transferring our conversation to get you more help.\"",
+  "note": "Shown to the customer during the hand-over."
  }
 ]

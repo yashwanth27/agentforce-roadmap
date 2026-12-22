@@ -1,10 +1,12 @@
 import type { Snapshot } from '../engine/types.ts';
 
-export function StatePanel({ snapshot }: { snapshot: Snapshot }) {
+interface Props { title: string; hasPrompt: boolean; snapshot: Snapshot }
+
+export function StatePanel({ title, hasPrompt, snapshot }: Props) {
   const { variables, changed, prompt, tools, picked } = snapshot;
   return (
     <section className="panel state" aria-label="State">
-      <h2>Variables</h2>
+      <h2>{title}</h2>
       <table>
         <tbody>
           {Object.entries(variables).map(([name, value]) => (
@@ -16,6 +18,7 @@ export function StatePanel({ snapshot }: { snapshot: Snapshot }) {
         </tbody>
       </table>
 
+      {hasPrompt && <>
       <h2>What the model is told</h2>
       {prompt?.text.length
         ? <div className="prompt"><p className="owner">Prompt from <code>{prompt.owner}</code></p>{prompt.text.map((t) => <p key={t}>{t}</p>)}</div>
@@ -28,6 +31,7 @@ export function StatePanel({ snapshot }: { snapshot: Snapshot }) {
             {tools.hidden.map((t) => <li key={t} className="hidden">{t}<small>hidden</small></li>)}
           </ul>
         : <p className="empty">None yet.</p>}
+      </>}
     </section>
   );
 }

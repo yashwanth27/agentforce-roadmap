@@ -38,7 +38,7 @@ Every page is written to reinforce that distinction.
 - **Tree**: area, topic, section. Type to filter.
 - **Study**: revision cards with spaced repetition.
 - **Trace**: a conversation with WarrantyDesk, and which part of Agentforce did the work at each turn.
-- **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs.
+- **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs. Five scenarios: one that works and four that go wrong, with questions along the way.
 
 There is also full-text search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>), copy buttons on code blocks, and deep links to any section.
 
@@ -51,7 +51,7 @@ The Lab is a simulation, not a recording. Each step says where its claim comes f
 | Label | Meaning |
 |---|---|
 | **Documented by Salesforce** | How the platform works, with a link to the source |
-| **WarrantyDesk's own design** | True for this agent because of how it was written |
+| **Own design** | True for this agent or app because of how it was built |
 | **Simulated** | A plausible model decision; a real run may differ |
 | **Recommendation** | Advice, not a rule of the platform |
 
