@@ -4,9 +4,9 @@ import type { Snapshot, Step } from '../engine/types.ts';
 type Token = [text: string, color: string, bold: 0 | 1];
 export interface CodeLine { id: string; note: string; indent: number; tokens: Token[] }
 
-interface Props { lines: CodeLine[]; step: Step; snapshot: Snapshot }
+interface Props { title: string; intro: string; lines: CodeLine[]; hasPrompt: boolean; step: Step; snapshot: Snapshot }
 
-export function CodePanel({ lines, step, snapshot }: Props) {
+export function CodePanel({ title, intro, lines, hasPrompt, step, snapshot }: Props) {
   const box = useRef<HTMLOListElement>(null);
   const [open, setOpen] = useState<string | null>(null);
   const current = new Set(step.current);
@@ -21,8 +21,8 @@ export function CodePanel({ lines, step, snapshot }: Props) {
   }, [step.id, first]);
 
   return (
-    <section className="panel code" aria-label="WarrantyDesk script">
-      <header><h2>The script</h2><p>From WarrantyDesk version 7, shortened. Select a line for an explanation.</p></header>
+    <section className="panel code" aria-label={title}>
+      <header><h2>{title}</h2><p>{intro} Select a line for an explanation.</p></header>
       <ol ref={box}>
         {lines.map((line) => {
           if (!line.tokens.length) return <li key={line.id} className="gap" aria-hidden="true" />;
@@ -44,7 +44,7 @@ export function CodePanel({ lines, step, snapshot }: Props) {
           );
         })}
       </ol>
-      <ul className="key"><li className="on">This step</li><li className="kept">Sent to the model</li><li className="dropped">Left out</li></ul>
+      <ul className="key"><li className="on">This step</li>{hasPrompt && <><li className="kept">Sent to the model</li><li className="dropped">Left out</li></>}</ul>
     </section>
   );
 }
