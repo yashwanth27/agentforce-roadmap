@@ -1,0 +1,262 @@
+[
+ {
+  "id": "r0",
+  "text": "start_agent warranty_router:",
+  "note": "The router. Every new customer message enters the agent here."
+ },
+ {
+  "id": "r1",
+  "text": "    reasoning:",
+  "note": "Holds what the model is told and which tools it may use."
+ },
+ {
+  "id": "r2",
+  "text": "        instructions: ->",
+  "note": "Opens a block that can mix logic lines and prompt text."
+ },
+ {
+  "id": "r3",
+  "text": "            | You are a router only. Do not answer questions yourself and do not call business actions.",
+  "note": "Prompt text. It keeps the router to one job: choosing where to go."
+ },
+ {
+  "id": "r4",
+  "text": "              A first message that contains a serial number, which usually arrives from a scanned QR code, means the customer wants to register a warranty. Route to registration.",
+  "note": "Prompt text. A routing rule the transition descriptions alone would not make obvious."
+ },
+ {
+  "id": "r5",
+  "text": "        actions:",
+  "note": "The tools offered to the model. In the router, every tool is a transition."
+ },
+ {
+  "id": "r6",
+  "text": "            go_to_registration: @utils.transition to @subagent.registration",
+  "note": "Choosing this tool hands the conversation to the registration subagent. It does not come back."
+ },
+ {
+  "id": "r7",
+  "text": "                description: \"Register a product warranty, or check whether a serial number is already registered\"",
+  "note": "What the model reads when it decides. The wording here is what steers routing."
+ },
+ {
+  "id": "r8",
+  "text": "            … six more: go_to_claim, go_to_status, go_to_pickup, go_to_escalation, go_to_off_topic, go_to_ambiguous",
+  "note": "Shortened here. The model sees all seven at once, not one after another."
+ },
+ {
+  "id": "g0",
+  "text": "",
+  "note": ""
+ },
+ {
+  "id": "s0",
+  "text": "subagent registration:",
+  "note": "One job: registering a warranty from a serial number."
+ },
+ {
+  "id": "s1",
+  "text": "    reasoning:",
+  "note": "What the model is told and may use while this subagent is running."
+ },
+ {
+  "id": "s2",
+  "text": "        instructions: ->",
+  "note": "Read top to bottom each time the instructions are rebuilt."
+ },
+ {
+  "id": "s3",
+  "text": "            | Register the warranty on the serial number the customer gives you, in this order.",
+  "note": "Prompt text with no condition around it, so it is always sent."
+ },
+ {
+  "id": "s4",
+  "text": "              First, record the serial with {!@actions.remember_serial}, then confirm it with {!@actions.check_serial}.",
+  "note": "Names two tools. This asks the model to call them; it does not run them."
+ },
+ {
+  "id": "s5",
+  "text": "              Then ask for the customer's full name, wait for the answer, then ask for their email address. One question per message.",
+  "note": "Why the name and the email are collected in two separate messages."
+ },
+ {
+  "id": "s6",
+  "text": "              Then call {!@actions.register_warranty}, passing the name and the email exactly as the customer typed them. …",
+  "note": "Shortened. The rest says to confirm only if the action returned success."
+ },
+ {
+  "id": "i1",
+  "text": "            if @variables.serial_found == False and @variables.serial_lookup_message == \"\":",
+  "note": "Logic. True only when no lookup has happened yet."
+ },
+ {
+  "id": "i1p",
+  "text": "                | No serial has been looked up yet. If the conversation already contains a serial number, record and check it now. …",
+  "note": "Sent only while the condition above is true."
+ },
+ {
+  "id": "i2",
+  "text": "            if @variables.serial_found == False and @variables.serial_lookup_message != \"\":",
+  "note": "Logic. True when a lookup ran and found nothing."
+ },
+ {
+  "id": "i2p",
+  "text": "                | A serial has already been looked up and was not found in our records. Do not look up the same value again. …",
+  "note": "Stops the agent checking the same wrong serial over and over."
+ },
+ {
+  "id": "i3",
+  "text": "            if @variables.already_registered == True:",
+  "note": "Logic. Set by the lookup."
+ },
+ {
+  "id": "i3p",
+  "text": "                | This unit is already registered. Do not register it again. …",
+  "note": "Sent only for a pump that already has a warranty."
+ },
+ {
+  "id": "i4",
+  "text": "            if @variables.needs_escalation == True:",
+  "note": "Logic. Set when the identity check fails."
+ },
+ {
+  "id": "i4p",
+  "text": "                | The details the customer gave did not match the person on the order, so the warranty was not registered. …",
+  "note": "Tells the model to bring in a person instead of retrying."
+ },
+ {
+  "id": "i5",
+  "text": "            if @variables.registration_done == True:",
+  "note": "Logic. Set when Apex reports success."
+ },
+ {
+  "id": "i5p",
+  "text": "                | Registration is complete. Confirm the details once, … and ask nothing further.",
+  "note": "The model is only told this after Apex has succeeded."
+ },
+ {
+  "id": "t0",
+  "text": "        actions:",
+  "note": "The tools this subagent offers the model."
+ },
+ {
+  "id": "t1",
+  "text": "            remember_serial: @utils.setVariables",
+  "note": "A built-in tool that lets the model write to variables."
+ },
+ {
+  "id": "t1a",
+  "text": "                with serial_number = ...",
+  "note": "The three dots mean the model fills this in from the conversation."
+ },
+ {
+  "id": "t2",
+  "text": "            check_serial: @actions.check_serial",
+  "note": "Offers the Apex lookup defined further down."
+ },
+ {
+  "id": "t2a",
+  "text": "                available when @variables.serial_number != \"\"",
+  "note": "The model cannot see this tool until a serial has been recorded."
+ },
+ {
+  "id": "t2b",
+  "text": "                with serialNumber = @variables.serial_number",
+  "note": "The input comes from the variable, not from the model."
+ },
+ {
+  "id": "t2c",
+  "text": "                set @variables.serial_found = @outputs.found",
+  "note": "Copies one Apex result into the agent’s memory."
+ },
+ {
+  "id": "t2d",
+  "text": "                set @variables.serial_lookup_message = @outputs.message",
+  "note": "Being non-empty is what later proves that a lookup ran."
+ },
+ {
+  "id": "t2e",
+  "text": "                … five more: asset_id, product_name, already_registered, warranty_end_date, customer_first_name",
+  "note": "Shortened here. One lookup fills seven variables."
+ },
+ {
+  "id": "t3",
+  "text": "            register_warranty: @actions.register_warranty",
+  "note": "Offers the Apex action that activates the warranty."
+ },
+ {
+  "id": "t3a",
+  "text": "                available when @variables.serial_found == True",
+  "note": "Hidden until the lookup has found the pump."
+ },
+ {
+  "id": "t3b",
+  "text": "                with serialNumber = @variables.serial_number",
+  "note": "Taken from the variable, so the model cannot change it."
+ },
+ {
+  "id": "t3c",
+  "text": "                with customerName = ...",
+  "note": "The model copies this from the conversation. It is not stored in a variable."
+ },
+ {
+  "id": "t3d",
+  "text": "                with customerEmail = ...",
+  "note": "Also copied from the conversation by the model."
+ },
+ {
+  "id": "t3e",
+  "text": "                set @variables.registration_done = @outputs.success",
+  "note": "Only Apex can turn this on."
+ },
+ {
+  "id": "t3f",
+  "text": "                set @variables.needs_escalation = @outputs.needsEscalation",
+  "note": "Turned on when the name or email does not match the order."
+ },
+ {
+  "id": "t3g",
+  "text": "                set @variables.warranty_end_date = @outputs.warrantyEndDate",
+  "note": "The date the agent may quote."
+ },
+ {
+  "id": "t4",
+  "text": "            … two more: to_claim, escalate_now",
+  "note": "Shortened. These are always available in this subagent."
+ },
+ {
+  "id": "d0",
+  "text": "    actions:",
+  "note": "A different actions block. This one defines what each action is."
+ },
+ {
+  "id": "d1",
+  "text": "        check_serial:",
+  "note": "The definition that @actions.check_serial points at."
+ },
+ {
+  "id": "d1a",
+  "text": "            target: \"apex://CheckSerialRegistrationAction\"",
+  "note": "The Apex class that runs."
+ },
+ {
+  "id": "d1b",
+  "text": "            progress_indicator_message: \"Looking up that serial number...\"",
+  "note": "Shown to the customer while the action runs."
+ },
+ {
+  "id": "d2",
+  "text": "        register_warranty:",
+  "note": "The definition that @actions.register_warranty points at."
+ },
+ {
+  "id": "d2a",
+  "text": "            target: \"apex://RegisterWarrantyAction\"",
+  "note": "The Apex class that verifies the customer and activates the warranty."
+ },
+ {
+  "id": "d2b",
+  "text": "            progress_indicator_message: \"Registering your warranty...\"",
+  "note": "Shown to the customer while the action runs."
+ }
+]

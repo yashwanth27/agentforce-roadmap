@@ -1,0 +1,17 @@
+{
+  "name": "agentscript",
+  "scopeName": "source.agentscript",
+  "patterns": [
+    { "name": "comment.line", "match": "(#|…).*$" },
+    { "begin": "^(\\s*)(\\|)", "beginCaptures": { "2": { "name": "keyword.pipe" } }, "while": "^(?=\\1\\s+(?!if |else|run |set |\\|))", "contentName": "string.prompt", "patterns": [{ "include": "#merge" }] },
+    { "include": "#strings" },
+    { "name": "keyword.control", "match": "\\b(if|else if|else|run|set|with|available when|transition to)\\b" },
+    { "name": "entity.name.block", "match": "\\b(start_agent|subagent|reasoning|instructions|actions|target|description|progress_indicator_message)\\b(?=\\s*\\w*\\s*:|\\s+\\w+:)" },
+    { "name": "constant.language", "match": "\\b(True|False|None)\\b" },
+    { "name": "variable.reference", "match": "@[a-z]+(\\.\\w+)?" }
+  ],
+  "repository": {
+    "merge": { "patterns": [{ "name": "variable.reference", "match": "\\{![^}]+\\}" }] },
+    "strings": { "patterns": [{ "name": "string.quoted", "match": "\"[^\"]*\"" }] }
+  }
+}

@@ -12,7 +12,7 @@ The official docs are excellent reference material and difficult learning materi
 
 This rebuilds the same knowledge around one organising idea instead:
 
-> **Two rails run through every Agentforce agent.** One rail is deterministic logic you control (`->`). The other is language the model interprets (`|`). Almost every developer question why did it call that action, why did it forget, why is it slow, why is it wrong is a question about which rail the behaviour is on.
+> **Two rails run through every Agentforce agent.** One rail is logic: `if`, `run` and `set`, which run exactly as written. The other is language the model interprets, on lines that start with `|`. (`->` opens a block that can hold both.) Almost every developer question why did it call that action, why did it forget, why is it slow, why is it wrong is a question about which rail the behaviour is on.
 
 Every page is written to reinforce that distinction.
 
@@ -20,7 +20,7 @@ Every page is written to reinforce that distinction.
 
 ## What's inside
 
-**32 topics** across six areas, **269 sections**, roughly 5 hours of reading end to end.
+**51 topics**, about seven and a half hours of reading end to end, built around one real agent: WarrantyDesk, a warranty assistant for a pump manufacturer.
 
 | # | Area | Covers |
 |---|------|--------|
@@ -31,13 +31,37 @@ Every page is written to reinforce that distinction.
 | 05 | Delivery & operations | Agentforce DX, metadata & deployment, testing, observability |
 | 06 | Applied | Project playbook, anti-pattern catalogue, interview questions, revision sheet |
 
-### Three ways to navigate
+### Ways in
 
-- **Roadmap** roadmap.sh-style branching map with checkboxes and a progress ring. Filter by learning path (Beginner / Intermediate / Advanced / Architect) to dim everything outside your route.
-- **Tree** expandable three-level tree: area → topic → section. Type to filter; matching branches open automatically.
-- **Graph** force-directed dependency map. Solid edges are *depends on*, dashed are *related to*. Drag, zoom, filter by area.
+- **Agent**: WarrantyDesk taken apart, with its best patterns, its weak spots and suggested fixes.
+- **Roadmap**: every topic on a line map. Pick a path (Beginner, Intermediate, Advanced, Architect) to see its route.
+- **Tree**: area, topic, section. Type to filter.
+- **Study**: revision cards with spaced repetition.
+- **Trace**: a conversation with WarrantyDesk, and which part of Agentforce did the work at each turn.
+- **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs.
 
-Plus full-text search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>), dark and light themes, copy buttons on every code block, and deep links to any section.
+There is also full-text search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>), copy buttons on code blocks, and deep links to any section.
+
+---
+
+## The Lab
+
+The Lab is a simulation, not a recording. Each step says where its claim comes from:
+
+| Label | Meaning |
+|---|---|
+| **Documented by Salesforce** | How the platform works, with a link to the source |
+| **WarrantyDesk's own design** | True for this agent because of how it was written |
+| **Simulated** | A plausible model decision; a real run may differ |
+| **Recommendation** | Advice, not a rule of the platform |
+
+The source is in `lab-src/` (React, TypeScript, Motion). The built files in `lab/` are committed, so GitHub Pages needs no build step.
+
+```bash
+cd lab-src && npm ci && npm run build
+```
+
+Each scenario is one data file in `lab-src/src/scenarios/`. The tests check it against the agent's real conditions, so the prompt and the tools shown at a step always match the variables.
 
 ---
 

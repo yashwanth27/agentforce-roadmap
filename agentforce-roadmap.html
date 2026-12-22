@@ -1320,6 +1320,10 @@ td code{font-size:12.6px}
 
 .wa-q{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--line-solid);color:var(--dim);font-size:16px}
 .wa-link{font-weight:600;color:var(--violet)}
+/* The Lab is a separate page, so it is a link beside the tabs, not a tab */
+.lab-link{flex:none;padding:9px 14px;border:1px solid var(--line-solid);border-radius:10px;background:var(--surface);color:var(--violet);font:600 13.2px var(--ff-body);text-decoration:none}
+.lab-link:hover{border-color:var(--violet)}
+@media (max-width:640px){.lab-link{padding:11px 10px}}
 /* topbar: keep four tabs and search usable on phones */
 @media (max-width:640px){
   .topbar{gap:8px;padding:0 12px}
@@ -1352,6 +1356,7 @@ td code{font-size:12.6px}
     <button role="tab" data-view="study" aria-selected="false">Study<span class="duedot" hidden></span></button>
     <button role="tab" data-view="trace" aria-selected="false">Trace</button>
   </div>
+  <a class="lab-link" href="lab/">Lab</a>
 
   <span style="flex:1"></span>
 
@@ -1903,7 +1908,7 @@ register_warranty: @actions.register_warranty
 
 <div class="box doc-box"><span class="tag tag-doc">From the docs</span><p>Salesforce's own worked example makes the ordering explicit: the runtime initialises an empty prompt, increments a variable, runs an action, stores its output, concatenates a prompt line, runs a second action, evaluates a condition, concatenates a second prompt line, processes <code>after_reasoning</code>, and only then sends the finished prompt to the LLM.</p></div>
 
-<div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Because actions in the logic rail run <em>while the prompt is being built</em>, a <code>run @actions.…</code> statement inside a subagent's reasoning instructions fires <b>every single time that subagent runs</b> — not when the model decides it is needed. If that action is a slow callout or a write, you have just put it on the critical path of every turn. Actions you want run <em>sometimes</em> belong in <code>reasoning.actions</code> as tools, not in the instruction body.</p></div>
+<div class="box warn-box"><span class="tag tag-warn">Watch out</span><p>Because actions in the logic rail run <em>while the prompt is being built</em>, a <code>run @actions.…</code> statement inside a subagent's reasoning instructions fires <b>every single time that subagent runs</b> — not when the model decides it is needed. If that action is a slow callout or a write, you have just put it on the critical path of every turn, and it runs again each time the model calls a tool in that turn. Actions you want run <em>sometimes</em> belong in <code>reasoning.actions</code> as tools, not in the instruction body.</p></div>
 
 <h2 id="mental-model--the-five-nouns-you-need">The five nouns you need</h2>
 <dl class="kv"><dt>Agent</dt><dd>The deployable unit. Corresponds to the <code>Bot</code> metadata type, with each saved version as a <code>BotVersion</code>.</dd><dt>Subagent</dt><dd>A job the agent can do — order management, identity verification, FAQ. Formerly called a <b>topic</b>; Salesforce renamed these in April 2026 with no functional change. Metadata type <code>GenAiPlugin</code>.</dd><dt>Action</dt><dd>A concrete task: run a flow, invoke Apex, call a prompt template. Metadata type <code>GenAiFunction</code>.</dd><dt>Tool</dt><dd>An action (or utility) that has been exposed to the model so the model can decide whether to call it. Defined in <code>reasoning.actions</code>.</dd><dt>Variable</dt><dd>State that survives across turns, deterministically. The alternative to hoping the model remembers.</dd></dl>
@@ -1929,7 +1934,7 @@ register_warranty: @actions.register_warranty
 <div class="box note-box"><span class="tag tag-note">Explanation</span><p><b>When Agentforce is the wrong tool.</b> Being honest about this matters more than it might seem, because it is the question an architect will actually be asked. If the task is fully deterministic — a nightly batch, a validation rule, an integration mapping — a flow or Apex job is cheaper, faster, and easier to test. If the task needs generation but no conversation, a prompt template invoked from a flow is a much smaller thing to own than an agent. Agentforce earns its cost when you need <em>conversation plus judgement plus action</em> together. Each Agent API call also consumes Einstein credits, so a chatty agent doing work a flow could do is a recurring bill, not a one-off.</p></div>
 
 <h2 id="mental-model--worked-answer-why-the-model-never-sees-your-conditions">Worked answer: why the model never sees your conditions</h2>
-<p class="wa-q">The question: <em>Why does the model never see your <code>if</code> conditions?</em></p><p>Think of the instructions as a recipe the runtime prepares before the model sees anything. The <code>if</code> lines decide which ingredients go in; the model only ever gets the finished dish.</p><p>Every turn happens in two steps, in this order:</p><ol><li><b>The runtime reads the script.</b> This is ordinary code, not AI. It checks each <code>if</code> against the current variable values, keeps the text from the branches that are true, drops the rest, and fills in values like <code>{!@variables.x}</code>.</li><li><b>The model receives only the text that survived.</b> No <code>if</code>, no conditions, no unused branches: just plain sentences.</li></ol><p>Here is part of WarrantyDesk’s real registration subagent, shortened. Flip the conditions in the panel underneath to see what the model would receive.</p><figure class="codewrap"><figcaption>WarrantyDesk, registration (shortened)</figcaption><pre class="ascript"><code>instructions: -&gt;
+<p class="wa-q">The question: <em>Why does the model never see your <code>if</code> conditions?</em></p><p>Think of the instructions as a recipe the runtime prepares before the model sees anything. The <code>if</code> lines decide which ingredients go in; the model only ever gets the finished dish.</p><p>Every turn happens in two steps, in this order:</p><ol><li><b>The runtime reads the script.</b> This is ordinary code, not AI. It checks each <code>if</code> against the current variable values, keeps the text from the branches that are true, drops the rest, and fills in values like <code>{!@variables.x}</code>.</li><li><b>The model receives only the text that survived.</b> No <code>if</code>, no conditions, no unused branches: just plain sentences.</li></ol><p>If the model calls a tool, both steps happen again before it answers, because the tool may have changed a variable. One customer message can go through several of these rounds. <a href="https://github.com/forcedotcom/afv-library/blob/main/skills/agentforce-generate/references/instruction-resolution.md" target="_blank" rel="noopener">Salesforce describes the loop here</a>, and you can <a href="lab/#/registration/1/8">step through a real example in the Lab</a>.</p><p>Here is part of WarrantyDesk’s real registration subagent, shortened. Flip the conditions in the panel underneath to see what the model would receive.</p><figure class="codewrap"><figcaption>WarrantyDesk, registration (shortened)</figcaption><pre class="ascript"><code>instructions: -&gt;
     if @variables.serial_found == False and @variables.serial_lookup_message == &quot;&quot;:
         | No serial has been looked up yet. Ask for the serial near the QR sticker.
 
@@ -2445,7 +2450,7 @@ start_agent agent_router:
 <li>Fewer, larger actions usually beat many small ones — each is a round trip.</li>
 <li>Tool count affects prompt size and model choice quality. Trim tools that are never selected.</li>
 </ul><h2 id="ascript-flow--worked-answer-a-slow-callout-before-every-reply">Worked answer: a slow callout before every reply</h2>
-<p class="wa-q">The question: <em>A customer asks a question and the agent runs a slow Apex callout before every reply, even when the callout is irrelevant. What is wrong?</em></p><p>Everything inside <code>instructions: -&gt;</code> runs while the prompt is being built, and the prompt is rebuilt on every message. So a <code>run</code> line there is a callout scheduled for every single message, whether or not it is needed.</p><figure class="codewrap"><figcaption>The problem: an unguarded run</figcaption><pre class="ascript"><code>subagent claim_intake:
+<p class="wa-q">The question: <em>A customer asks a question and the agent runs a slow Apex callout before every reply, even when the callout is irrelevant. What is wrong?</em></p><p>Everything inside <code>instructions: -&gt;</code> runs while the prompt is being built, and the prompt is rebuilt for every message, then again after each tool call. So a <code>run</code> line there fires at least once per message, whether or not it is needed, and sometimes more than once.</p><figure class="codewrap"><figcaption>The problem: an unguarded run</figcaption><pre class="ascript"><code>subagent claim_intake:
     reasoning:
         instructions: -&gt;
             run @actions.get_customer_assets
