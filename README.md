@@ -36,6 +36,7 @@ Every page is written to reinforce that distinction.
 - **Agent**: WarrantyDesk taken apart, with its best patterns, its weak spots and suggested fixes.
 - **Roadmap**: every topic on a line map. Pick a path (Beginner, Intermediate, Advanced, Architect) to see its route.
 - **Tree**: area, topic, section. Type to filter.
+- **Revise**: the short version of every topic, one area at a time, plus quick answers to common doubts. Mark a topic Shaky to come back to it, and keep your own notes.
 - **Study**: revision cards with spaced repetition.
 - **Trace**: a conversation with WarrantyDesk, and which part of Agentforce did the work at each turn.
 - **[Lab](https://yashwanth27.github.io/agentforce-roadmap/lab/)**: play one message through the agent step by step, with the script, the variables, the prompt and the tools changing as it runs. Five scenarios: one that works and four that go wrong, with questions along the way. Its [architecture map](https://yashwanth27.github.io/agentforce-roadmap/lab/#/map) shows every subagent, tool, Apex class and record, and lets you follow a message across them.
@@ -93,6 +94,8 @@ Every claim is labelled by source, because the difference matters:
 ## Progress tracking
 
 Tick topics off as you finish them. Progress is stored in your browser's `localStorage`, so it's per-device and private to you nothing is uploaded anywhere. Your phone and laptop track separately.
+
+Your notes and Shaky marks work the same way. Clearing your browser data deletes them, so use **Revise → My notes → Download** to keep a copy.
 
 ---
 
